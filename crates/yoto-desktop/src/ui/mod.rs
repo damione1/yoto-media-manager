@@ -67,15 +67,6 @@ pub struct AppView {
     pub trims: BTreeMap<MediaId, Entity<trim::TrimPanel>>,
     pub search: Entity<InputState>,
     pub new_title: Entity<InputState>,
-    pub youtube: Entity<InputState>,
-    pub youtube_entries: Vec<SourceEntry>,
-    /// Titles learned while inspecting YouTube links, keyed by the imported URL, so a
-    /// running import shows the video title instead of a generic label.
-    pub youtube_titles: BTreeMap<String, String>,
-    pub selected_entries: std::collections::BTreeSet<String>,
-    pub youtube_import_pending: bool,
-    pub youtube_inspection_generation: u64,
-    pub youtube_selection_url: Option<String>,
     pub status: String,
     connecting: bool,
     pub creating_playlist: bool,
@@ -89,8 +80,6 @@ pub struct AppView {
     pub advanced: bool,
     /// Interface settings saved in the profile: the language and the advanced mode.
     settings: yoto_infra::settings::Settings,
-    /// The YouTube tool imports use, read when « Mode avancé » is turned on.
-    pub youtube_tool: Option<yoto_infra::youtube_tool::YoutubeToolStatus>,
     /// Quitting waits for playlist edits to reach Yoto.
     quitting: bool,
 }
@@ -129,14 +118,11 @@ impl AppView {
             .new(|cx| InputState::new(window, cx).placeholder(tr!("Rechercher dans vos médias…")));
         let new_title =
             cx.new(|cx| InputState::new(window, cx).placeholder(tr!("Titre de la playlist")));
-        let youtube = cx
-            .new(|cx| InputState::new(window, cx).placeholder("https://www.youtube.com/watch?v=…"));
         let mut subscriptions = vec![cx.observe(&search, |view, _, cx| {
             view.filter_library(cx);
             cx.notify();
         })];
         subscriptions.push(cx.observe(&new_title, |_, _, cx| cx.notify()));
-        subscriptions.push(cx.observe(&youtube, |_, _, cx| cx.notify()));
         let PreparedSnapshot {
             snapshot,
             revisions,
@@ -226,13 +212,6 @@ impl AppView {
             trims: BTreeMap::new(),
             search,
             new_title,
-            youtube,
-            youtube_entries: vec![],
-            youtube_titles: BTreeMap::new(),
-            selected_entries: Default::default(),
-            youtube_import_pending: false,
-            youtube_inspection_generation: 0,
-            youtube_selection_url: None,
             status: tr!("Votre collection personnelle, même hors ligne.").into(),
             connecting: false,
             creating_playlist: false,
@@ -243,14 +222,10 @@ impl AppView {
             selected_group: None,
             advanced: settings.advanced_mode,
             settings,
-            youtube_tool: None,
             quitting: false,
         };
         view.refresh_playlists(cx);
         view.load_media_icons(cx);
-        if view.advanced {
-            view.youtube_tool(yoto_infra::youtube_tool::YoutubeToolAction::State, cx);
-        }
         view
     }
     fn adopt(&mut self, prepared: PreparedSnapshot, cx: &mut Context<Self>) {
@@ -582,7 +557,6 @@ impl AppView {
                         };
                         match reply {
                             Reply::AppUpdate(_)
-                            | Reply::YoutubeTool(_)
                             | Reply::Updated
                             | Reply::Saved(_)
                             | Reply::Prepared(_)
@@ -630,10 +604,6 @@ impl AppView {
                                     view.selected_playlist = Some(playlist);
                                 }
                                 view.status = tr!("Enregistrement sur Yoto en cours…").into();
-                            }
-                            Reply::Entries(entries) => {
-                                view.youtube_entries = entries.entries;
-                                view.selected_entries.clear();
                             }
                             Reply::Waveform(w) => {
                                 if view.selected_media == selection
@@ -1009,9 +979,6 @@ impl AppView {
         self.advanced = advanced;
         self.settings.advanced_mode = advanced;
         self.save_settings();
-        if advanced {
-            self.youtube_tool(yoto_infra::youtube_tool::YoutubeToolAction::State, cx);
-        }
         for editor in self.editors.values() {
             editor.update(cx, |e, cx| {
                 e.advanced = advanced;
@@ -1065,47 +1032,6 @@ impl AppView {
         if let Err(e) = self.settings.save(self.service.profile()) {
             self.status = failure_text(&e);
         }
-    }
-}
-impl AppView {
-    /// Ask about the YouTube tool or start its update, then follow a running update
-    /// until it ends.
-    pub fn youtube_tool(
-        &mut self,
-        action: yoto_infra::youtube_tool::YoutubeToolAction,
-        cx: &mut Context<Self>,
-    ) {
-        use yoto_infra::youtube_tool::{ToolActivity, YoutubeToolAction};
-        let service = self.service.clone();
-        let rt = self.runtime.clone();
-        cx.spawn(async move |weak, cx| {
-            let mut action = action;
-            loop {
-                let service = service.clone();
-                let reply = rt
-                    .spawn(async move {
-                        service
-                            .execute(Command::YoutubeTool(action))
-                            .await?
-                            .into_youtube_tool()
-                    })
-                    .await;
-                let Ok(status) = joined(reply) else { break };
-                let running = status.activity == ToolActivity::Checking;
-                let shown = weak.update(cx, |view, cx| {
-                    view.youtube_tool = Some(status);
-                    cx.notify();
-                });
-                if shown.is_err() || !running {
-                    break;
-                }
-                action = YoutubeToolAction::State;
-                cx.background_executor()
-                    .timer(Duration::from_millis(500))
-                    .await;
-            }
-        })
-        .detach();
     }
 }
 /// Start another copy of the app on an existing library folder.
@@ -1626,12 +1552,10 @@ fn command_status(command: &Command) -> Option<(&'static str, &'static str)> {
         | Command::Thumbnail(_)
         | Command::CoverPreview(_)
         | Command::AppUpdate(_)
-        | Command::YoutubeTool(_)
         | Command::CancelConnect
         | Command::JobsPage { .. }
         | Command::DismissJobs(_) => return None,
-        Command::InspectYoutube(_)
-        | Command::NewPlaylist(_)
+        Command::NewPlaylist(_)
         | Command::SavePlaylist { .. }
         | Command::Duplicate(_)
         | Command::SaveCopy(_)

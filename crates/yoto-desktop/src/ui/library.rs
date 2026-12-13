@@ -18,7 +18,6 @@ impl AppView {
 /// Where an audio came from, as a parent names it.
 pub fn source_label(media: &MediaItem) -> &'static str {
     match media.provenance {
-        Provenance::Youtube { .. } => "YouTube",
         Provenance::LocalFile { .. } => tr!("Fichier audio"),
     }
 }
@@ -225,36 +224,19 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
                     .child(theme::heading(tr!("Commencez votre médiathèque"), 24.))
                     .child(
                         div().text_color(theme::c(theme::INK_SOFT)).child(
-                            tr!("Ajoutez un fichier audio ou un lien YouTube. Vous pourrez ensuite écouter, découper, puis ajouter l’audio à une playlist Yoto."),
+                            tr!("Ajoutez un fichier audio. Vous pourrez ensuite écouter, découper, puis ajouter l’audio à une playlist Yoto."),
                         ),
                     )
-                    .child(
-                        div()
-                            .flex()
-                            .gap(px(10.))
-                            .child(theme::pill(
-                                Button::new("first-file")
-                                    .icon(IconName::Plus)
-                                    .label(tr!("Ajouter un fichier audio"))
-                                    .on_click(cx.listener(|v, _, _, cx| v.add_files(cx))),
-                                Look::Primary,
-                                Height::Large,
-                                false,
-                                cx,
-                            ))
-                            .child(theme::pill(
-                                Button::new("first-youtube")
-                                    .icon(IconName::Link)
-                                    .label(tr!("Importer depuis un lien YouTube"))
-                                    .on_click(cx.listener(|v, _, _, cx| {
-                                        v.navigate(Route::Imports, cx);
-                                    })),
-                                Look::Outline,
-                                Height::Large,
-                                false,
-                                cx,
-                            )),
-                    ),
+                    .child(theme::pill(
+                        Button::new("first-file")
+                            .icon(IconName::Plus)
+                            .label(tr!("Ajouter un fichier audio"))
+                            .on_click(cx.listener(|v, _, _, cx| v.add_files(cx))),
+                        Look::Primary,
+                        Height::Large,
+                        false,
+                        cx,
+                    )),
             )
             .into_any_element();
     } else if view.library_rows.is_empty() {
@@ -290,17 +272,6 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
             ),
         ),
         vec![
-            theme::pill(
-                Button::new("add-youtube")
-                    .icon(IconName::Link)
-                    .label(tr!("Lien YouTube"))
-                    .on_click(cx.listener(|v, _, _, cx| v.navigate(Route::Imports, cx))),
-                Look::Outline,
-                Height::Large,
-                false,
-                cx,
-            )
-            .into_any_element(),
             theme::pill(
                 Button::new("add-file")
                     .icon(IconName::Plus)

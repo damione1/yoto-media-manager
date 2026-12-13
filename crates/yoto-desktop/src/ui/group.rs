@@ -133,15 +133,13 @@ impl GroupEditor {
                     Ok(Ok(
                         Reply::Data(_)
                         | Reply::AppUpdate(_)
-                        | Reply::YoutubeTool(_)
                         | Reply::Updated
                         | Reply::Saved(_)
                         | Reply::OpenedPlaylist(_)
                         | Reply::PlaylistOperation { .. },
                     )) => v.status = tr!("Groupe enregistré sur Yoto.").into(),
                     Ok(Ok(
-                        Reply::Entries(_)
-                        | Reply::Waveform(_)
+                        Reply::Waveform(_)
                         | Reply::Prepared(_)
                         | Reply::Asset(_)
                         | Reply::PixelArt(_)

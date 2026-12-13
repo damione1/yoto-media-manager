@@ -63,11 +63,6 @@ impl AssetStore {
     pub(crate) fn has_active_owners(&self) -> bool {
         self.active.load(std::sync::atomic::Ordering::SeqCst) != 0
     }
-    pub fn workspace(&self) -> Result<tempfile::TempDir> {
-        let d = tempfile::tempdir_in(self.root.join("leases")).map_err(storage)?;
-        private(d.path())?;
-        Ok(d)
-    }
     pub fn lease(&self, extension: &str) -> Result<Lease> {
         if !extension.chars().all(|c| c.is_ascii_alphanumeric()) {
             return Err(Failure::Validation("Invalid extension".into()));

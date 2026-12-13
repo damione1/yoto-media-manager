@@ -8,12 +8,10 @@ fn returned_asset(reply: Reply) -> AssetId {
     match reply {
         Reply::Asset(asset) => asset,
         Reply::AppUpdate(_)
-        | Reply::YoutubeTool(_)
         | Reply::Updated
         | Reply::Saved(_)
         | Reply::PlaylistOperation { .. }
         | Reply::OpenedPlaylist(_)
-        | Reply::Entries(_)
         | Reply::Waveform(_)
         | Reply::Prepared(_)
         | Reply::PixelArt(_)
@@ -831,11 +829,9 @@ fn opened_playlist(reply: Reply) -> PlaylistId {
     match reply {
         Reply::OpenedPlaylist(id) => id,
         Reply::AppUpdate(_)
-        | Reply::YoutubeTool(_)
         | Reply::Updated
         | Reply::Saved(_)
         | Reply::PlaylistOperation { .. }
-        | Reply::Entries(_)
         | Reply::Waveform(_)
         | Reply::Prepared(_)
         | Reply::Asset(_)

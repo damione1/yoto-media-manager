@@ -509,13 +509,11 @@ impl TrimPanel {
                     }
                     Ok(Ok(
                         Reply::AppUpdate(_)
-                        | Reply::YoutubeTool(_)
                         | Reply::Updated
                         | Reply::Saved(_)
                         | Reply::OpenedPlaylist(_)
                         | Reply::PlaylistOperation { .. },
                     ))
-                    | Ok(Ok(Reply::Entries(_)))
                     | Ok(Ok(Reply::Waveform(_)))
                     | Ok(Ok(Reply::Player(_)))
                     | Ok(Ok(Reply::Data(_)))
@@ -1832,14 +1830,11 @@ fn export_name(media: &MediaItem) -> String {
             }
         })
         .collect();
-    let extension = match &media.provenance {
-        Provenance::LocalFile { name } => std::path::Path::new(name)
-            .extension()
-            .and_then(|e| e.to_str())
-            .map(str::to_owned),
-        Provenance::Youtube { .. } => None,
-    };
-    match extension {
+    let Provenance::LocalFile { name } = &media.provenance;
+    match std::path::Path::new(name)
+        .extension()
+        .and_then(|e| e.to_str())
+    {
         Some(extension) => format!("{title}.{extension}"),
         None => title,
     }

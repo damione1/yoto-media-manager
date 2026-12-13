@@ -31,49 +31,5 @@
       "url": "https://downloads.sourceforge.net/project/lame/lame/3.100/lame-3.100.tar.gz",
       "sha256": "ddfe36cab873794038ae2c1210557ad34857a4b6bdc515785d1da9e175b1da1e"
     }
-  },
-  "yt-dlp": {
-    "version": "2026.08.19",
-    "targets": {
-      "aarch64-apple-darwin": {
-        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp_macos.zip",
-        "sha256": "07e54b0865303c864006925913bce2604f8ee8cc6f18699bac9c309f9328a6d8"
-      },
-      "x86_64-apple-darwin": {
-        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp_macos.zip",
-        "sha256": "07e54b0865303c864006925913bce2604f8ee8cc6f18699bac9c309f9328a6d8"
-      },
-      "x86_64-pc-windows-msvc": {
-        "url": "https://github.com/yt-dlp/yt-dlp/releases/download/2026.08.19/yt-dlp_win.zip",
-        "sha256": "30b4c14aafab6082becff7881e41b76df46dc43ea7633479410a91e29da492bf"
-      }
-    },
-    "source": {
-      "url": "https://codeload.github.com/yt-dlp/yt-dlp/tar.gz/refs/tags/2026.08.19",
-      "sha256": "a0779c45179a846986a852bce31bddbe9259b594574f75c0ec146d0567058f7e",
-      "filename": "yoto-yt-dlp-2026.08.19.tar.gz"
-    }
-  },
-  "deno": {
-    "version": "2.9.7",
-    "targets": {
-      "aarch64-apple-darwin": {
-        "url": "https://github.com/denoland/deno/releases/download/v2.9.7/deno-aarch64-apple-darwin.zip",
-        "sha256": "5cd46d6268f6f78f5d88bdc7159d20bd44cdaa4b3303474839f87ec6fe7ae25c"
-      },
-      "x86_64-apple-darwin": {
-        "url": "https://github.com/denoland/deno/releases/download/v2.9.7/deno-x86_64-apple-darwin.zip",
-        "sha256": "95daaff11c116a52ad54785e7914c8e9c9cdcaba793c5ed929c74ca2d8e6259a"
-      },
-      "x86_64-pc-windows-msvc": {
-        "url": "https://github.com/denoland/deno/releases/download/v2.9.7/deno-x86_64-pc-windows-msvc.zip",
-        "sha256": "a0c3101b4158d1dfb7d6a78a7bf0f3de80c96bb423c152beec8beb22786f2238"
-      }
-    },
-    "source": {
-      "url": "https://codeload.github.com/denoland/deno/tar.gz/refs/tags/v2.9.7",
-      "sha256": "28c9677ccee96f9ba0910067d3249fcee90a795063af8a14372769c17a6e1bb2",
-      "filename": "yoto-deno-v2.9.7.tar.gz"
-    }
   }
 }

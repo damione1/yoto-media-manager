@@ -23,6 +23,9 @@ SetupIconFile=..\assets\branding\app-icon.ico
 UninstallDisplayIcon={app}\yoto-desktop.exe
 Compression=lzma2
 SolidCompression=yes
+[InstallDelete]
+; The helpers are replaced as a whole, so none left by an earlier version stays unlisted.
+Type: filesandordirs; Name: "{app}\tools"
 [Files]
 Source: "..\target\x86_64-pc-windows-msvc\release\yoto-desktop.exe"; DestDir: "{app}"
 Source: "..\target\x86_64-pc-windows-msvc\release\yoto-mcp.exe"; DestDir: "{app}"

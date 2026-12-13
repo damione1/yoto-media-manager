@@ -267,7 +267,7 @@ impl Render for MediaPicker {
             div()
                 .p_6()
                 .child(theme::note(tr!(
-                    "Votre médiathèque est vide. Importez un fichier ou une vidéo pour commencer."
+                    "Votre médiathèque est vide. Importez un fichier pour commencer."
                 )))
                 .into_any_element()
         } else {

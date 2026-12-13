@@ -169,20 +169,6 @@ fn read_tail(mut source: impl Read, keep: usize) -> Vec<u8> {
 fn cancelled() -> bool {
     CANCELLATION.with(|v| v.borrow().iter().any(|c| c.load(Ordering::SeqCst)))
 }
-/// Wait before trying again, ending early when the operation is cancelled.
-pub fn pause(duration: Duration) -> Result<()> {
-    let start = Instant::now();
-    while start.elapsed() < duration {
-        if cancelled() {
-            return Err(Failure::Cancelled);
-        }
-        std::thread::sleep(Duration::from_millis(50).min(duration.saturating_sub(start.elapsed())));
-    }
-    if cancelled() {
-        return Err(Failure::Cancelled);
-    }
-    Ok(())
-}
 fn kill_group(pid: u32) {
     #[cfg(unix)]
     unsafe {

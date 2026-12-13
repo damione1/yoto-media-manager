@@ -37,10 +37,7 @@ pub struct Snapshot {
 #[derive(serde::Serialize, serde::Deserialize, schemars::JsonSchema)]
 pub enum Command {
     AppUpdate(yoto_updater::UpdateAction),
-    /// Report or update the YouTube tool used for imports.
-    YoutubeTool(crate::youtube_tool::YoutubeToolAction),
     Import(Vec<ImportSelection>),
-    InspectYoutube(String),
     NewPlaylist(String),
     SavePlaylist {
         draft: Box<Playlist>,
@@ -292,7 +289,6 @@ pub enum ConflictChoice {
 #[derive(serde::Serialize, serde::Deserialize)]
 pub enum Reply {
     AppUpdate(std::sync::Arc<yoto_updater::UpdateState>),
-    YoutubeTool(crate::youtube_tool::YoutubeToolStatus),
     Updated,
     Saved(Revision),
     OpenedPlaylist(PlaylistId),
@@ -300,7 +296,6 @@ pub enum Reply {
         playlist: PlaylistId,
         job: JobId,
     },
-    Entries(SourceInspection),
     Waveform(Waveform),
     Prepared(RecipeId),
     Asset(AssetId),
@@ -353,23 +348,9 @@ impl Reply {
             Err(Self::unexpected())
         }
     }
-    pub fn into_entries(self) -> Result<SourceInspection> {
-        if let Self::Entries(entries) = self {
-            Ok(entries)
-        } else {
-            Err(Self::unexpected())
-        }
-    }
     pub fn into_app_update(self) -> Result<Arc<yoto_updater::UpdateState>> {
         if let Self::AppUpdate(state) = self {
             Ok(state)
-        } else {
-            Err(Self::unexpected())
-        }
-    }
-    pub fn into_youtube_tool(self) -> Result<crate::youtube_tool::YoutubeToolStatus> {
-        if let Self::YoutubeTool(status) = self {
-            Ok(status)
         } else {
             Err(Self::unexpected())
         }
@@ -412,8 +393,6 @@ pub struct Service {
     login_session: Mutex<Arc<AccountSession>>,
     sessions: Mutex<BTreeMap<AccountId, Arc<AccountSession>>>,
     pub(crate) updater: Arc<yoto_updater::Updater>,
-    /// The YouTube tool imports run: the bundled copy or a newer verified download.
-    pub youtube: Arc<crate::youtube_tool::YoutubeTool>,
     players: PlayerOwners,
     update_gate: tokio::sync::RwLock<()>,
     update_shutdown: std::sync::atomic::AtomicBool,
@@ -620,10 +599,6 @@ impl Service {
     fn with_key(profile: PathBuf, tools: Tools, key: [u8; 32], lock: File) -> Result<Arc<Self>> {
         let db = Database::open(&profile.join("catalogue.db"), &key)?;
         let auth = TokenBroker::new(&profile)?;
-        let youtube = Arc::new(crate::youtube_tool::YoutubeTool::new(
-            profile.join("tools").join("yt-dlp"),
-            tools.youtube.clone(),
-        ));
         let store = AssetStore::new(profile, key)?;
         let (tx, rx) = std::sync::mpsc::channel();
         let playback = Arc::new(Mutex::new(PreviewStatus::Stopped));
@@ -669,7 +644,6 @@ impl Service {
             login_session: Mutex::new(Arc::new(AccountSession::new())),
             sessions: Mutex::new(BTreeMap::new()),
             updater: yoto_updater::Updater::new().map_err(storage)?,
-            youtube,
             players: tokio::sync::Mutex::new(BTreeMap::new()),
             update_gate: tokio::sync::RwLock::new(()),
             update_shutdown: false.into(),
@@ -950,9 +924,7 @@ impl Service {
                 JobRequest::Import { .. } | JobRequest::Encode { .. } => None,
             },
             Command::AppUpdate(_)
-            | Command::YoutubeTool(_)
             | Command::Import(_)
-            | Command::InspectYoutube(_)
             | Command::NewPlaylist(_)
             | Command::SavePlaylist { .. }
             | Command::Duplicate(_)
@@ -996,9 +968,6 @@ impl Service {
         if let Command::AppUpdate(action) = &command {
             self.updater.request(*action);
             return Ok(Reply::AppUpdate(self.updater.state()));
-        }
-        if let Command::YoutubeTool(action) = &command {
-            return Ok(Reply::YoutubeTool(self.youtube.request(*action)));
         }
         let _update_guard = self.update_gate.read().await;
         if self
@@ -1125,7 +1094,7 @@ impl Service {
             None
         };
         match command {
-            Command::AppUpdate(_) | Command::YoutubeTool(_) | Command::CancelConnect => {
+            Command::AppUpdate(_) | Command::CancelConnect => {
                 unreachable!("Updater and sign-in commands were handled before mutation admission")
             }
             Command::Connect => {
@@ -1760,7 +1729,6 @@ impl Service {
                 ))
             }
             local @ (Command::Import(_)
-            | Command::InspectYoutube(_)
             | Command::NewPlaylist(_)
             | Command::SavePlaylist { .. }
             | Command::Duplicate(_)
@@ -1827,7 +1795,7 @@ impl Service {
     }
     fn execute_local(&self, command: Command) -> Result<Reply> {
         let _assets = match &command {
-            Command::AppUpdate(_) | Command::YoutubeTool(_) => None,
+            Command::AppUpdate(_) => None,
             Command::SavePlaylist { .. }
             | Command::SaveCopy(_)
             | Command::Duplicate(_)
@@ -1850,7 +1818,6 @@ impl Service {
             | Command::SetMediaIcon { .. }
             | Command::SetCover { .. } => Some(self.protect_assets()?),
             Command::Import(_)
-            | Command::InspectYoutube(_)
             | Command::NewPlaylist(_)
             | Command::DeletePlaylist(_)
             | Command::DeleteMedia { .. }
@@ -1899,7 +1866,7 @@ impl Service {
             | Command::UploadFamilyImage { .. } => None,
         };
         match command {
-            Command::AppUpdate(_) | Command::YoutubeTool(_) => Err(Failure::Validation(
+            Command::AppUpdate(_) => Err(Failure::Validation(
                 "Updater command requires the async service".into(),
             )),
             Command::Import(selections) => {
@@ -1908,10 +1875,6 @@ impl Service {
                 }
                 Ok(Reply::Updated)
             }
-            Command::InspectYoutube(url) => Ok(Reply::Entries(crate::sources::inspect_youtube(
-                &self.youtube_tools(),
-                &url,
-            )?)),
             Command::NewPlaylist(title) => {
                 let p = Playlist::new(title)?;
                 self.db.save_playlist(&p)?;
@@ -2785,24 +2748,7 @@ impl Service {
         match job.request.clone() {
             JobRequest::Import { selection } => {
                 self.phase(job, JobPhase::Acquiring)?;
-                let tools = self.youtube_tools();
-                let media = match self.import(job, &selection, tools.clone(), &cancel).await {
-                    // YouTube changed: fetch a newer downloader when there is one, then try once more.
-                    Err(Failure::Media(message))
-                        if message == messages::YOUTUBE_OUTDATED
-                            && !cancel.load(std::sync::atomic::Ordering::SeqCst) =>
-                    {
-                        self.youtube
-                            .update(crate::youtube_tool::Trigger::Outdated)
-                            .await;
-                        let refreshed = self.youtube_tools();
-                        if refreshed.youtube == tools.youtube {
-                            return Err(Failure::Media(message));
-                        }
-                        self.import(job, &selection, refreshed, &cancel).await?
-                    }
-                    result => result?,
-                };
+                let media = self.import(job, &selection, &cancel).await?;
                 Ok(JobOutput::Imported { media: media.id })
             }
             JobRequest::Encode { recipe } => {
@@ -3105,12 +3051,11 @@ impl Service {
         }
         Ok(parts)
     }
-    /// Acquire, analyse and record one import with the given tools.
+    /// Acquire, analyse and record one import.
     async fn import(
         self: &Arc<Self>,
         job: &Job,
         selection: &ImportSelection,
-        tools: Tools,
         cancel: &Arc<std::sync::atomic::AtomicBool>,
     ) -> Result<MediaItem> {
         let service = self.clone();
@@ -3121,7 +3066,7 @@ impl Service {
             let _guard = crate::process::OperationGuard::install(worker_cancel.clone());
             let _assets = service.protect_assets()?;
             let (media, asset, recipe, waveform) =
-                crate::sources::import(&tools, &service.store, &selection)?;
+                crate::sources::import(&service.tools, &service.store, &selection)?;
             let _completion = service.jobs.lock().map_err(storage)?;
             if worker_cancel.load(std::sync::atomic::Ordering::SeqCst) {
                 return Err(Failure::Cancelled);
@@ -3133,12 +3078,6 @@ impl Service {
         })
         .await
         .map_err(storage)?
-    }
-    /// The bundled tools, with the YouTube downloader currently chosen for imports.
-    pub fn youtube_tools(&self) -> Tools {
-        let mut tools = self.tools.clone();
-        tools.youtube = self.youtube.path();
-        tools
     }
     fn shared_phase(&self, job: &JobCell, phase: JobPhase) -> Result<()> {
         let mut job = job.lock().map_err(storage)?;

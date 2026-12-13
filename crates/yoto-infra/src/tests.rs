@@ -5,7 +5,7 @@ use crate::{
 };
 use yoto_domain::*;
 #[test]
-fn encrypted_assets_detect_tamper_truncation_and_cleanup() {
+fn encrypted_assets_detect_tamper_and_truncation() {
     let root = tempfile::tempdir().unwrap();
     let store = AssetStore::new(root.path().to_owned(), [3; 32]).unwrap();
     let file = root.path().join("plain.mp3");
@@ -23,11 +23,6 @@ fn encrypted_assets_detect_tamper_truncation_and_cleanup() {
     encrypted.truncate(45);
     std::fs::write(&path, &encrypted).unwrap();
     assert!(store.materialize(&asset).is_err());
-    let workspace = store.workspace().unwrap();
-    let dir = workspace.path().to_owned();
-    std::fs::write(dir.join("source.part"), b"partial").unwrap();
-    drop(workspace);
-    assert!(!dir.exists());
 }
 #[test]
 fn sqlcipher_revision_cas_survives_restart() {
@@ -136,7 +131,7 @@ fn opus_preview_uses_exact_transient_pcm_and_validates_cancel_and_duration() {
 #[test]
 fn whole_webm_opus_preview_accepts_the_shorter_decoded_tail() {
     // WebM announces a millisecond-rounded duration that counts Opus pre-skip and padding,
-    // so the decoded audio ends a few milliseconds early, as with YouTube downloads.
+    // so the decoded audio ends a few milliseconds early.
     let root = tempfile::tempdir().unwrap();
     let tools = tools();
     let input = root.path().join("fixture.webm");
@@ -1458,6 +1453,133 @@ fn migration_failure_keeps_v1_and_recoverable_encrypted_snapshot() {
     Database::open(&path, &key).unwrap().verify().unwrap();
 }
 #[test]
+fn media_and_imports_from_a_source_no_longer_offered_still_open() {
+    let root = tempfile::tempdir().unwrap();
+    let profile = root.path().join("profile");
+    std::fs::create_dir(&profile).unwrap();
+    let path = profile.join("catalogue.db");
+    let key = [31; 32];
+    let c = rusqlite::Connection::open(&path).unwrap();
+    c.pragma_update(None, "key", format!("x'{}'", hex::encode(key)))
+        .unwrap();
+    c.execute_batch(include_str!("../../../db/migrations/001.sql"))
+        .unwrap();
+    c.execute_batch(include_str!("../../../db/migrations/002.sql"))
+        .unwrap();
+    let store = AssetStore::new(profile.clone(), key).unwrap();
+    let original = root.path().join("original");
+    std::fs::write(&original, b"audio").unwrap();
+    let asset = store.put(&original, "audio").unwrap();
+    let media = MediaItem {
+        id: MediaId::new(),
+        title: "Berceuse".into(),
+        author: String::new(),
+        tags: vec![],
+        original: asset.id,
+        info: AudioInfo {
+            duration: MediaTime::from_seconds(3.).unwrap(),
+            bytes: 5,
+            codec: "opus".into(),
+            sample_rate: 48000,
+            channels: 2,
+        },
+        provenance: Provenance::LocalFile {
+            name: "berceuse.mp3".into(),
+        },
+        recipes: vec![],
+        icon: None,
+        chapters: vec![],
+    };
+    let local = MediaItem {
+        id: MediaId::new(),
+        ..media.clone()
+    };
+    let mut stored_media = serde_json::to_value(&media).unwrap();
+    stored_media["provenance"] = serde_json::json!({"Stream":{"url":"https://example.com/a"}});
+    let import = |path: &str| Job {
+        id: JobId::new(),
+        request: JobRequest::Import {
+            selection: ImportSelection::LocalFile { path: path.into() },
+        },
+        state: JobState::Queued,
+        attempts: 0,
+        created: 0,
+        checkpoint: None,
+        dismissed: false,
+    };
+    let kept = import("/musique/berceuse.mp3");
+    let encode = Job {
+        id: JobId::new(),
+        request: JobRequest::Encode {
+            recipe: RecipeId::new(),
+        },
+        ..kept.clone()
+    };
+    let gone = import("unused");
+    let mut stored_gone = serde_json::to_value(&gone).unwrap();
+    stored_gone["request"]["Import"]["selection"] =
+        serde_json::json!({"Stream":{"url":"https://example.com/a"}});
+    for (table, id, value) in [
+        (
+            "assets",
+            asset.id.to_string(),
+            serde_json::to_value(&asset).unwrap(),
+        ),
+        ("media_items", media.id.to_string(), stored_media),
+        (
+            "media_items",
+            local.id.to_string(),
+            serde_json::to_value(&local).unwrap(),
+        ),
+        (
+            "jobs",
+            kept.id.to_string(),
+            serde_json::to_value(&kept).unwrap(),
+        ),
+        (
+            "jobs",
+            encode.id.to_string(),
+            serde_json::to_value(&encode).unwrap(),
+        ),
+        ("jobs", gone.id.to_string(), stored_gone),
+    ] {
+        c.execute(
+            &format!("INSERT INTO {table}(id,payload) VALUES(?1,?2)"),
+            rusqlite::params![
+                id,
+                serde_json::to_string(&serde_json::json!({"version":1,"value":value})).unwrap()
+            ],
+        )
+        .unwrap();
+    }
+    drop(c);
+    let db = Database::open(&path, &key).unwrap();
+    let migrated = db.list::<MediaItem>(Table::Media).unwrap();
+    let name = |item: &MediaItem| {
+        let Provenance::LocalFile { name } = &item.provenance;
+        name.clone()
+    };
+    assert_eq!(migrated.len(), 2);
+    assert_eq!(
+        (migrated[0].id, name(&migrated[0])),
+        (media.id, String::new())
+    );
+    assert_eq!(migrated[0].title, "Berceuse");
+    assert_eq!(
+        (migrated[1].id, name(&migrated[1])),
+        (local.id, "berceuse.mp3".into())
+    );
+    let jobs: Vec<JobId> = db
+        .list::<Job>(Table::Job)
+        .unwrap()
+        .into_iter()
+        .map(|job| job.id)
+        .collect();
+    assert_eq!(jobs, vec![kept.id, encode.id]);
+    db.verify().unwrap();
+    assert!(profile.join("backups").read_dir().unwrap().next().is_some());
+}
+#[test]
 fn shortcuts_patch_preserves_unedited_template_mode_and_extensions() {
     let original = serde_json::json!({"versionId":"v","custom":9,"modes":{"customMode":{"x":1},"day":{"modeFlag":true,"content":[{"cmd":"track-play","params":{"card":"day","chapter":"c","track":"t"}}]},"night":{"modeFlag":false,"content":[{"cmd":"track-play","params":{"card":"template:night","chapter":"c","track":"t","custom":5}}]}}});
     let old = serde_json::from_value(original.clone()).unwrap();
@@ -1492,14 +1614,11 @@ fn shortcuts_patch_preserves_unedited_template_mode_and_extensions() {
 fn helper_manifest_is_required_before_execution_and_checks_dependency_hashes() {
     use sha2::{Digest, Sha256};
     let root = tempfile::tempdir().unwrap();
-    std::fs::create_dir(root.path().join("youtube")).unwrap();
     let target = "x86_64-pc-windows-msvc";
     let mut files = serde_json::Map::new();
     for name in [
         "ffmpeg.exe",
         "ffprobe.exe",
-        "deno.exe",
-        "youtube/yt-dlp.exe",
         "avcodec-63.dll",
         "avformat-63.dll",
         "avutil-61.dll",
@@ -1523,7 +1642,7 @@ fn helper_manifest_is_required_before_execution_and_checks_dependency_hashes() {
     assert!(crate::media::verify_manifest(root.path(), "aarch64-apple-darwin").is_err());
     std::fs::write(root.path().join("avcodec-63.dll"), b"altered").unwrap();
     assert!(crate::media::verify_manifest(root.path(), target).is_err());
-    std::fs::remove_file(root.path().join("deno.exe")).unwrap();
+    std::fs::remove_file(root.path().join("ffprobe.exe")).unwrap();
     assert!(crate::media::verify_manifest(root.path(), target).is_err());
 }
 #[tokio::test]
