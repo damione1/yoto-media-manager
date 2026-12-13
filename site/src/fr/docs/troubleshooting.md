@@ -15,14 +15,6 @@ Sur macOS, vérifiez que l’application vient de la distribution prévue et qu�
 
 Si le message parle d’un outil manquant ou d’une vérification d’intégrité, réinstallez le paquet complet. Déplacer seulement certains de ses fichiers internes peut empêcher le démarrage.
 
-## Un import YouTube échoue
-
-Ouvrez le lien dans votre navigateur et vérifiez qu’il s’agit d’une vidéo ou d’une playlist YouTube accessible publiquement. Collez-le de nouveau dans `Imports` et choisissez `Importer`. Pour une playlist, sélectionnez les vidéos voulues.
-
-Les vidéos privées, supprimées, limitées à certaines régions ou qui demandent une connexion peuvent être inaccessibles à l’application. Le détail de la tâche aide à distinguer un problème d’accès, une limite de taille ou une erreur de traitement.
-
-Quand YouTube change, l’outil que l’application utilise pour lire les vidéos peut cesser de fonctionner jusqu’à sa mise à jour. L’application cherche une version plus récente de cet outil une fois par jour, et aussi dès qu’un import échoue pour cette raison ; elle retente alors l’import une fois. Pour le mettre à jour tout de suite, activez le `Mode avancé` dans `Compte` et choisissez `Mettre à jour l’outil YouTube`. Le même endroit affiche la version utilisée.
-
 ## La découpe ne fonctionne pas
 
 Vérifiez que le début précède la fin et que les deux positions restent dans la durée de l’audio. Saisissez les positions en secondes. Attendez la fin de l’import avant de lancer la préparation.

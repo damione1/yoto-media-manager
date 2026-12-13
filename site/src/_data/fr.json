@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Importez et découpez votre audio Yoto · YotoMediaManager",
-    "description": "Importez vos fichiers audio ou YouTube, découpez vos morceaux et créez vos playlists Yoto. Application gratuite pour Mac et Windows.",
-    "ogDescription": "Importez vos fichiers audio ou YouTube, découpez vos morceaux et créez vos playlists Yoto. Application gratuite pour Mac et Windows.",
+    "description": "Importez vos fichiers audio, découpez vos morceaux et créez vos playlists Yoto. Application gratuite pour Mac et Windows.",
+    "ogDescription": "Importez vos fichiers audio, découpez vos morceaux et créez vos playlists Yoto. Application gratuite pour Mac et Windows.",
     "imageAlt": "YotoMediaManager : les chansons qu’ils réclament, sur leur Yoto. À côté, l’éditeur de playlist de l’application avec quatre comptines enregistrées sur Yoto.",
     "docsSuffix": "Guide YotoMediaManager",
     "notFoundTitle": "Page introuvable · YotoMediaManager"
@@ -22,7 +22,7 @@
     "badge": "Pour les parents qui ont un Yoto à la maison",
     "title": "Les chansons qu’ils réclament,",
     "titleAccent": "sur leur Yoto.",
-    "sub": "Une comptine trouvée sur YouTube, une histoire dans votre langue, la berceuse de Mamie : importez-la, gardez juste le bon morceau, et rangez-la dans une playlist de votre lecteur.",
+    "sub": "Leur comptine préférée, une histoire dans votre langue, la berceuse de Mamie : importez-la, gardez juste le bon morceau, et rangez-la dans une playlist de votre lecteur.",
     "ctaMac": "Télécharger pour macOS",
     "ctaWin": "Pour Windows",
     "note": "Gratuit · macOS 14 ou ultérieur et Windows 64 bits",
@@ -41,7 +41,7 @@
     "title": "Quatre étapes, un seul endroit",
     "sub": "Plus besoin de jongler entre un convertisseur, un éditeur audio et le site de Yoto.",
     "steps": [
-      { "title": "Importer", "text": "Collez un lien YouTube ou choisissez un fichier audio sur votre ordinateur.", "family": "peach" },
+      { "title": "Importer", "text": "Choisissez un fichier audio sur votre ordinateur ou glissez-le dans l’application.", "family": "peach" },
       { "title": "Découper", "text": "Retirez l’intro ou le générique. L’original est toujours conservé.", "family": "sky" },
       { "title": "Composer", "text": "Créez une playlist, ajoutez vos pistes et donnez à chacune sa petite icône.", "family": "lilac" },
       { "title": "Écouter", "text": "Choisissez le lecteur de la chambre et lancez la playlist depuis l’app.", "family": "mint" }
@@ -53,9 +53,9 @@
     "play": "Lire l’animation",
     "scenes": {
       "import": {
-        "title": "Collez un lien, récupérez la chanson",
-        "text": "Collez une vidéo ou une playlist YouTube publique, ou ajoutez un fichier de votre ordinateur. L’audio est téléchargé sur votre ordinateur et attend dans votre médiathèque, prêt à écouter.",
-        "alt": "Animation de l’application : un lien YouTube est collé dans Importer de l’audio, puis Importer est choisi ; la tâche apparaît dans Activités, se télécharge, devient prête dans la médiathèque, et Écouter ouvre la chanson dans la Médiathèque.",
+        "title": "Ajoutez un fichier, retrouvez-le dans la médiathèque",
+        "text": "Choisissez un fichier audio sur votre ordinateur ou glissez-le dans l’application. L’application en garde sa propre copie dans votre médiathèque, où la chanson attend, prête à écouter.",
+        "alt": "Animation de l’application : Ajouter un fichier audio est choisi dans Importer de l’audio ; le fichier apparaît dans Activités, son audio est analysé, il devient prêt dans la médiathèque, et Écouter ouvre la chanson dans la Médiathèque.",
         "guideSlug": "imports",
         "guideLabel": "Lire le guide d’import"
       },
@@ -79,7 +79,7 @@
     "title": "Ce que vous pouvez faire",
     "sub": "Vos fichiers restent sur votre ordinateur. Vos playlists vivent sur votre compte Yoto, et les changements y sont envoyés directement.",
     "items": [
-      { "text": "Importer des fichiers audio ou coller un lien YouTube.", "family": "peach", "pixel": "note" },
+      { "text": "Importer des fichiers audio depuis votre ordinateur.", "family": "peach", "pixel": "note" },
       { "text": "Écouter et découper l’audio en gardant l’original.", "family": "sky", "pixel": "star" },
       { "text": "Créer et modifier vos playlists directement sur votre compte Yoto.", "family": "lilac", "pixel": "moon" },
       { "text": "Choisir parmi les icônes pixel de Yoto ou importer vos images.", "family": "butter", "pixel": "sun" },
@@ -88,14 +88,14 @@
   },
   "story": {
     "title": "Un parent, un tout-petit et une poignée de chansons",
-    "body": "Le catalogue Yoto est formidable. Mais mon enfant de deux ans avait une liste bien plus courte : quelques comptines préférées, en boucle. Celles qu’on aimait étaient sur YouTube, et souvent pas dans notre langue. Yoto permet d’ajouter son propre audio et ouvre son API aux développeurs : j’ai réuni toutes les étapes dans une seule app.",
+    "body": "Le catalogue Yoto est formidable. Mais mon enfant de deux ans avait une liste bien plus courte : quelques comptines préférées, en boucle. Celles qu’on aimait n’étaient souvent pas dans notre langue. Yoto permet d’ajouter son propre audio et ouvre son API aux développeurs : j’ai réuni toutes les étapes dans une seule app.",
     "sign": "Damien, parent et développeur"
   },
   "faq": {
     "title": "Questions fréquentes",
     "items": [
       { "q": "Est-ce une application officielle Yoto ?", "a": "Non. YotoMediaManager est une application indépendante, construite sur l’API que Yoto met à disposition des développeurs. Vous vous connectez avec votre propre compte Yoto, sur le site de Yoto." },
-      { "q": "Une version mobile pour iOS ou Android est-elle prévue ?", "a": "Non, aucune version mobile n’est prévue. L’import audio depuis YouTube est au cœur de l’application. Les restrictions de l’App Store et de Google Play sur le téléchargement de médias ne permettent pas d’y proposer cette fonction dans sa forme actuelle." },
+      { "q": "Une version mobile pour iOS ou Android est-elle prévue ?", "a": "Non, aucune version mobile n’est prévue. L’application est conçue pour les ordinateurs Mac et Windows." },
       { "q": "Où sont stockés mes fichiers ?", "a": "Votre médiathèque reste sur votre ordinateur. Seul l’audio que vous ajoutez à une playlist est envoyé sur votre compte Yoto." },
       { "q": "Faut-il un compte Yoto ?", "a": "Pour importer et découper de l’audio, non. Pour créer des playlists et les écouter sur un lecteur, oui." },
       { "q": "Mes originaux sont-ils modifiés quand je découpe ?", "a": "Jamais. La découpe crée une version à côté de l’original, que vous pouvez exporter à tout moment." },
@@ -150,19 +150,12 @@
     "updates": "Mises à jour",
     "ready": "Prêt.",
     "importTitle": "Importer de l’audio",
-    "importSub": "Depuis YouTube ou depuis un fichier de votre ordinateur.",
-    "ytLabel": "Lien YouTube",
-    "ytUrl": "youtube.com/watch?v=une-souris-verte",
-    "ytHint": "Une vidéo ou une playlist publique. On récupère seulement l’audio ; pour une playlist, vous choisirez les vidéos à garder.",
-    "importBtn": "Importer",
-    "lookingUp": "Recherche…",
-    "statusLookup": "Recherche du titre et des informations YouTube…",
-    "statusStarted": "Import de « Une souris verte » lancé. Suivez sa progression dans « Imports ».",
+    "importSub": "Depuis un fichier de votre ordinateur.",
     "addFile": "Ajouter un fichier audio",
     "dropHint": "ou glissez-le ici · MP3, M4A, WAV…",
     "activities": "Activités",
-    "jobTitle": "YouTube · Une souris verte",
-    "downloading": "Téléchargement…",
+    "jobFile": "une-souris-verte.mp3",
+    "analysing": "Analyse de l’audio…",
     "readyInLibrary": "Prêt dans la médiathèque",
     "listen": "Écouter",
     "cancel": "Annuler",
@@ -176,16 +169,16 @@
     "originalKept": "Original conservé",
     "song": {
       "title": "Une souris verte",
-      "meta": "1 min 52 s · YouTube",
+      "meta": "1 min 52 s · Fichier audio",
       "clock": "1:52",
-      "cutMeta": "1 min 23 s · YouTube",
+      "cutMeta": "1 min 23 s · Fichier audio",
       "cutClock": "1:23"
     },
     "library": [
       { "title": "Berceuse de Brahms", "meta": "3 min 21 s · Fichier audio", "icon": "moon", "family": "lilac" },
-      { "title": "Dodo, l’enfant do", "meta": "2 min 40 s · YouTube", "icon": "sheep", "family": "sky" },
-      { "title": "Frère Jacques", "meta": "1 min 40 s · YouTube", "icon": "bell", "family": "butter", "trimmed": true },
-      { "title": "Une souris verte", "meta": "1 min 52 s · YouTube", "isNew": true },
+      { "title": "Dodo, l’enfant do", "meta": "2 min 40 s · Fichier audio", "icon": "sheep", "family": "sky" },
+      { "title": "Frère Jacques", "meta": "1 min 40 s · Fichier audio", "icon": "bell", "family": "butter", "trimmed": true },
+      { "title": "Une souris verte", "meta": "1 min 52 s · Fichier audio", "isNew": true },
       { "title": "Vive le vent", "meta": "2 min 12 s · Fichier audio" }
     ],
     "chooseIcon": "Choisir une icône",

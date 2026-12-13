@@ -55,4 +55,4 @@ Une playlist enregistrée sur votre compte ne se trouve pas encore sur une carte
 
 Les intitulés peuvent varier selon la langue et la version de l’application Yoto. Le [guide officiel Yoto](https://support.yotoplay.com/en_gb/how-to-add-your-own-mp3-files-to-a-yoto-card-rJl2utiQfe) détaille cette association. YotoMediaManager prépare la playlist ; il ne réalise pas cette liaison physique.
 
-Pour aller plus loin : [importer depuis YouTube](imports.md), [préparer les pistes](prepare-audio.md) ou [modifier la playlist et ses icônes](playlists.md).
+Pour aller plus loin : [importer de l’audio](imports.md), [préparer les pistes](prepare-audio.md) ou [modifier la playlist et ses icônes](playlists.md).

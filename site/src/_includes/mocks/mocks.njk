@@ -45,7 +45,7 @@
 
 {# The status line under every screen, with « Mises à jour » at its right. #}
 {% macro statusBar(t, text) %}
-<div class="m-statusbar"><span class="m-statusline" data-statusline>{{ text }}</span><span class="m-updates">{{ t.mock.updates }}</span></div>
+<div class="m-statusbar"><span class="m-statusline">{{ text }}</span><span class="m-updates">{{ t.mock.updates }}</span></div>
 {% endmacro %}
 
 {% macro cursor() %}
@@ -86,7 +86,6 @@
 <div class="m-view m-view-library">
   <div class="m-head">
     <div><h3>{{ t.mock.libraryTitle }}</h3><small data-lib-meta data-before="{{ t.mock.libraryMeta | fill({ n: (t.mock.library | length) - 1 }) }}" data-after="{{ t.mock.libraryMeta | fill({ n: t.mock.library | length }) }}">{{ t.mock.libraryMeta | fill({ n: t.mock.library | length }) }}</small></div>
-    <span class="m-btn m-btn-outline m-hide-md">{{ icon("link", 14, 2.6) }}{{ t.mock.ytLabel }}</span>
     <span class="m-btn m-btn-primary m-hide-xs">{{ icon("plus", 14, 2.8) }}{{ t.mock.addFile }}</span>
   </div>
   <div class="m-search">{{ icon("search", 15, 2.4) }}<span>{{ t.mock.search }}</span></div>
@@ -113,7 +112,7 @@
 </div>
 {% endmacro %}
 
-{# ── 1 · Import: paste a link → the task downloads → ready in the library ── #}
+{# ── 1 · Import: add a file → its audio is analysed → ready in the library ── #}
 {% macro importScene(t) %}
 <div class="mock" data-mock="import" aria-hidden="true">
   {{ chrome() }}
@@ -122,24 +121,14 @@
     <div class="m-main">
       <div class="m-view m-view-imports">
         <div class="m-head"><div><h3>{{ t.mock.importTitle }}</h3><small>{{ t.mock.importSub }}</small></div></div>
-        <div class="m-imp-row">
-          <div class="m-card m-yt">
-            <div class="m-yt-label"><span class="tile f-peach m-yt-ic">{{ icon("monitorPlay", 15) }}</span>{{ t.mock.ytLabel }}</div>
-            <div class="m-yt-row">
-              <span class="m-field is-focus is-empty" data-field><span class="m-ph">https://www.youtube.com/watch?v=…</span><span class="m-typed" data-typed data-text="{{ t.mock.ytUrl }}"></span><span class="m-caret"></span></span>
-              <span class="m-btn m-btn-primary" data-import-btn data-idle="{{ t.mock.importBtn }}" data-busy="{{ t.mock.lookingUp }}" data-say-busy="{{ t.mock.statusLookup }}" data-say-started="{{ t.mock.statusStarted }}"><span class="m-btn-spin"></span><span data-label>{{ t.mock.importBtn }}</span></span>
-            </div>
-            <small class="m-hint">{{ t.mock.ytHint }}</small>
-          </div>
-          <div class="m-drop m-hide-sm">
-            <span class="m-drop-ic">{{ icon("upload", 17) }}</span>
-            <b>{{ t.mock.addFile }}</b>
-            <small>{{ t.mock.dropHint }}</small>
-          </div>
+        <div class="m-drop" data-add-file>
+          <span class="m-drop-ic">{{ icon("upload", 17) }}</span>
+          <b>{{ t.mock.addFile }}</b>
+          <small>{{ t.mock.dropHint }}</small>
         </div>
         <div class="m-acts">
           <b class="m-acts-title">{{ t.mock.activities }}</b>
-          <div class="m-job is-shown" data-job data-running-title="{{ t.mock.jobTitle }}" data-done-title="{{ t.mock.song.title }}" data-running="{{ t.mock.downloading }}" data-done="{{ t.mock.readyInLibrary }}">
+          <div class="m-job is-shown" data-job data-running-title="{{ t.mock.jobFile }}" data-done-title="{{ t.mock.song.title }}" data-running="{{ t.mock.analysing }}" data-done="{{ t.mock.readyInLibrary }}">
             <div class="m-job-top">
               <span class="m-spin f-butter"></span>
               <span class="m-ok">{{ icon("check", 12, 3.6) }}</span>

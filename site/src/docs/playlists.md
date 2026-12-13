@@ -25,7 +25,7 @@ The list represents your Yoto playlists. A cache keeps the latest loaded data av
 
 ![The Add media dialog: each media of the library with its icon or an empty slot, the version to send, and Add (1) for the ticked song](images/playlist-add-en.png)
 
-A media without an icon arrives with an empty icon slot; you can choose its icon right after (see below). `Import audio` opens the `Imports` screen so you can add a file or YouTube link to your library. Prepare that audio, then return to the playlist and select it. Importing into the library does not automatically add media to a playlist.
+A media without an icon arrives with an empty icon slot; you can choose its icon right after (see below). `Import audio` opens the `Imports` screen so you can add an audio file to your library. Prepare that audio, then return to the playlist and select it. Importing into the library does not automatically add media to a playlist.
 
 Versions already uploaded to the active account are reused. A new trim may require another upload. The original remains on your computer.
 

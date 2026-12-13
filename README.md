@@ -7,7 +7,7 @@
 <p><strong>The songs they ask for. The stories in your language. All on their Yoto.</strong></p>
 
 <p>
-  A desktop app for parents with a Yoto at home: import audio from a file or a YouTube link,<br>
+  A desktop app for parents with a Yoto at home: import an audio file from your computer,<br>
   keep just the right part, and add it to a playlist on your Yoto account. No command line, no audio editor.
 </p>
 
@@ -34,7 +34,7 @@
 
 ## Why it exists
 
-Yoto has a wonderful catalogue, with hundreds of stories, songs and adventures to discover. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. The ones we loved were on YouTube, and I wanted to hear them coming from our Yoto.
+Yoto has a wonderful catalogue, with hundreds of stories, songs and adventures to discover. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. I wanted to hear the ones we loved coming from our Yoto.
 
 Much of the content I found was in English or aimed at older children. Sometimes, what your family wants is a particular song, a familiar story in another language, or simply something that isn't in the catalogue.
 
@@ -44,7 +44,7 @@ I built **YotoMediaManager** to bring the whole process into one place: find the
 
 ## What it does
 
-- **Import from a file or a YouTube link.** A single video or a whole public playlist, where you pick the videos to keep. Only the audio is kept, and titles are tidied up for you.
+- **Import your audio files.** Choose them or drag them into the app: MP3, M4A, WAV and more.
 - **Keep just the right part.** Listen, drag the two handles to cut the intro or the credits, and the original stays untouched in your library.
 - **Even volume.** Loud and quiet songs end up at a similar level, so nobody reaches for the volume button between tracks.
 - **Playlists on your Yoto account.** Create them, reorder chapters and tracks, and changes are saved on their own. Audio that is too long for one Yoto track is split into parts for you.
@@ -65,7 +65,7 @@ You need the Rust toolchain pinned in `rust-toolchain.toml` and a Yoto developer
 
 ```sh
 cp .env.example .env          # then set YOTO_CLIENT_ID
-python3 scripts/prepare_tools.py --target aarch64-apple-darwin   # yt-dlp, deno, FFmpeg into tools/
+python3 scripts/prepare_tools.py --target aarch64-apple-darwin   # FFmpeg into tools/
 YOTO_DEV_TOOLS=tools/aarch64-apple-darwin cargo run -p yoto-desktop
 ```
 
