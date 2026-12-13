@@ -54,7 +54,7 @@ pub(super) fn open(view: &mut AppView, window: &mut Window, cx: &mut Context<App
                 // Even switching back must not revive an old asynchronous request.
                 picker.invalidated = true;
                 picker.fail(
-                    tr!("Le compte Yoto a changé. Fermez cette fenêtre et recommencez.").into(),
+                    tr!("Le compte a changé. Fermez cette fenêtre et recommencez.").into(),
                     cx,
                 );
             }
@@ -103,7 +103,7 @@ impl PlaylistPicker {
     fn append(&mut self, id: PlaylistId, window: &mut Window, cx: &mut Context<Self>) {
         if !self.active(cx) {
             self.fail(
-                tr!("Le compte Yoto a changé. Fermez cette fenêtre et recommencez.").into(),
+                tr!("Le compte a changé. Fermez cette fenêtre et recommencez.").into(),
                 cx,
             );
             return;
@@ -216,8 +216,7 @@ impl PlaylistPicker {
                     }
                     if !picker.active(cx) {
                         picker.fail(
-                            tr!("Le compte Yoto a changé. Fermez cette fenêtre et recommencez.")
-                                .into(),
+                            tr!("Le compte a changé. Fermez cette fenêtre et recommencez.").into(),
                             cx,
                         );
                         return;
@@ -313,7 +312,9 @@ impl Render for PlaylistPicker {
                 ));
             }
             if rows.is_empty() && !syncing {
-                list = list.child(theme::note(tr!("Aucune playlist Yoto. Créez une playlist dans l’onglet Playlists, puis revenez ici.")));
+                list = list.child(theme::note(tr!(
+                    "Aucune playlist. Créez une playlist dans l’onglet Playlists, puis revenez ici."
+                )));
             }
         }
         let count = self.batch.len();
@@ -340,7 +341,7 @@ impl Render for PlaylistPicker {
         let error = if active {
             self.error.clone().or(sync_error)
         } else {
-            Some(tr!("Le compte Yoto a changé. Fermez cette fenêtre et recommencez.").into())
+            Some(tr!("Le compte a changé. Fermez cette fenêtre et recommencez.").into())
         };
         if let Some(error) = error {
             body = body.child(theme::note(error));

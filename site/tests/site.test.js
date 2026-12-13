@@ -91,14 +91,31 @@ test("normalization is permanent, loop-free and never replaces missing pages wit
   for (const path of ["404.html", "fr/404.html"]) assert.equal(meta(read(path), "robots"), "noindex");
   const config = JSON.parse(readFileSync(new URL("../wrangler.jsonc", import.meta.url), "utf8"));
   assert.equal(config.assets.not_found_handling, "404-page");
-  assert.equal(config.name, "yoto-media-manager");
+  assert.equal(config.name, "spool");
   assert.equal(config.assets.run_worker_first, true);
   assert.equal(config.workers_dev, true);
   assert.deepEqual(config.routes.map((route) => [route.pattern, route.custom_domain]), [
-    ["yotomediamanager.app", true],
-    ["www.yotomediamanager.app", true],
-    ["yotomediamanager.damiengoehrig.ca", true],
+    ["spool.damiengoehrig.ca", true],
   ]);
+});
+
+test("branding keeps the trademark out of titles, descriptions and headings", () => {
+  for (const { url, html } of pages) {
+    const branded = [
+      html.match(/<title>([^<]+)<\/title>/)[1],
+      meta(html, "description"), meta(html, "og:title"), meta(html, "og:site_name"), meta(html, "twitter:title"),
+      html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)[1],
+    ];
+    for (const text of branded) assert.doesNotMatch(text, /yoto/i, url.href);
+    assert.match(meta(html, "og:site_name"), /^Spool$/, url.href);
+    // The update guide names the previous app names that migrate to Spool.
+    if (!url.pathname.endsWith("/docs/updates/")) {
+      assert.doesNotMatch(html.replace(/\/releases\/download\/[^"]+/g, ""), /yotomediamanager|yoto-media-manager/i, url.href);
+    }
+  }
+  const notice = { en: "Yoto is a trademark of Yoto Limited. Spool is not affiliated with, endorsed by, or sponsored by Yoto Limited.",
+    fr: "Yoto est une marque de Yoto Limited. Spool n’est ni affilié à Yoto Limited, ni approuvé ou sponsorisé par elle." };
+  for (const { url, html } of pages) assert.ok(html.includes(notice[url.pathname.startsWith("/fr/") ? "fr" : "en"]), url.href);
 });
 
 test("static asset CSP uses literal policy syntax rather than HTML entities", () => {

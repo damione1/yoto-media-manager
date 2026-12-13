@@ -44,15 +44,20 @@ impl AppVersion {
     }
 }
 const PUBLIC_KEY: &str = include_str!("../../../distribution/updater.pub");
+/// Installed YotoMediaManager releases read `latest.json` from the former repository URL,
+/// which keeps pointing at archives in the format they accept. This manifest is Spool's.
 const MANIFEST_URL: &str =
-    "https://github.com/damione1/yoto-media-manager/releases/latest/download/latest.json";
-const RELEASE_DOWNLOADS: &str = "https://github.com/damione1/yoto-media-manager/releases/download";
-/// The application's file name: `YotoMediaManager.app` on macOS, the
-/// `YotoMediaManager` folder on Windows, and the prefix of update archives.
-const APP_NAME: &str = "YotoMediaManager";
-/// The name releases used before the rename. Archives and installations still carrying
-/// it are accepted during the transition; a macOS `Yoto.app` is renamed when updated.
-const LEGACY_APP_NAME: &str = "Yoto";
+    "https://github.com/damione1/spool/releases/latest/download/spool-latest.json";
+const RELEASE_DOWNLOADS: &str = "https://github.com/damione1/spool/releases/download";
+/// The application's file name: `Spool.app` on macOS, the `Spool` folder on Windows,
+/// and the prefix of update archives.
+const APP_NAME: &str = "Spool";
+/// Every accepted application name, newest first: earlier releases used the others, and
+/// archives and installations still carrying them are accepted. A macOS bundle under an
+/// older name is renamed to a newer one when updated.
+const APP_NAMES: [&str; 3] = [APP_NAME, "YotoMediaManager", "Yoto"];
+/// Prefix of the signed trusted comment, kept as released clients expect it.
+const SIGNATURE_LABEL: &str = "YotoMediaManager";
 const MAX_ARCHIVE: u64 = 1_500_000_000;
 const MAX_EXPANDED: u64 = 4_000_000_000;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -74,13 +79,13 @@ impl Platform {
         }
     }
     /// Update archive file names a release may publish, current name first.
-    fn archive_names(self, version: &Version) -> [String; 2] {
+    fn archive_names(self, version: &Version) -> [String; 3] {
         let (platform, extension) = match self {
             Self::MacArm => ("darwin-aarch64", "tar.gz"),
             Self::MacIntel => ("darwin-x86_64", "tar.gz"),
             Self::Windows => ("windows-x86_64", "zip"),
         };
-        [APP_NAME, LEGACY_APP_NAME].map(|name| format!("{name}-{version}-{platform}.{extension}"))
+        APP_NAMES.map(|name| format!("{name}-{version}-{platform}.{extension}"))
     }
 }
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -171,7 +176,7 @@ impl Updater {
     }
     fn for_version(version: AppVersion) -> Result<Arc<Self>, UpdateError> {
         let client = reqwest::Client::builder()
-            .user_agent(format!("YotoMediaManager/{CURRENT_VERSION}"))
+            .user_agent(format!("Spool/{CURRENT_VERSION}"))
             .https_only(true)
             .redirect(reqwest::redirect::Policy::limited(5))
             .timeout(std::time::Duration::from_secs(600))

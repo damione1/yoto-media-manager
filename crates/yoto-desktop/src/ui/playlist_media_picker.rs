@@ -318,7 +318,7 @@ impl Render for MediaPicker {
             }))
             .child(list)
             .child(theme::note(tr!(
-                "L’audio est envoyé à Yoto avant d’apparaître dans votre playlist. Pas d’icône ? Choisissez-la dans la Médiathèque, ou plus tard dans la playlist."
+                "L’audio est envoyé dans votre compte avant d’apparaître dans votre playlist. Pas d’icône ? Choisissez-la dans la Médiathèque, ou plus tard dans la playlist."
             )))
             .child(actions)
             .children(busy.then(|| {

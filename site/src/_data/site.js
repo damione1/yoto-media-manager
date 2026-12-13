@@ -9,12 +9,12 @@
 import { buildOrigin } from "../../origins.js";
 import release from "./release.js";
 
-const repo = "https://github.com/damione1/yoto-media-manager";
+const repo = "https://github.com/damione1/spool";
 
 export default async function () {
   const published = await release();
   return {
-  name: "YotoMediaManager",
+  name: "Spool",
   url: buildOrigin(process.env.SITE_URL || undefined),
   repo,
   releases: `${repo}/releases`,

@@ -14,7 +14,7 @@ pub fn render(view: &mut AppView, cx: &mut Context<AppView>) -> AnyElement {
         .gap(px(18.))
         .child(theme::screen_header(
             tr!("Compte et synchronisation"),
-            tr!("Votre collection personnelle, sur cet ordinateur et sur Yoto."),
+            tr!("Votre collection personnelle, sur cet ordinateur et dans votre compte."),
         ))
         .child(
             div()
@@ -96,7 +96,7 @@ fn account_menu(
                     window,
                     cx,
                     tr!("Déconnecter ce compte Yoto ?"),
-                    tr!("Les envois en cours vers Yoto seront interrompus. Vos playlists restent sur votre compte Yoto et votre médiathèque reste sur cet ordinateur. Vous pourrez vous reconnecter à tout moment."),
+                    tr!("Les envois en cours seront interrompus. Vos playlists restent dans votre compte Yoto et votre médiathèque reste sur cet ordinateur. Vous pourrez vous reconnecter à tout moment."),
                     tr!("Déconnecter"),
                     move |_, cx| {
                         let _ = owner
@@ -157,7 +157,7 @@ fn accounts(view: &AppView, cx: &mut Context<AppView>) -> Vec<AnyElement> {
                     22.,
                 ))
                 .child(theme::note(tr!(
-                    "Connectez Yoto pour retrouver vos playlists et les envoyer à vos lecteurs. Votre médiathèque reste disponible hors ligne."
+                    "Connectez votre compte Yoto pour retrouver vos playlists et les envoyer à vos lecteurs. Votre médiathèque reste disponible hors ligne."
                 )))
                 .children(view.snapshot.accounts.is_empty().then(|| {
                     div()
@@ -507,7 +507,7 @@ fn advanced_mode(view: &AppView, cx: &mut Context<AppView>) -> AnyElement {
                 ),
         )
         .child(theme::note(tr!(
-            "Affiche les réglages techniques : lecture interactive, événements des pistes, plages aléatoires et flux audio dans les playlists ; valeurs Yoto, raccourcis et commandes techniques des lecteurs ; ouverture d’une autre médiathèque. Inutile au quotidien."
+            "Affiche les réglages techniques : lecture interactive, événements des pistes, plages aléatoires et flux audio dans les playlists ; valeurs brutes, raccourcis et commandes techniques des lecteurs ; ouverture d’une autre médiathèque. Inutile au quotidien."
         )));
     if view.advanced {
         card.child(other_library(cx)).into_any_element()

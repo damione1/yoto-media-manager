@@ -137,12 +137,12 @@ impl PlaylistSyncState {
     pub fn label(&self) -> &'static str {
         match self {
             Self::LocalOnly => "Sur cet ordinateur",
-            Self::CloudOnly => "Sur Yoto",
-            Self::Synced => "Sur Yoto",
-            Self::Modified => "Modification à confirmer sur Yoto",
-            Self::Publishing => "Envoi vers Yoto…",
+            Self::CloudOnly => "Dans votre compte",
+            Self::Synced => "Dans votre compte",
+            Self::Modified => "Modification à confirmer",
+            Self::Publishing => "Envoi en cours…",
             Self::AuthenticationRequired => "Reconnectez votre compte Yoto",
-            Self::Conflict => "Modifiée sur Yoto · à vérifier",
+            Self::Conflict => "Modifiée ailleurs · à vérifier",
             Self::Uncertain => "Publication à vérifier",
             Self::Failed { .. } => "Envoi échoué · voir les détails",
         }

@@ -68,7 +68,7 @@ class UpdaterReleaseTests(unittest.TestCase):
         self.addCleanup(self.patch.stop)
         for target, (platform, extension) in release.PLATFORMS.items():
             if extension == "tar.gz":
-                app = self.root / "dist" / target / "YotoMediaManager.app"
+                app = self.root / "dist" / target / "Spool.app"
                 (app / "Contents/MacOS").mkdir(parents=True)
                 (app / "Contents/MacOS/yoto-desktop").write_bytes(b"test desktop")
                 (app / "Contents/Resources").mkdir()
@@ -108,29 +108,38 @@ class UpdaterReleaseTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"YOTO_UPDATER_PRIVATE_KEY": base64.b64encode(b"disposable-test-key").decode()}), mock.patch.object(release.subprocess, "run", side_effect=self.fake_minisign):
             folder = self.build_all()
             release.assemble(folder)
-        manifest = json.loads((folder / "latest.json").read_text())
-        self.assertEqual(manifest["version"], self.version)
-        self.assertEqual(set(manifest["platforms"]), {pair[0] for pair in release.PLATFORMS.values()})
-        for platform, extension in release.PLATFORMS.values():
-            archive = folder / f"YotoMediaManager-{self.version}-{platform}.{extension}"
-            self.assertEqual(manifest["platforms"][platform]["size"], archive.stat().st_size)
-            self.assertEqual(
-                manifest["platforms"][platform]["url"],
-                f"https://github.com/damione1/yoto-media-manager/releases/download/v{self.version}/{archive.name}",
-            )
-            if extension == "tar.gz":
-                with tarfile.open(archive) as reader:
-                    link = reader.getmember("YotoMediaManager.app/Contents/Resources/current")
-                    self.assertTrue(link.issym())
-                    self.assertEqual(link.linkname, "../MacOS/yoto-desktop")
-            else:
-                with zipfile.ZipFile(archive) as reader:
-                    self.assertEqual(set(reader.namelist()), {
-                        "YotoMediaManager/yoto-desktop.exe", "YotoMediaManager/yoto-mcp.exe",
-                        "YotoMediaManager/tools/ffmpeg.exe", "YotoMediaManager/tools/nested/manifest.json",
-                        "YotoMediaManager/THIRD-PARTY-NOTICES.md",
-                        "YotoMediaManager/LICENSE",
-                    })
+        channels = {
+            "spool-latest.json": ("Spool", "damione1/spool"),
+            "latest.json": ("YotoMediaManager", "damione1/yoto-media-manager"),
+        }
+        for manifest_name, (name, repository) in channels.items():
+            manifest = json.loads((folder / manifest_name).read_text())
+            self.assertEqual(manifest["version"], self.version)
+            self.assertEqual(set(manifest["platforms"]), {pair[0] for pair in release.PLATFORMS.values()})
+            for platform, extension in release.PLATFORMS.values():
+                with self.subTest(manifest=manifest_name, platform=platform):
+                    archive = folder / f"{name}-{self.version}-{platform}.{extension}"
+                    self.assertEqual(manifest["platforms"][platform]["size"], archive.stat().st_size)
+                    self.assertEqual(
+                        manifest["platforms"][platform]["url"],
+                        f"https://github.com/{repository}/releases/download/v{self.version}/{archive.name}",
+                    )
+                    signature = archive.with_name(archive.name + ".minisig").read_text().splitlines()[2]
+                    self.assertEqual(signature, "trusted comment: YotoMediaManager " + archive.name)
+                    if extension == "tar.gz":
+                        with tarfile.open(archive) as reader:
+                            self.assertEqual({member.name.split("/")[0] for member in reader.getmembers()}, {name + ".app"})
+                            link = reader.getmember(name + ".app/Contents/Resources/current")
+                            self.assertTrue(link.issym())
+                            self.assertEqual(link.linkname, "../MacOS/yoto-desktop")
+                    else:
+                        with zipfile.ZipFile(archive) as reader:
+                            self.assertEqual(set(reader.namelist()), {
+                                f"{name}/yoto-desktop.exe", f"{name}/yoto-mcp.exe",
+                                f"{name}/tools/ffmpeg.exe", f"{name}/tools/nested/manifest.json",
+                                f"{name}/THIRD-PARTY-NOTICES.md",
+                                f"{name}/LICENSE",
+                            })
         self.assertFalse(list(self.root.rglob("private.key")))
 
     def test_incomplete_release_and_metadata_mismatch_are_rejected(self):
@@ -142,6 +151,7 @@ class UpdaterReleaseTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 release.assemble(folder)
             self.assertFalse((folder / "latest.json").exists())
+            self.assertFalse((folder / "spool-latest.json").exists())
             for field, value in [("version", "9.0.0"), ("platform", "darwin-aarch64"), ("url", "https://untrusted.example/archive.zip"), ("size", 1), ("signature", "invalid")]:
                 with self.subTest(field=field):
                     metadata = json.loads(original)
@@ -150,6 +160,15 @@ class UpdaterReleaseTests(unittest.TestCase):
                     with self.assertRaises(SystemExit):
                         release.assemble(folder)
                     self.assertFalse((folder / "latest.json").exists())
+                    self.assertFalse((folder / "spool-latest.json").exists())
+            path.write_text(original)
+            legacy = folder / "windows-x86_64-legacy.json"
+            metadata = json.loads(legacy.read_text())
+            metadata["url"] = metadata["url"].replace("damione1/yoto-media-manager", "damione1/spool")
+            legacy.write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(SystemExit, "Mismatched release artifact"):
+                release.assemble(folder)
+            self.assertFalse((folder / "spool-latest.json").exists())
 
     @unittest.skipUnless(shutil.which("minisign"), "minisign is needed for the independent signing integration test")
     def test_real_signatures_require_matching_bytes_and_release_identity(self):
@@ -165,14 +184,14 @@ class UpdaterReleaseTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"YOTO_UPDATER_PRIVATE_KEY": key}), mock.patch.object(release.subprocess, "run", side_effect=quiet_run):
             folder = self.build_all()
             release.assemble(folder)
-            archive = folder / "YotoMediaManager-1.2.3-windows-x86_64.zip"
+            archive = folder / "Spool-1.2.3-windows-x86_64.zip"
             original = archive.read_bytes()
             archive.write_bytes(bytes([original[0] ^ 1]) + original[1:])
             with self.assertRaises(subprocess.CalledProcessError):
                 release.assemble(folder)
             archive.write_bytes(original)
             signature = archive.with_name(archive.name + ".minisig")
-            quiet_run(["minisign", "-S", "-s", str(private), "-m", str(archive), "-x", str(signature), "-t", "YotoMediaManager YotoMediaManager-1.0.0-windows-x86_64.zip"], check=True)
+            quiet_run(["minisign", "-S", "-s", str(private), "-m", str(archive), "-x", str(signature), "-t", "YotoMediaManager Spool-1.0.0-windows-x86_64.zip"], check=True)
             metadata_path = folder / "windows-x86_64.json"
             metadata = json.loads(metadata_path.read_text())
             metadata["signature"] = base64.b64encode(signature.read_bytes()).decode()

@@ -41,7 +41,7 @@ pub fn init(profile: &Path, version: &str) -> std::io::Result<()> {
     let file = options.open(directory.join(format!("desktop-{}.log", std::process::id())))?;
     let _ = LOG.set(Mutex::new(file));
     record(format_args!(
-        "Starting YotoMediaManager {version}, pid={}, executable={:?}, update_helper={}",
+        "Starting Spool {version}, pid={}, executable={:?}, update_helper={}",
         std::process::id(),
         std::env::current_exe().ok(),
         std::env::args_os()

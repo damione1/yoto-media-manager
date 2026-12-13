@@ -11,7 +11,7 @@ from pathlib import Path
 # sentence in the English catalogue is not a translation; make any new exception an
 # explicit review decision.
 UNCHANGED_ENGLISH = {
-    "Audio", "Description", "Image", "Image {number}", "Imports", "Original",
+    "Audio", "Catalogue", "Description", "Image", "Image {number}", "Imports", "Original",
     "Original · {duration}", "Pause", "Playlists", "Podcasts", "Radio", "Streaming",
     "Volume", "{count} playlist", "{count} playlists", "Version {version} ({origin})",
     # Units and numbers only.

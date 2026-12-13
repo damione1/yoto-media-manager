@@ -11,7 +11,7 @@ if version is None and not a.dev:raise SystemExit('A release bundle requires YOT
 bundle_version=version or '0.0.0'
 # The bundle identifier stays dev.yoto.desktop(.dev): keychain items, permissions and the
 # updater's signing check are tied to it, so renaming the bundle must not change it.
-name='YotoMediaManager Dev' if a.dev else 'YotoMediaManager';out_dir=a.output_dir if a.output_dir is not None else ROOT/'dist'/a.target;out=out_dir/(name+'.app');out.parent.mkdir(parents=True,exist_ok=True)
+name='Spool Dev' if a.dev else 'Spool';out_dir=a.output_dir if a.output_dir is not None else ROOT/'dist'/a.target;out=out_dir/(name+'.app');out.parent.mkdir(parents=True,exist_ok=True)
 if out.exists():shutil.rmtree(out)
 mac=out/'Contents/MacOS';resources=out/'Contents/Resources';mac.mkdir(parents=True);resources.mkdir()
 profile='debug' if a.dev else 'release';build=ROOT/'target'/a.target/profile
@@ -54,5 +54,5 @@ run([mac/'yoto-mcp','--self-test'])
 if not a.dev:
     archive=out.parent/'notarize.zip';run(['ditto','-c','-k','--keepParent',out,archive]);notarize(archive);staple(out);run(['spctl','--assess','--type','execute','--verbose=4',out])
     staging=stage_dmg(out,out.parent);stage=pathlib.Path(staging.name)
-    dmg=out.parent/f'YotoMediaManager-{version}-{a.target}.dmg';run(['hdiutil','create','-volname','YotoMediaManager','-srcfolder',stage,'-ov','-format','UDZO',dmg]);run(['codesign','--timestamp','--sign',a.identity,dmg]);notarize(dmg);staple(dmg);run(['spctl','--assess','--type','open','--context','context:primary-signature','--verbose=4',dmg]);staging.cleanup()
+    dmg=out.parent/f'Spool-{version}-{a.target}.dmg';run(['hdiutil','create','-volname','Spool','-srcfolder',stage,'-ov','-format','UDZO',dmg]);run(['codesign','--timestamp','--sign',a.identity,dmg]);notarize(dmg);staple(dmg);run(['spctl','--assess','--type','open','--context','context:primary-signature','--verbose=4',dmg]);staging.cleanup()
 print(out)

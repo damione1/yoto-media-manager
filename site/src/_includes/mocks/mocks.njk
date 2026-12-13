@@ -197,14 +197,14 @@
 </div>
 {% endmacro %}
 
-{# ── 3 · Playlist: Add media → tick → Add (1) → the row lands, on Yoto;
+{# ── 3 · Playlist: Add media → tick → Add (1) → the row lands, synced;
        then its empty icon slot → Choose an icon → Use this icon ── #}
-{% macro trackRow(n, title, meta, iconSlot, onYoto, cls = "") %}
+{% macro trackRow(n, title, meta, iconSlot, synced, cls = "") %}
 <div class="m-track{% if cls %} {{ cls }}{% endif %}">
   <span class="m-num">{{ n }}</span>
   {{ iconSlot | safe }}
   <span class="m-row-text"><b>{{ title }}</b><small>{{ meta }}</small></span>
-  <span class="m-tag f-mint">{{ onYoto }}</span>
+  <span class="m-tag f-mint">{{ synced }}</span>
   <span class="m-round f-peach m-hide-xs">{{ play(12) }}</span>
   <span class="m-dots">{{ dotsV(15) }}</span>
 </div>
@@ -234,10 +234,10 @@
       </div>
       <div class="m-tracks">
         {%- for r in p.tracks %}
-        {{ trackRow(loop.index, r.title, r.meta, ytile(r.icon, r.family), p.onYoto) }}
+        {{ trackRow(loop.index, r.title, r.meta, ytile(r.icon, r.family), p.synced) }}
         {%- endfor %}
         <div class="m-grow" data-grow><div class="m-grow-in">
-          {{ trackRow(p.tracks | length + 1, p.added.title, p.added.meta, '<span class="m-icon-swap is-set" data-track-icon>' + slot(true) + ytile(p.added.icon, p.added.family) + '</span>', p.onYoto, "is-new") }}
+          {{ trackRow(p.tracks | length + 1, p.added.title, p.added.meta, '<span class="m-icon-swap is-set" data-track-icon>' + slot(true) + ytile(p.added.icon, p.added.family) + '</span>', p.synced, "is-new") }}
         </div></div>
       </div>
     </div>
@@ -269,7 +269,7 @@
 
   <div class="m-dialog m-iconpick" data-icons>
     <h4 class="m-dlg-title">{{ p.iconTitle }}</h4>
-    <span class="m-seg"><span class="is-on">Yoto</span><span>{{ p.iconsMine }}</span><span>{{ p.iconsImages }}</span></span>
+    <span class="m-seg"><span class="is-on">{{ p.iconsCatalog }}</span><span>{{ p.iconsMine }}</span><span>{{ p.iconsImages }}</span></span>
     <div class="m-icons">
       {%- for i in p.iconGrid %}
       <span class="m-icon" data-icon="{{ i }}">{{ i | yicon | safe }}</span>

@@ -77,12 +77,11 @@ pub const PUBLICATION_DURABLE: &str =
 pub const TASK_NEEDS_RESOLUTION: &str = "This task requires a separate resolution";
 pub const TASK_COMPLETED: &str = "This task is already completed";
 pub const TASK_STILL_ACTIVE: &str = "This task is still in progress";
-pub const RESTART_BUSY: &str =
-    "Finish imports, audio processing and Yoto uploads before restarting";
+pub const RESTART_BUSY: &str = "Finish imports, audio processing and uploads before restarting";
 pub const RESTART_PENDING: &str = "An application restart is already pending";
 pub const RESTARTING: &str = "The application is restarting for an update";
 pub const UPDATE_OTHER_INSTANCE: &str =
-    "Close the other Yoto instance or MCP owner before installing an update";
+    "Close the other Spool instance or MCP owner before installing an update";
 pub const UPDATE_HELPER_FAILED: &str = "The update helper could not start";
 pub const OAUTH_PORT_BUSY: &str =
     "OAuth callback port 8787 is occupied. Close the other connection attempt and retry.";

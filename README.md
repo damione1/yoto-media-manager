@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="assets/branding/app-icon.svg" alt="YotoMediaManager icon" width="120">
+<img src="assets/branding/app-icon.svg" alt="Spool icon" width="120">
 
-<h1>YotoMediaManager</h1>
+<h1>Spool</h1>
 
-<p><strong>The songs they ask for. The stories in your language. All on their Yoto.</strong></p>
+<p><strong>The songs they ask for. The stories in your language. All on their player.</strong></p>
 
 <p>
-  A desktop app for parents with a Yoto at home: import an audio file from your computer,<br>
-  keep just the right part, and add it to a playlist on your Yoto account. No command line, no audio editor.
+  A free desktop app for parents: import an audio file from your computer,<br>
+  keep just the right part, and add it to a Make Your Own playlist. Works with Yoto players.
 </p>
 
 <p>
-  <a href="https://github.com/damione1/yoto-media-manager/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/damione1/yoto-media-manager?label=release&color=F26B3A"></a>
+  <a href="https://github.com/damione1/spool/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/damione1/spool?label=release&color=F26B3A"></a>
   <a href="LICENSE"><img alt="License: GPL v3 or later" src="https://img.shields.io/badge/License-GPLv3%2B-blue.svg"></a>
-  <a href="https://github.com/damione1/yoto-media-manager/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/damione1/yoto-media-manager/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/damione1/spool/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/damione1/spool/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Rust" src="https://img.shields.io/badge/Rust-native-B7410E?logo=rust&logoColor=white">
   <img alt="GPUI" src="https://img.shields.io/badge/UI-GPUI-7B61FF">
   <img alt="macOS and Windows" src="https://img.shields.io/badge/platform-macOS%20%C2%B7%20Windows-lightgrey">
@@ -23,6 +23,7 @@
 
 <p>
   <a href="#download"><strong>Download</strong></a> ·
+  <a href="https://spool.damiengoehrig.ca">Website</a> ·
   <a href="#what-it-does">Features</a> ·
   <a href="site/src/docs/index.md">User guide</a> ·
   <a href="#build-from-source">Build from source</a>
@@ -30,32 +31,32 @@
 
 </div>
 
-<p align="center"><img src="assets/readme/playlist.gif" width="820" alt="The YotoMediaManager playlist editor: Add media opens a dialog, a trimmed song is ticked and added to the playlist Evening songs, its empty icon slot gets a star icon, and the playlist goes from Saving to Saved on Yoto."></p>
+<p align="center"><img src="assets/readme/playlist.gif" width="820" alt="The Spool playlist editor: Add media opens a dialog, a trimmed song is ticked and added to the playlist Evening songs, its empty icon slot gets a star icon, and the playlist goes from Saving to Synced."></p>
 
 ## Why it exists
 
-Yoto has a wonderful catalogue, with hundreds of stories, songs and adventures to discover. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. I wanted to hear the ones we loved coming from our Yoto.
+Our player came with a wonderful catalogue, with hundreds of stories, songs and adventures to discover. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. I wanted to hear the ones we loved at bedtime.
 
 Much of the content I found was in English or aimed at older children. Sometimes, what your family wants is a particular song, a familiar story in another language, or simply something that isn't in the catalogue.
 
 Thankfully, Yoto lets families bring their own audio and provides an [API](https://yoto.dev/) for developers to build on. I'm grateful they left that door open. It made this app possible.
 
-I built **YotoMediaManager** to bring the whole process into one place: find the audio, import it, trim away the intro or credits, and add it to a Yoto playlist. Less moving between tools. More time listening to the songs your little one actually wants.
+I built **Spool** to bring the whole process into one place: find the audio, import it, trim away the intro or credits, and add it to a playlist. Less moving between tools. More time listening to the songs your little one actually wants.
 
 ## What it does
 
 - **Import your audio files.** Choose them or drag them into the app: MP3, M4A, WAV and more.
 - **Keep just the right part.** Listen, drag the two handles to cut the intro or the credits, and the original stays untouched in your library.
 - **Even volume.** Loud and quiet songs end up at a similar level, so nobody reaches for the volume button between tracks.
-- **Playlists on your Yoto account.** Create them, reorder chapters and tracks, and changes are saved on their own. Audio that is too long for one Yoto track is split into parts for you.
-- **Icons and covers.** Choose a Yoto pixel icon or import your own image, for a song in your library or straight in the playlist.
-- **Your players.** See your Yoto players, control playback, and set them up from the app.
+- **Playlists in your account.** Sign in with your Yoto account, create playlists, reorder chapters and tracks, and changes are saved on their own. Audio that is too long for one track is split into parts for you.
+- **Icons and covers.** Choose a pixel icon from the catalogue or import your own image, for a song in your library or straight in the playlist.
+- **Your players.** See your players, control playback, and set them up from the app.
 - **English and French.** The interface follows your choice and switches instantly.
 - **Private by default.** Your library is stored encrypted on your computer and can be exported to move it to another one.
 
 ## Download
 
-For **macOS** and **Windows**. Download the latest version for [macOS (Apple Silicon)](https://github.com/damione1/yoto-media-manager/releases/latest/download/YotoMediaManager-macOS-AppleSilicon.dmg), [macOS (Intel)](https://github.com/damione1/yoto-media-manager/releases/latest/download/YotoMediaManager-macOS-Intel.dmg) or [Windows](https://github.com/damione1/yoto-media-manager/releases/latest/download/YotoMediaManager-Windows-setup.exe), or browse every version in [Releases](https://github.com/damione1/yoto-media-manager/releases). The app checks for updates and installs them for you.
+For **macOS** and **Windows**. Download the latest version for macOS (Apple Silicon or Intel) or Windows from the [Spool website](https://spool.damiengoehrig.ca/#download), or browse every version in [Releases](https://github.com/damione1/spool/releases). The app checks for updates and installs them for you.
 
 New to it? The [user guide](site/src/docs/index.md) walks through the first import, trimming, playlists and players.
 
@@ -75,4 +76,8 @@ A build you make yourself shows the version **nightly** and never updates itself
 
 ## License
 
-YotoMediaManager is free software under the [GNU General Public License v3.0 or later](LICENSE). The bundled tools and typefaces keep their own licences: see the [third-party notices](distribution/THIRD-PARTY-NOTICES.md).
+Spool is free software under the [GNU General Public License v3.0 or later](LICENSE). The bundled tools and typefaces keep their own licences: see the [third-party notices](distribution/THIRD-PARTY-NOTICES.md).
+
+## Trademark
+
+Yoto is a trademark of Yoto Limited. Spool is not affiliated with, endorsed by, or sponsored by Yoto Limited.

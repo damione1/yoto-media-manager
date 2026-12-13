@@ -760,7 +760,7 @@ impl Render for IconPicker {
         let mut body = div().flex().flex_col().gap(px(14.));
         if self.account.is_some() {
             let shelves = [
-                (Shelf::Yoto(IconCollection::Public), "Yoto"),
+                (Shelf::Yoto(IconCollection::Public), tr!("Catalogue")),
                 (Shelf::Yoto(IconCollection::User), tr!("Mes icônes")),
                 (Shelf::Images, tr!("Mes images")),
             ]

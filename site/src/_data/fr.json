@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Importez et découpez votre audio Yoto · YotoMediaManager",
-    "description": "Importez vos fichiers audio, découpez vos morceaux et créez vos playlists Yoto. Application gratuite pour Mac et Windows.",
-    "ogDescription": "Importez vos fichiers audio, découpez vos morceaux et créez vos playlists Yoto. Application gratuite pour Mac et Windows.",
-    "imageAlt": "YotoMediaManager : les chansons qu’ils réclament, sur leur Yoto. À côté, l’éditeur de playlist de l’application avec quatre comptines enregistrées sur Yoto.",
-    "docsSuffix": "Guide YotoMediaManager",
-    "notFoundTitle": "Page introuvable · YotoMediaManager"
+    "title": "Importez, découpez et composez vos playlists audio · Spool",
+    "description": "Importez vos fichiers audio, découpez vos morceaux et créez les playlists du lecteur de vos enfants. Application gratuite pour Mac et Windows.",
+    "ogDescription": "Importez vos fichiers audio, découpez vos morceaux et créez les playlists du lecteur de vos enfants. Application gratuite pour Mac et Windows.",
+    "imageAlt": "Spool : les chansons qu’ils réclament, sur leur lecteur. À côté, l’éditeur de playlist de l’application avec quatre comptines synchronisées.",
+    "docsSuffix": "Guide Spool",
+    "notFoundTitle": "Page introuvable · Spool"
   },
   "nav": {
     "skip": "Aller au contenu",
@@ -16,12 +16,12 @@
     "guide": "Guide d’utilisation",
     "download": "Télécharger",
     "language": "Langue",
-    "home": "Accueil YotoMediaManager"
+    "home": "Accueil Spool"
   },
   "hero": {
-    "badge": "Pour les parents qui ont un Yoto à la maison",
+    "badge": "Fait par un parent, pour les parents",
     "title": "Les chansons qu’ils réclament,",
-    "titleAccent": "sur leur Yoto.",
+    "titleAccent": "sur leur lecteur.",
     "sub": "Leur comptine préférée, une histoire dans votre langue, la berceuse de Mamie : importez-la, gardez juste le bon morceau, et rangez-la dans une playlist de votre lecteur.",
     "ctaMac": "Télécharger pour macOS",
     "ctaWin": "Pour Windows",
@@ -34,12 +34,12 @@
       { "title": "Berceuse de Brahms", "dur": "3:21", "family": "lilac", "icon": "moon" },
       { "title": "Une souris verte", "dur": "1:23", "family": "mint", "icon": "mouse" }
     ],
-    "toast": "Enregistré sur Yoto",
-    "intro": "L’application gratuite pour importer, découper et organiser vos playlists Yoto Make Your Own sur Mac et Windows."
+    "toast": "Synchronisé avec votre compte",
+    "intro": "L’application gratuite pour Mac et Windows qui importe, découpe et organise vos playlists Make Your Own. Compatible avec les lecteurs Yoto."
   },
   "how": {
     "title": "Quatre étapes, un seul endroit",
-    "sub": "Plus besoin de jongler entre un convertisseur, un éditeur audio et le site de Yoto.",
+    "sub": "Plus besoin de jongler entre un convertisseur, un éditeur audio et un site web.",
     "steps": [
       { "title": "Importer", "text": "Choisissez un fichier audio sur votre ordinateur ou glissez-le dans l’application.", "family": "peach" },
       { "title": "Découper", "text": "Retirez l’intro ou le générique. L’original est toujours conservé.", "family": "sky" },
@@ -67,45 +67,45 @@
         "guideLabel": "Apprendre à découper un audio"
       },
       "playlist": {
-        "title": "Directement sur leur Yoto",
-        "text": "Choisissez Ajouter des médias, cochez une chanson de votre médiathèque et la version à envoyer. Une fois sur Yoto, elle apparaît dans la playlist ; cliquez sur son emplacement d’icône vide pour lui donner sa petite icône pixel. Les changements sont enregistrés sur votre compte Yoto au fur et à mesure : il n’y a pas de bouton pour publier.",
-        "alt": "Animation de l’éditeur de playlist : Ajouter des médias ouvre un dialogue, une chanson découpée est cochée et ajoutée ; une fois envoyée sur Yoto, elle apparaît comme nouvelle piste, son emplacement d’icône vide ouvre Choisir une icône, une icône est utilisée, et la playlist affiche Enregistré sur Yoto.",
+        "title": "Directement sur leur lecteur",
+        "text": "Choisissez Ajouter des médias, cochez une chanson de votre médiathèque et la version à envoyer. Une fois envoyée, elle apparaît dans la playlist ; cliquez sur son emplacement d’icône vide pour lui donner sa petite icône pixel. Les changements sont enregistrés dans votre compte au fur et à mesure : il n’y a pas de bouton pour publier.",
+        "alt": "Animation de l’éditeur de playlist : Ajouter des médias ouvre un dialogue, une chanson découpée est cochée et ajoutée ; une fois envoyée, elle apparaît comme nouvelle piste, son emplacement d’icône vide ouvre Choisir une icône, une icône est utilisée, et la playlist affiche Synchronisé.",
         "guideSlug": "playlists",
-        "guideLabel": "Créer sa playlist Yoto"
+        "guideLabel": "Créer sa playlist"
       }
     }
   },
   "features": {
     "title": "Ce que vous pouvez faire",
-    "sub": "Vos fichiers restent sur votre ordinateur. Vos playlists vivent sur votre compte Yoto, et les changements y sont envoyés directement.",
+    "sub": "Vos fichiers restent sur votre ordinateur. Vos playlists vivent dans votre compte, et les changements y sont envoyés directement.",
     "items": [
       { "text": "Importer des fichiers audio depuis votre ordinateur.", "family": "peach", "pixel": "note" },
       { "text": "Écouter et découper l’audio en gardant l’original.", "family": "sky", "pixel": "star" },
-      { "text": "Créer et modifier vos playlists directement sur votre compte Yoto.", "family": "lilac", "pixel": "moon" },
-      { "text": "Choisir parmi les icônes pixel de Yoto ou importer vos images.", "family": "butter", "pixel": "sun" },
+      { "text": "Créer et modifier vos playlists directement dans votre compte.", "family": "lilac", "pixel": "moon" },
+      { "text": "Choisir parmi les icônes pixel du catalogue ou importer vos images.", "family": "butter", "pixel": "sun" },
       { "text": "Choisir un lecteur et contrôler la lecture depuis l’app.", "family": "mint", "pixel": "heart" }
     ]
   },
   "story": {
     "title": "Un parent, un tout-petit et une poignée de chansons",
-    "body": "Le catalogue Yoto est formidable. Mais mon enfant de deux ans avait une liste bien plus courte : quelques comptines préférées, en boucle. Celles qu’on aimait n’étaient souvent pas dans notre langue. Yoto permet d’ajouter son propre audio et ouvre son API aux développeurs : j’ai réuni toutes les étapes dans une seule app.",
+    "body": "Notre lecteur avait un catalogue formidable. Mais mon enfant de deux ans avait une liste bien plus courte : quelques comptines préférées, en boucle. Celles qu’on aimait n’étaient souvent pas dans notre langue. Yoto permet d’ajouter son propre audio et ouvre son API aux développeurs : j’ai réuni toutes les étapes dans une seule app.",
     "sign": "Damien, parent et développeur"
   },
   "faq": {
     "title": "Questions fréquentes",
     "items": [
-      { "q": "Est-ce une application officielle Yoto ?", "a": "Non. YotoMediaManager est une application indépendante, construite sur l’API que Yoto met à disposition des développeurs. Vous vous connectez avec votre propre compte Yoto, sur le site de Yoto." },
+      { "q": "Est-ce une application officielle Yoto ?", "a": "Non. Spool est une application indépendante, non affiliée à Yoto Limited, construite sur l’API que Yoto met à disposition des développeurs. Vous vous connectez avec votre propre compte Yoto, sur le site de Yoto." },
       { "q": "Une version mobile pour iOS ou Android est-elle prévue ?", "a": "Non, aucune version mobile n’est prévue. L’application est conçue pour les ordinateurs Mac et Windows." },
-      { "q": "Où sont stockés mes fichiers ?", "a": "Votre médiathèque reste sur votre ordinateur. Seul l’audio que vous ajoutez à une playlist est envoyé sur votre compte Yoto." },
+      { "q": "Où sont stockés mes fichiers ?", "a": "Votre médiathèque reste sur votre ordinateur. Seul l’audio que vous ajoutez à une playlist est envoyé dans votre compte." },
       { "q": "Faut-il un compte Yoto ?", "a": "Pour importer et découper de l’audio, non. Pour créer des playlists et les écouter sur un lecteur, oui." },
       { "q": "Mes originaux sont-ils modifiés quand je découpe ?", "a": "Jamais. La découpe crée une version à côté de l’original, que vous pouvez exporter à tout moment." },
       { "q": "L’application est-elle terminée ?", "a": "Elle est encore en rodage : certaines combinaisons de lecteurs et d’ordinateurs restent à valider. L’app vous prévient quand une fonction n’est pas disponible, et vous propose les nouvelles versions dès leur publication." },
-      { "q": "L’application est-elle gratuite ?", "a": "Oui. Le téléchargement et les fonctions de YotoMediaManager sont gratuits, et le code est disponible sous licence GPL-3.0 ou ultérieure. Le lecteur et les Cartes à créer Yoto sont vendus séparément." },
-      { "q": "Comment mettre ma playlist sur une Carte à créer ?", "a": "YotoMediaManager crée et modifie la playlist dans votre compte Yoto. Associez ensuite cette playlist à une Carte à créer avec l’application officielle Yoto : le guide de démarrage explique la dernière étape." }
+      { "q": "L’application est-elle gratuite ?", "a": "Oui. Le téléchargement et les fonctions de Spool sont gratuits, et le code est disponible sous licence GPL-3.0 ou ultérieure. Le lecteur et les Cartes à créer sont vendus séparément." },
+      { "q": "Comment mettre ma playlist sur une Carte à créer ?", "a": "Spool crée et modifie la playlist dans votre compte. Associez ensuite cette playlist à une Carte à créer avec l’application Yoto : le guide de démarrage explique la dernière étape." }
     ]
   },
   "cta": {
-    "title": "Remplissez leur Yoto de leurs chansons préférées.",
+    "title": "Remplissez leur lecteur de leurs chansons préférées.",
     "mac": "Télécharger pour macOS",
     "win": "Pour Windows"
   },
@@ -116,7 +116,7 @@
     "releases": "Versions",
     "notices": "Licences tierces",
     "source": "Code source",
-    "notAffiliated": "Application indépendante, non affiliée à Yoto Ltd. Yoto est une marque de Yoto Ltd.",
+    "notAffiliated": "Yoto est une marque de Yoto Limited. Spool n’est ni affilié à Yoto Limited, ni approuvé ou sponsorisé par elle.",
     "createdBy": "Créé par",
     "support": "Signaler un problème",
     "license": "Licence GPL"
@@ -129,7 +129,7 @@
     "next": "Suivant",
     "home": "Accueil",
     "breadcrumb": "Fil d’Ariane",
-    "getStarted": "Du premier fichier à la carte Yoto"
+    "getStarted": "Du premier fichier à la Carte à créer"
   },
   "notFound": {
     "title": "Cette page n’est pas ici",
@@ -138,10 +138,10 @@
     "guide": "Ouvrir le guide d’utilisation"
   },
   "mock": {
-    "brand": "YotoMediaManager",
+    "brand": "Spool",
     "tagline": "Votre audio. Vos histoires.",
     "account": "Famille Collin",
-    "connected": "Connecté à Yoto",
+    "connected": "Connecté",
     "navLibrary": "Médiathèque",
     "navPlaylists": "Playlists",
     "navImports": "Imports",
@@ -204,8 +204,8 @@
       "title": "Chansons du soir",
       "category": "Musique",
       "saving": "Enregistrement…",
-      "saved": "Enregistré sur Yoto",
-      "onYoto": "Sur Yoto",
+      "saved": "Synchronisé",
+      "synced": "Synchronisée",
       "addMedia": "Ajouter des médias",
       "metaBefore": "3 pistes · 7 min 35 s",
       "metaAfter": "4 pistes · 8 min 58 s",
@@ -229,17 +229,18 @@
         { "title": "Une souris verte", "version": "Découpe 0:16 → 1:39 (1 min 23 s)", "target": true },
         { "title": "Vive le vent", "version": "Original · 2 min 12 s" }
       ],
-      "pickerNote": "L’audio est envoyé à Yoto avant d’apparaître dans votre playlist. Pas d’icône ? Choisissez-la dans la Médiathèque, ou plus tard dans la playlist.",
+      "pickerNote": "L’audio est envoyé avant d’apparaître dans votre playlist. Pas d’icône ? Choisissez-la dans la Médiathèque, ou plus tard dans la playlist.",
       "importAudio": "Importer de l’audio",
       "addN": "Ajouter ({selected})",
       "sendingBtn": "Envoi en cours…",
-      "sendingStatus": "Envoi et vérification sur Yoto…",
+      "sendingStatus": "Envoi et vérification…",
       "iconTitle": "Choisir une icône",
+      "iconsCatalog": "Catalogue",
       "iconsMine": "Mes icônes",
       "iconsImages": "Mes images",
       "iconGrid": ["moon", "star", "heart", "sun", "sheep", "boat", "mouse", "bell", "note", "tree", "cloud", "rainbow"],
       "iconPick": "mouse",
-      "iconNote": "Choisissez une icône Yoto ou ajoutez votre image : elle sera adaptée en 16 × 16 pour l’écran du lecteur.",
+      "iconNote": "Choisissez une icône ou ajoutez votre image : elle sera adaptée en 16 × 16 pour l’écran du lecteur.",
       "importImage": "Importer une image",
       "useIcon": "Utiliser cette icône"
     }

@@ -72,8 +72,8 @@ impl JobPhase {
             Self::Acquiring => "Lecture du fichier",
             Self::Analyzing => "Analyse de l’audio",
             Self::Encoding => "Préparation de l’audio",
-            Self::Uploading { .. } => "Envoi de l’audio à Yoto",
-            Self::Ingesting { .. } => "Traitement par Yoto",
+            Self::Uploading { .. } => "Envoi de l’audio",
+            Self::Ingesting { .. } => "Traitement en ligne",
             Self::Committing => "Enregistrement de la playlist",
             Self::Verifying { .. } => "Vérification finale",
         }
@@ -85,9 +85,9 @@ impl JobState {
             Self::Queued => "En attente",
             Self::Running { phase } => phase.label(),
             Self::Retry { .. } => "Nouvel essai automatique prévu",
-            Self::WaitingForAuthentication => "Connexion au compte Yoto requise",
-            Self::Conflict { .. } => "Modifiée aussi sur Yoto · à vérifier",
-            Self::Reconciling => "Résultat à vérifier auprès de Yoto",
+            Self::WaitingForAuthentication => "Connexion au compte requise",
+            Self::Conflict { .. } => "Modifiée aussi ailleurs · à vérifier",
+            Self::Reconciling => "Résultat à vérifier",
             Self::Completed { .. } => "Terminé",
             Self::Failed { .. } => "Échec",
             Self::Cancelled => "Annulé",
@@ -157,7 +157,7 @@ impl RemoteCollection {
     pub const ALL: &[Self] = &[Self::Playlists, Self::Devices, Self::Groups, Self::Icons];
     pub fn label(self) -> &'static str {
         match self {
-            Self::Playlists => "Playlists Yoto",
+            Self::Playlists => "Playlists",
             Self::Devices => "Lecteurs",
             Self::Groups => "Groupes",
             Self::Icons => "Icônes",
@@ -274,7 +274,7 @@ impl MediaSyncState {
         match self {
             Self::LocalOnly => "Local uniquement",
             Self::Uploading { .. } => "Envoi en cours",
-            Self::Uploaded { .. } => "Envoyé sur Yoto",
+            Self::Uploaded { .. } => "Envoyé",
             Self::Verify { .. } => "À vérifier",
             Self::Failed { .. } => "Échec d’envoi",
         }

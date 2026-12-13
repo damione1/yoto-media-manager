@@ -136,7 +136,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
                                     .label(if view.connecting {
                                         wording::connect::waiting()
                                     } else {
-                                        tr!("Connecter Yoto")
+                                        tr!("Connecter mon compte Yoto")
                                     })
                                     .on_click(
                                         cx.listener(|v, _, _, cx| v.send(Command::Connect, cx)),
@@ -161,7 +161,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
             .label(if syncing {
                 tr!("Actualisation…")
             } else {
-                tr!("Actualiser depuis Yoto")
+                tr!("Actualiser")
             })
             .on_click(
                 cx.listener(move |v, _, _, cx| v.send(Command::Sync(sync_account.clone()), cx)),
@@ -275,7 +275,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
     body = body.child(players);
     if view.snapshot.devices.is_empty() {
         body = body.child(theme::note(
-            tr!("Aucun lecteur trouvé. Actualisez depuis Yoto, puis vérifiez que votre lecteur est allumé et connecté au Wi-Fi."),
+            tr!("Aucun lecteur trouvé. Actualisez, puis vérifiez que votre lecteur est allumé et connecté au Wi-Fi."),
         ));
     }
     let selected = view.selected_device.as_ref().and_then(|id| {
@@ -405,7 +405,7 @@ fn groups(view: &AppView, account: AccountId, cx: &mut Context<AppView>) -> AnyE
                                 window,
                                 cx,
                                 tr!("Supprimer le groupe « {name} » ?", name = name),
-                                tr!("Le groupe disparaîtra de votre compte Yoto. Les playlists qu’il contient ne sont pas supprimées."),
+                                tr!("Le groupe disparaîtra de votre compte. Les playlists qu’il contient ne sont pas supprimées."),
                                 tr!("Supprimer"),
                                 move |_, cx| {
                                     let _ = owner.update(cx, |v, cx| {

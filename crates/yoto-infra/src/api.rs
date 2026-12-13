@@ -120,7 +120,7 @@ impl YotoGateway {
                 .build()
                 .map_err(storage)?,
             image_http: reqwest::Client::builder()
-                .user_agent("yoto-media-manager")
+                .user_agent("spool")
                 .timeout(Duration::from_secs(30))
                 .connect_timeout(CONNECT_TIMEOUT)
                 .redirect(reqwest::redirect::Policy::custom(|attempt| {

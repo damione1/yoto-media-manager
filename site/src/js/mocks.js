@@ -14,8 +14,8 @@
                  the trimmed version; once it is ready the dialog closes
                  and the song shows its trimmed version;
      · playlist: Add media opens the media dialog, the trimmed song is
-                 ticked and Add (1) sends it to Yoto; the dialog closes
-                 once Yoto has it and the track appears with an empty
+                 ticked and Add (1) uploads it; the dialog closes once
+                 the upload is confirmed and the track appears with an empty
                  icon slot; a click on the slot opens Choose an icon,
                  an icon is picked and used, and the playlist saves.
 
@@ -462,8 +462,8 @@
         });
       });
     });
-    // The audio is sent to Yoto before it appears in the playlist: the
-    // dialog waits, then closes, and the new track is there, on Yoto.
+    // The audio is uploaded before it appears in the playlist: the
+    // dialog waits, then closes, and the new track is there, synced.
     var send = function () {
       self.press(self.addN, function () {
         self.picker.classList.add("is-busy");

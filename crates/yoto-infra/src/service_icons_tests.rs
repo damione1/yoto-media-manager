@@ -375,10 +375,7 @@ async fn catalogue_cover_follows_redirects_without_leaking_account_token() {
         .and(path("/redirect.png"))
         .respond_with(move |request: &Request| {
             assert!(!request.headers.contains_key("authorization"));
-            assert_eq!(
-                request.headers.get("user-agent").unwrap(),
-                "yoto-media-manager"
-            );
+            assert_eq!(request.headers.get("user-agent").unwrap(), "spool");
             ResponseTemplate::new(302).insert_header("Location", &target)
         })
         .expect(1)
@@ -395,10 +392,7 @@ async fn catalogue_cover_follows_redirects_without_leaking_account_token() {
         .and(path("/real.png"))
         .respond_with(move |request: &Request| {
             assert!(!request.headers.contains_key("authorization"));
-            assert_eq!(
-                request.headers.get("user-agent").unwrap(),
-                "yoto-media-manager"
-            );
+            assert_eq!(request.headers.get("user-agent").unwrap(), "spool");
             ResponseTemplate::new(200).set_body_bytes(png.get_ref().clone())
         })
         .expect(1)

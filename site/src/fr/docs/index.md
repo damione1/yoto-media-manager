@@ -1,13 +1,13 @@
 ---
-title: "Votre médiathèque et vos playlists Yoto"
+title: "Votre médiathèque et vos playlists"
 navTitle: Votre médiathèque audio
-description: "Découvrez YotoMediaManager : importer de l’audio, conserver les originaux, créer des playlists Yoto et contrôler la lecture sur Mac ou Windows."
+description: "Découvrez Spool : importer de l’audio, conserver les originaux, créer des playlists et contrôler la lecture sur Mac ou Windows."
 order: 1
 ---
 
-# Votre médiathèque et vos playlists Yoto
+# Votre médiathèque et vos playlists
 
-YotoMediaManager vous aide à rassembler de l’audio, à préparer des extraits et à gérer les playlists de vos lecteurs Yoto. Votre médiathèque audio reste sur votre ordinateur. Vos playlists appartiennent à votre compte Yoto, et les changements sont envoyés directement à Yoto.
+Spool vous aide à rassembler de l’audio, à préparer des extraits et à gérer les playlists de vos lecteurs Yoto. Votre médiathèque audio reste sur votre ordinateur. Vos playlists appartiennent à votre compte, et les changements y sont envoyés directement.
 
 Importez un fichier audio, retirez une introduction ou un générique, renommez le contenu et choisissez une petite illustration pour chaque chapitre.
 
@@ -17,7 +17,7 @@ L’application existe en anglais et en français. Elle suit la langue de votre 
 
 1. [Importer de l’audio](imports.md) depuis un fichier de votre ordinateur.
 2. [Préparer l’audio](prepare-audio.md) et écouter votre sélection.
-3. [Connecter votre compte Yoto](account-and-sync.md).
+3. [Vous connecter avec votre compte Yoto](account-and-sync.md).
 4. [Ouvrir ou créer une playlist](playlists.md), puis y ajouter votre audio.
 5. [Choisir un lecteur](players-and-groups.md) et lancer la lecture.
 
@@ -32,5 +32,5 @@ Le [guide de démarrage](getting-started.md) vous accompagne jusqu’à votre pr
 | `Médiathèque` | Trouver, trier et sélectionner des médias ; écouter et préparer l’audio ; exporter ou importer toute la médiathèque. |
 | `Playlists` | Créer, illustrer et modifier vos playlists. |
 | `Imports` | Ajouter des fichiers audio et suivre les imports, les préparations et les envois. |
-| `Lecteurs` | Actualiser les données Yoto, choisir un lecteur et gérer les groupes. |
-| `Compte` | Connecter ou déconnecter Yoto et activer le `Mode avancé`. |
+| `Lecteurs` | Actualiser les données des lecteurs, choisir un lecteur et gérer les groupes. |
+| `Compte` | Se connecter ou se déconnecter et activer le `Mode avancé`. |

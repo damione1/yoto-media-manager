@@ -1,13 +1,13 @@
 ---
-title: "Import MP3 and other audio files for Yoto"
+title: "Import MP3 and other audio files"
 navTitle: Import media
-description: "Add MP3 and other audio files to YotoMediaManager. Follow imports, find imported tracks and prepare audio for your Yoto playlists."
+description: "Add MP3 and other audio files to Spool. Follow imports, find imported tracks and prepare audio for your playlists."
 order: 3
 ---
 
-# Import MP3 and other audio files for Yoto
+# Import MP3 and other audio files
 
-Bring audio files from your computer into your local library. You can then [trim the audio](prepare-audio.md) and [add it to a Yoto playlist](playlists.md).
+Bring audio files from your computer into your local library. You can then [trim the audio](prepare-audio.md) and [add it to a playlist](playlists.md).
 
 ## From an audio file
 
