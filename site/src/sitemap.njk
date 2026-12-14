@@ -17,5 +17,6 @@ eleventyExcludeFromCollections: true
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {{- entry("/") }}
 {{- entry("/contact/") }}
+{{- entry("/privacy/") }}
 {%- for p in collections.docs_en %}{{ entry(p.url) }}{% endfor %}
 </urlset>

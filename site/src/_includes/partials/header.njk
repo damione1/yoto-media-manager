@@ -1,7 +1,7 @@
 {% from "icons.njk" import icon, logo %}
 {% set home = "/" + loc.dir %}
 {% set guide = "/" + loc.dir + "docs/" %}
-{% set onHome = not isContact and not isDocs and not is404 %}
+{% set onHome = not isContact and not isDocs and not is404 and not isLegal %}
 <header class="site-head">
   <div class="wrap head-row">
     <a class="brand" href="{{ home }}" aria-label="{{ t.nav.home }}">{{ logo(40) }}<span>{{ site.name }}</span></a>

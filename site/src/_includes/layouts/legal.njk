@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<article class="wrap legal-page">
+  <nav class="breadcrumbs" aria-label="{{ t.docs.breadcrumb }}">
+    <ol>
+      <li><a href="/{{ loc.dir }}">{{ t.docs.home }}</a></li>
+      <li aria-current="page">{{ title }}</li>
+    </ol>
+  </nav>
+  <div class="prose">{{ content | safe }}</div>
+</article>

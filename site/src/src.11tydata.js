@@ -13,6 +13,7 @@ export default {
       if (!t) return "";
       if (data.isContact) return data.contact[data.loc.code].title;
       if (data.isDocs) return `${data.title} · ${t.meta.docsSuffix}`;
+      if (data.isLegal) return `${data.title} · ${data.site.name}`;
       if (data.is404) return t.meta.notFoundTitle;
       return t.meta.title;
     },

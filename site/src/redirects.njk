@@ -11,6 +11,9 @@ eleventyExcludeFromCollections: true
 /{{ loc.dir }}index.html /{{ loc.dir }} 301
 /{{ loc.dir }}index /{{ loc.dir }} 301
 {%- endif %}
+{{ "/" + loc.dir }}privacy /{{ loc.dir }}privacy/ 301
+/{{ loc.dir }}privacy/index.html /{{ loc.dir }}privacy/ 301
+/{{ loc.dir }}privacy/index /{{ loc.dir }}privacy/ 301
 {%- for p in collections.docs_en %}
 {% set url = p.url | localeUrl(loc.code) -%}
 {{ url.slice(0, -1) }} {{ url }} 301
