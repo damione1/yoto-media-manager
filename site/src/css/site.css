@@ -356,6 +356,7 @@ abbr[title] { text-decoration: none; }
 .docs-pages a[aria-current="page"] { background: var(--surface); color: var(--ink); font-weight: 800; box-shadow: 0 2px 8px rgba(120, 80, 40, 0.10); }
 
 .docs-body { min-width: 0; max-width: 46rem; }
+.legal-page { max-width: 46rem; padding-top: 24px; padding-bottom: 72px; }
 .docs-kicker { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--link); margin-bottom: 8px; }
 .docs-toc {
   margin: 0 0 8px; padding: 14px 18px; border-radius: var(--r-lg);

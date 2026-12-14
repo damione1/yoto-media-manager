@@ -5,6 +5,7 @@
     <nav class="foot-links" aria-label="{{ t.footer.label }}">
       <a href="/{{ loc.dir }}contact/">Contact</a>
       <a href="/{{ loc.dir }}docs/">{{ t.footer.guide }}</a>
+      <a href="/{{ loc.dir }}privacy/"{% if isLegal %} aria-current="page"{% endif %}>{{ t.footer.privacy }}</a>
       <a href="{{ site.releases }}">{{ t.footer.releases }}</a>
       <a href="{{ site.notices }}">{{ t.footer.notices }}</a>
       <a href="{{ site.repo }}">{{ t.footer.source }}</a>

@@ -10,7 +10,7 @@
   <link rel="preload" href="/fonts/nunito-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fredoka-semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/css/site.css' | bust }}">
-  {%- if not isContact and not isDocs and not is404 %}
+  {%- if not isContact and not isDocs and not is404 and not isLegal %}
   <link rel="stylesheet" href="{{ '/css/mocks.css' | bust }}">
   {%- endif %}
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -45,7 +45,7 @@
   <meta name="twitter:description" content="{{ contact[loc.code].intro if isContact else (description or t.meta.ogDescription) }}">
   <meta name="twitter:image" content="{{ site.url }}/og-{{ loc.code }}.png">
   <meta name="twitter:image:alt" content="{{ t.meta.imageAlt }}">
-  {%- if not isContact and not isDocs and not is404 %}
+  {%- if not isContact and not isDocs and not is404 and not isLegal %}
   {% set app = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
@@ -86,7 +86,7 @@
   <main id="content" tabindex="-1">{{ content | safe }}</main>
   {% include "partials/footer.njk" %}
   <script src="{{ '/js/site.js' | bust }}" defer></script>
-  {%- if not isContact and not isDocs and not is404 %}
+  {%- if not isContact and not isDocs and not is404 and not isLegal %}
   <script src="{{ '/js/mocks.js' | bust }}" defer></script>
   {%- endif %}
   {% if isContact %}<script src="{{ '/js/contact.js' | bust }}" defer></script>{% endif %}

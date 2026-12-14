@@ -12,8 +12,8 @@ const attr = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 const meta = (html, name) => attr([...html.matchAll(/<meta\b[^>]*>/g)].map((m) => m[0]).find((tag) => attr(tag, "name") === name || attr(tag, "property") === name) || "", "content");
 const scripts = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
-test("all 24 indexable pages have unique descriptions, headings and reciprocal language links", () => {
-  assert.equal(pages.length, 24);
+test("all 26 indexable pages have unique descriptions, headings and reciprocal language links", () => {
+  assert.equal(pages.length, 26);
   const descriptions = new Set();
   const titles = new Set();
   for (const { url, html } of pages) {
@@ -67,6 +67,16 @@ test("guide breadcrumbs describe the visible hierarchy and app facts stay truthf
       assert.ok(html.includes('data-contact-form'));
       assert.ok(html.includes('/js/contact.js'));
       assert.ok(!html.includes('/js/mocks.js'));
+    } else if (url.pathname.endsWith("/privacy/")) {
+      assert.equal(scripts(html).length, 0, "legal pages must not describe themselves as the app");
+      assert.ok(html.includes('class="breadcrumbs"'));
+      assert.ok(!html.includes("/js/mocks.js"));
+      const language = url.pathname.startsWith("/fr/") ? "fr" : "en";
+      const privacyLabel = language === "fr" ? "Confidentialité" : "Privacy policy";
+      for (const page of pages.filter((p) => p.url.pathname.startsWith("/fr/") === (language === "fr"))) {
+        assert.ok(page.html.includes(`href="${url.pathname}"`), page.url.href);
+        assert.ok(page.html.includes(privacyLabel), page.url.href);
+      }
     } else {
       const app = scripts(html).find((s) => s["@type"] === "SoftwareApplication");
       assert.equal(app.offers.price, "0");
