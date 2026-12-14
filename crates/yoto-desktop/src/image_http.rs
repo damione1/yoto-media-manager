@@ -40,7 +40,7 @@ impl ImageHttpClient {
 }
 fn client(policy: reqwest::redirect::Policy) -> reqwest::Result<reqwest::Client> {
     reqwest::Client::builder()
-        .user_agent("yoto-media-manager")
+        .user_agent("spool")
         .redirect(policy)
         .timeout(Duration::from_secs(30))
         .build()

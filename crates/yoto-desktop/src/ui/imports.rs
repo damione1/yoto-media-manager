@@ -370,7 +370,7 @@ fn job_card(view: &AppView, job: &Job, cx: &mut Context<AppView>) -> AnyElement 
                             .text_size(px(13.))
                             .line_height(relative(1.45))
                             .text_color(theme::c(theme::INK_SOFT))
-                            .child(tr!("La playlist a aussi été modifiée sur Yoto. Choisissez la version à conserver.")),
+                            .child(tr!("La playlist a aussi été modifiée ailleurs. Choisissez la version à conserver.")),
                     )
                     .child(div().flex().flex_wrap().gap(px(6.)).children(actions))
                     .into_any_element();
@@ -440,7 +440,7 @@ fn job_card(view: &AppView, job: &Job, cx: &mut Context<AppView>) -> AnyElement 
             ),
             JobOutput::Published { .. } => (
                 theme::done_mark(26.).into_any_element(),
-                tr!("Enregistré sur Yoto").into(),
+                tr!("Synchronisé").into(),
                 theme::MINT.ink,
                 vec![details.into_any_element()],
             ),
@@ -580,7 +580,7 @@ const CONFLICT_CHOICES: [(ConflictChoice, theme::Look); 3] = [
 pub(super) fn conflict_label(choice: ConflictChoice) -> &'static str {
     match choice {
         ConflictChoice::KeepLocal => tr!("Publier ma version"),
-        ConflictChoice::UseRemote => tr!("Garder la version Yoto"),
+        ConflictChoice::UseRemote => tr!("Garder la version du compte"),
         ConflictChoice::CreateCopy => tr!("Créer une copie"),
     }
 }
@@ -651,18 +651,18 @@ fn details_content(view: &mut AppView, job: &Job, cx: &mut Context<AppView>) -> 
             }
             body = body
                 .child(theme::note(tr!(
-                    "La playlist a aussi été modifiée sur Yoto. Choisissez la version à conserver."
+                    "La playlist a aussi été modifiée ailleurs. Choisissez la version à conserver."
                 )))
                 .child(choices);
         }
         JobState::Reconciling => {
             body = body
                 .child(theme::note(
-                    tr!("Yoto n’a pas confirmé cet envoi. Vérifiez-le avant de le renvoyer, pour ne pas créer la playlist deux fois."),
+                    tr!("Cet envoi n’a pas été confirmé. Vérifiez-le avant de le renvoyer, pour ne pas créer la playlist deux fois."),
                 ))
                 .child(actions().child(theme::pill(
                     Button::new(element_id("reconcile", id))
-                        .label(tr!("Vérifier auprès de Yoto"))
+                        .label(tr!("Vérifier dans votre compte"))
                         .on_click(cx.listener(move |v, _, window, cx| {
                             v.send(Command::Reconcile(id), cx);
                             window.close_dialog(cx);
@@ -677,7 +677,7 @@ fn details_content(view: &mut AppView, job: &Job, cx: &mut Context<AppView>) -> 
                 ))
                 .child(actions().child(theme::pill(
                     Button::new(element_id("keep-yoto", id))
-                        .label(tr!("Garder la version de Yoto"))
+                        .label(tr!("Garder la version du compte"))
                         .on_click(cx.listener(move |v, _, window, cx| {
                             v.send(Command::KeepYotoVersion(id), cx);
                             window.close_dialog(cx);
@@ -731,7 +731,7 @@ fn details_content(view: &mut AppView, job: &Job, cx: &mut Context<AppView>) -> 
         JobState::Completed { output } => match output {
             JobOutput::Published { .. } => {
                 body = body.child(theme::note(
-                    tr!("Enregistré sur votre compte Yoto. Pour l’écouter sur une carte, associez cette playlist à une carte « Make Your Own » dans l’application Yoto."),
+                    tr!("Enregistré dans votre compte. Pour l’écouter sur une carte, associez cette playlist à une carte « Make Your Own » dans l’application Yoto."),
                 ));
             }
             JobOutput::Imported { .. } | JobOutput::Encoded { .. } => {}

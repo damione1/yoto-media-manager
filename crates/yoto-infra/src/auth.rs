@@ -39,12 +39,9 @@ impl PublicConfig {
     pub fn embedded() -> Result<Self> {
         let mut c: Self =
             toml::from_str(include_str!("../../../config/yoto.toml")).map_err(storage)?;
-        c.oauth.client_id = env!(
-            "YOTO_CLIENT_ID",
-            "Set YOTO_CLIENT_ID before building YotoMediaManager"
-        )
-        .trim()
-        .to_owned();
+        c.oauth.client_id = env!("YOTO_CLIENT_ID", "Set YOTO_CLIENT_ID before building Spool")
+            .trim()
+            .to_owned();
         let u = url::Url::parse(&c.oauth.redirect_uri).map_err(storage)?;
         if u.scheme() != "http"
             || u.host_str() != Some("127.0.0.1")

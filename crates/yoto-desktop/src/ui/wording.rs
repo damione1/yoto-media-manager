@@ -7,7 +7,7 @@ use super::*;
 use gpui_kit::component::{WindowExt, button::ButtonVariant};
 
 /// The product name, the same in the window, the sidebar and every dialog.
-pub const PRODUCT_NAME: &str = "YotoMediaManager";
+pub const PRODUCT_NAME: &str = "Spool";
 
 /// Plain-language text for a failure, with the next step when there is one.
 pub fn failure_text(failure: &Failure) -> String {
@@ -61,7 +61,7 @@ pub fn failure_text(failure: &Failure) -> String {
             )
         }),
         Failure::Conflict => {
-            tr!("Cette playlist a changé sur Yoto. Rechargez-la avant de continuer.").into()
+            tr!("Cette playlist a changé dans votre compte. Rechargez-la avant de continuer.").into()
         }
         Failure::Ambiguous => ambiguous().into(),
         Failure::Cancelled => tr!("Opération annulée.").into(),
@@ -127,7 +127,7 @@ pub fn phase_text(phase: &JobPhase) -> String {
             progress: Some(progress),
             ..
         } if progress.total > 1 => tr!(
-            "Envoi à Yoto : {done}/{total} pistes · {percent} %",
+            "Envoi : {done}/{total} pistes · {percent} %",
             done = progress.done,
             total = progress.total,
             percent = progress.percent
@@ -135,7 +135,7 @@ pub fn phase_text(phase: &JobPhase) -> String {
         JobPhase::Ingesting {
             percent: Some(percent),
             ..
-        } => tr!("Traitement par Yoto ({percent} %)", percent = percent),
+        } => tr!("Traitement en ligne ({percent} %)", percent = percent),
         JobPhase::Acquiring
         | JobPhase::Analyzing
         | JobPhase::Encoding
@@ -155,8 +155,8 @@ pub mod labels {
             JobPhase::Acquiring => tr!("Lecture du fichier"),
             JobPhase::Analyzing => tr!("Analyse de l’audio"),
             JobPhase::Encoding => tr!("Préparation de l’audio"),
-            JobPhase::Uploading { .. } => tr!("Envoi de l’audio à Yoto"),
-            JobPhase::Ingesting { .. } => tr!("Traitement par Yoto"),
+            JobPhase::Uploading { .. } => tr!("Envoi de l’audio"),
+            JobPhase::Ingesting { .. } => tr!("Traitement en ligne"),
             JobPhase::Committing => tr!("Enregistrement de la playlist"),
             JobPhase::Verifying { .. } => tr!("Vérification finale"),
         }
@@ -166,9 +166,9 @@ pub mod labels {
             JobState::Queued => tr!("En attente"),
             JobState::Running { phase } => job_phase(phase),
             JobState::Retry { .. } => tr!("Nouvel essai automatique prévu"),
-            JobState::WaitingForAuthentication => tr!("Connexion au compte Yoto requise"),
-            JobState::Conflict { .. } => tr!("Modifiée aussi sur Yoto · à vérifier"),
-            JobState::Reconciling => tr!("Résultat à vérifier auprès de Yoto"),
+            JobState::WaitingForAuthentication => tr!("Connexion au compte requise"),
+            JobState::Conflict { .. } => tr!("Modifiée aussi ailleurs · à vérifier"),
+            JobState::Reconciling => tr!("Résultat à vérifier"),
             JobState::Completed { .. } => tr!("Terminé"),
             JobState::Failed { .. } => tr!("Échec"),
             JobState::Cancelled => tr!("Annulé"),
@@ -185,7 +185,7 @@ pub mod labels {
     }
     pub fn remote_collection(collection: RemoteCollection) -> &'static str {
         match collection {
-            RemoteCollection::Playlists => tr!("Playlists Yoto"),
+            RemoteCollection::Playlists => tr!("Playlists"),
             RemoteCollection::Devices => tr!("Lecteurs"),
             RemoteCollection::Groups => tr!("Groupes"),
             RemoteCollection::Icons => tr!("Icônes"),
@@ -194,11 +194,11 @@ pub mod labels {
     pub fn playlist_sync(state: &PlaylistSyncState) -> &'static str {
         match state {
             PlaylistSyncState::LocalOnly => tr!("Sur cet ordinateur"),
-            PlaylistSyncState::CloudOnly | PlaylistSyncState::Synced => tr!("Sur Yoto"),
-            PlaylistSyncState::Modified => tr!("Modification à confirmer sur Yoto"),
-            PlaylistSyncState::Publishing => tr!("Envoi vers Yoto…"),
+            PlaylistSyncState::CloudOnly | PlaylistSyncState::Synced => tr!("Dans votre compte"),
+            PlaylistSyncState::Modified => tr!("Modification à confirmer"),
+            PlaylistSyncState::Publishing => tr!("Envoi en cours…"),
             PlaylistSyncState::AuthenticationRequired => tr!("Reconnectez votre compte Yoto"),
-            PlaylistSyncState::Conflict => tr!("Modifiée sur Yoto · à vérifier"),
+            PlaylistSyncState::Conflict => tr!("Modifiée ailleurs · à vérifier"),
             PlaylistSyncState::Uncertain => tr!("Publication à vérifier"),
             PlaylistSyncState::Failed { .. } => tr!("Envoi échoué · voir les détails"),
         }
@@ -273,7 +273,7 @@ pub mod autosave {
     }
     /// Tag by the title once Yoto holds what is shown.
     pub fn saved() -> &'static str {
-        tr!("Enregistré sur Yoto")
+        tr!("Synchronisé")
     }
     /// Tag when the last changes could not be written.
     pub fn unsaved() -> &'static str {
@@ -289,22 +289,22 @@ pub mod autosave {
     }
     /// Tags on the tracks while the playlist is being written, and once it is.
     pub fn track_sending() -> &'static str {
-        tr!("Envoi sur Yoto…")
+        tr!("Envoi en cours…")
     }
     pub fn track_on_yoto() -> &'static str {
-        tr!("Sur Yoto")
+        tr!("Dans votre compte")
     }
     /// While media are added on Yoto.
     pub fn writing() -> &'static str {
-        tr!("Enregistrement sur Yoto…")
+        tr!("Enregistrement dans votre compte…")
     }
     pub fn writing_and_checking() -> &'static str {
-        tr!("Envoi et vérification sur Yoto…")
+        tr!("Envoi et vérification…")
     }
     /// Under the playlist options.
     pub fn automatic() -> &'static str {
         tr!(
-            "Les modifications sont enregistrées automatiquement sur Yoto, dès que vous faites une pause ou quittez un champ."
+            "Les modifications sont enregistrées automatiquement dans votre compte, dès que vous faites une pause ou quittez un champ."
         )
     }
     /// Why changes wait when a playlist needs the parent first.
@@ -314,25 +314,25 @@ pub mod autosave {
     /// A write that failed, naming the playlist (the parent may be elsewhere in the app).
     pub fn not_saved(title: &str, reason: &str) -> String {
         tr!(
-            "Les modifications de « {title} » n’ont pas pu être enregistrées sur Yoto. {reason}",
+            "Les modifications de « {title} » n’ont pas pu être enregistrées dans votre compte. {reason}",
             title = title,
             reason = reason
         )
     }
     /// Shown while the app writes the last changes before quitting.
     pub fn quit_saving() -> &'static str {
-        tr!("Enregistrement des dernières modifications sur Yoto avant de quitter…")
+        tr!("Enregistrement des dernières modifications avant de quitter…")
     }
     /// The question asked when some changes could not be written before quitting.
     pub fn quit_title() -> &'static str {
-        tr!("Des modifications ne sont pas enregistrées sur Yoto")
+        tr!("Des modifications ne sont pas enregistrées dans votre compte")
     }
     pub fn quit_anyway() -> &'static str {
         tr!("Quitter quand même")
     }
     /// When Yoto has not confirmed a write in time.
     pub fn quit_timed_out() -> &'static str {
-        tr!("Yoto n’a pas encore confirmé l’enregistrement.")
+        tr!("L’enregistrement n’a pas encore été confirmé.")
     }
     /// The body of that question: one line per playlist, then what quitting means.
     pub fn quit_description(playlists: &[(String, String)]) -> String {
@@ -381,7 +381,7 @@ pub mod other_library {
         tr!("Ouvrir une autre médiathèque")
     }
     pub fn picker() -> &'static str {
-        tr!("Ouvrir une autre médiathèque Yoto")
+        tr!("Ouvrir une autre médiathèque")
     }
 }
 
@@ -500,7 +500,7 @@ pub mod library_transfer {
     }
     /// Name of the folder an export creates, and of an imported library's folder.
     pub fn export_folder_name(date: &str) -> String {
-        tr!("Médiathèque Yoto {date}", date = date)
+        tr!("Médiathèque Spool {date}", date = date)
     }
     pub fn imported_folder_name(library: &str, date: &str) -> String {
         tr!("{library} importée {date}", library = library, date = date)
@@ -534,7 +534,7 @@ fn permission_denied() -> &'static str {
 }
 fn ambiguous() -> &'static str {
     tr!(
-        "Yoto a peut-être reçu la modification. Vérifiez le résultat dans « Imports » avant de réessayer."
+        "La modification a peut-être déjà été reçue. Vérifiez le résultat dans « Imports » avant de réessayer."
     )
 }
 
@@ -612,9 +612,7 @@ fn known_message(message: &str) -> Option<&'static str> {
             )
         }
         m::MEDIA_AWAITS_RECONCILE => {
-            tr!(
-                "Un envoi vers Yoto doit d’abord être vérifié dans « Imports » avant de supprimer ce média."
-            )
+            tr!("Un envoi doit d’abord être vérifié dans « Imports » avant de supprimer ce média.")
         }
         m::MEDIA_ABSENT | m::MEDIA_NOT_FOUND | m::RECIPE_NOT_FOUND => {
             tr!("Ce média n’existe plus dans votre médiathèque.")
@@ -625,12 +623,12 @@ fn known_message(message: &str) -> Option<&'static str> {
         m::TASK_NOT_FOUND => tr!("Cette tâche n’existe plus."),
         m::PUBLICATION_PENDING => {
             tr!(
-                "Un envoi précédent de cette playlist vers Yoto attend encore une vérification. Ouvrez « Imports » pour le vérifier, puis enregistrez de nouveau."
+                "Un envoi précédent de cette playlist attend encore une vérification. Ouvrez « Imports » pour le vérifier, puis enregistrez de nouveau."
             )
         }
         m::PUBLICATION_DURABLE => {
             tr!(
-                "Cet envoi a peut-être déjà abouti sur Yoto. Choisissez « Vérifier la publication » plutôt que « Réessayer »."
+                "Cet envoi a peut-être déjà abouti. Choisissez « Vérifier la publication » plutôt que « Réessayer »."
             )
         }
         m::TASK_NEEDS_RESOLUTION => {
@@ -667,7 +665,7 @@ fn known_message(message: &str) -> Option<&'static str> {
         }
         m::YOTO_DENIED => tr!("Yoto refuse cette action pour ce compte."),
         m::YOTO_NOT_FOUND => {
-            tr!("Yoto ne trouve plus cet élément. Actualisez depuis Yoto puis réessayez.")
+            tr!("Yoto ne trouve plus cet élément. Actualisez puis réessayez.")
         }
         m::SELECT_PLAYER => tr!("Choisissez un lecteur."),
         m::PLAYER_NAME_EMPTY | m::DEVICE_NAME_EMPTY => tr!("Entrez un nom pour le lecteur."),
@@ -682,7 +680,7 @@ fn known_message(message: &str) -> Option<&'static str> {
         m::PIXEL_ICON_SIZE | m::PIXEL_IMAGE_INVALID => {
             tr!("Cette image ne peut pas servir d’icône.")
         }
-        m::ICON_NOT_UPLOADED => tr!("Cette icône n’a pas encore été envoyée à Yoto."),
+        m::ICON_NOT_UPLOADED => tr!("Cette icône n’a pas encore été envoyée dans votre compte."),
         m::ICON_ABSENT => tr!("Cette icône n’est plus disponible. Choisissez-en une autre."),
         m::AUDIO_OUTPUT_SILENT => {
             tr!("La sortie audio ne répond pas. Vérifiez le son de votre ordinateur.")
@@ -732,7 +730,7 @@ fn known_message(message: &str) -> Option<&'static str> {
         m::DUPLICATE_CHAPTER_KEY => tr!("Deux chapitres portent la même clé Yoto."),
         m::DUPLICATE_TRACK_KEY => tr!("Deux pistes portent la même clé Yoto."),
         m::YOTO_VERSION_UNKNOWN => tr!(
-            "Cet envoi ne dit pas quelle playlist Yoto garder. Ouvrez-la dans « Playlists » pour la recharger depuis Yoto."
+            "Cet envoi ne dit pas quelle playlist garder. Ouvrez-la dans « Playlists » pour la recharger depuis votre compte."
         ),
         m::WIRE_KEY_LENGTH => tr!("Une clé de chapitre ou de piste est trop longue pour Yoto."),
         m::TRACK_KEY_COLLISION => {
@@ -1003,7 +1001,7 @@ mod tests {
                 percent: Some(40),
                 progress: progress(0, 1, 64),
             }),
-            "Traitement par Yoto (40 %)"
+            "Traitement en ligne (40 %)"
         );
         assert_eq!(
             phase_text(&JobPhase::Uploading {
@@ -1011,7 +1009,7 @@ mod tests {
                 upload: None,
                 progress: None,
             }),
-            "Envoi de l’audio à Yoto"
+            "Envoi de l’audio"
         );
         // Several tracks: one count and one percentage, whatever each track is doing.
         assert_eq!(
@@ -1020,7 +1018,7 @@ mod tests {
                 upload: None,
                 progress: progress(2, 8, 31),
             }),
-            "Envoi à Yoto : 2/8 pistes · 31 %"
+            "Envoi : 2/8 pistes · 31 %"
         );
         assert_eq!(
             phase_text(&JobPhase::Ingesting {
@@ -1029,7 +1027,7 @@ mod tests {
                 percent: Some(100),
                 progress: progress(7, 8, 96),
             }),
-            "Envoi à Yoto : 7/8 pistes · 96 %"
+            "Envoi : 7/8 pistes · 96 %"
         );
     }
     #[core::prelude::v1::test]

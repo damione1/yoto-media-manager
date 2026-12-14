@@ -6,7 +6,7 @@ import {securityHeaders} from '../security-headers.js';
 import {parseRelease, downloadTargets} from '../releases.js';
 const release=parseRelease(JSON.parse(readFileSync(new URL('./fixtures/release.json',import.meta.url))));
 const source=readFileSync(new URL('../src/js/analytics.js',import.meta.url),'utf8');
-function browser({host='yotomediamanager.app',group='landing'}={}) {
+function browser({host='spool.damiengoehrig.ca',group='landing'}={}) {
   const listeners={}, scripts=[]; let now=0; let interval;
   const document={currentScript:{dataset:{measurementId:'G-TEST123',pageLocale:'fr',contentGroup:group,contentId:'/docs/overview/'}},
     visibilityState:'visible',head:{append:s=>scripts.push(s)},createElement:()=>({}),
@@ -30,7 +30,7 @@ test('one canonical bootstrap, precise download variants, and no arbitrary paylo
     downloadPlatform:d.platform,downloadArchitecture:d.architecture,releaseChannel:d.channel}));
   assert.deepEqual(b.events().map(e=>[e[1],e[2].app_version,e[2].download_platform,e[2].download_architecture]),
     [['app_download',release.version,'macos','arm64'],['app_download',release.version,'macos','x86_64'],['app_download',release.version,'windows','x86_64']]);
-  click(b,link('https://github.com/damione1/yoto-media-manager/releases'));
+  click(b,link('https://github.com/damione1/spool/releases'));
   assert.equal(b.events().at(-1)[1],'release_page_open');
   const before=b.events().length;
   click(b,link(Object.values(release.downloads)[0].url),2);
@@ -60,7 +60,7 @@ test('built downloads agree with the release snapshot and strict CSP permits Ana
   for(const path of ['index.html','fr/index.html']) {
     const html=readFileSync(new URL('../_site/'+path,import.meta.url),'utf8');
     const version=html.match(/data-download-version="([^"]+)"/)[1];
-    for(const target of Object.values(downloadTargets)) assert.ok(html.includes('/releases/download/v'+version+'/'+target.filename));
+    for(const target of Object.values(downloadTargets)) assert.ok(target.filenames.some(name=>html.includes('/releases/download/v'+version+'/'+name)));
     const tags = [...html.matchAll(/data-measurement-id="([^"]+)"/g)].map(match => match[1]);
     assert.deepEqual(tags, process.env.GA_MEASUREMENT_ID ? [process.env.GA_MEASUREMENT_ID] : []);
     for(const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {

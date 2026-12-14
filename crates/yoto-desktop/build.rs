@@ -18,8 +18,8 @@ fn main() {
         let number = (major << 48) | (minor << 32) | (patch << 16);
         winresource::WindowsResource::new()
             .set_icon("../../assets/branding/app-icon.ico")
-            .set("ProductName", "YotoMediaManager")
-            .set("FileDescription", "YotoMediaManager")
+            .set("ProductName", "Spool")
+            .set("FileDescription", "Spool")
             .set("ProductVersion", &display)
             .set("FileVersion", &display)
             .set_version_info(winresource::VersionInfo::PRODUCTVERSION, number)

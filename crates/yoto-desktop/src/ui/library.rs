@@ -224,7 +224,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
                     .child(theme::heading(tr!("Commencez votre médiathèque"), 24.))
                     .child(
                         div().text_color(theme::c(theme::INK_SOFT)).child(
-                            tr!("Ajoutez un fichier audio. Vous pourrez ensuite écouter, découper, puis ajouter l’audio à une playlist Yoto."),
+                            tr!("Ajoutez un fichier audio. Vous pourrez ensuite écouter, découper, puis ajouter l’audio à une playlist."),
                         ),
                     )
                     .child(theme::pill(

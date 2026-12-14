@@ -32,7 +32,7 @@ test("HTML responses have fresh CSP nonces without relaxing inline-script restri
 
 test("retired domains redirect pages and assets with their path and query intact", async () => {
   const env = { ASSETS: { fetch: async () => { throw new Error("Redirects must not fetch assets"); } } };
-  for (const host of [...redirectedHosts, "dea36d7c-yoto-media-manager.damien-goehrig.workers.dev", "preview-yoto-media-manager.damien-goehrig.workers.dev"]) {
+  for (const host of [...redirectedHosts, "dea36d7c-spool.damien-goehrig.workers.dev", "preview-spool.damien-goehrig.workers.dev"]) {
     for (const path of ["/", "/fr/docs/imports/?source=old&name=a%2Fb", "/sitemap.xml", "/css/site.css?v=123", "//example.org/path", "/fr/docs/inconnu/"]) {
       for (const method of ["GET", "HEAD"]) {
         const response = await worker.fetch(new Request(`https://${host}${path}`, { method }), env);
@@ -45,7 +45,7 @@ test("retired domains redirect pages and assets with their path and query intact
 });
 
 test("primary domain and local preview serve assets without a domain redirect", async () => {
-  for (const origin of [canonicalOrigin, "http://localhost:8787", "https://other-worker.damien-goehrig.workers.dev", "https://yoto-media-manager.damien-goehrig.workers.dev.example.com"]) {
+  for (const origin of [canonicalOrigin, "http://localhost:8787", "https://other-worker.damien-goehrig.workers.dev", "https://spool.damien-goehrig.workers.dev.example.com", "https://yotomediamanager.app"]) {
     const response = await worker.fetch(new Request(`${origin}/fr/`), {
       ASSETS: { fetch: async () => new Response("<h1>Yoto</h1>", { headers: htmlHeaders }) },
     });
@@ -56,17 +56,19 @@ test("primary domain and local preview serve assets without a domain redirect", 
 
 test("HTTP on the primary domain redirects directly to HTTPS", async () => {
   const path = "/fr/docs/imports/?source=http&name=a%2Fb";
-  const response = await worker.fetch(new Request(`http://yotomediamanager.app${path}`), {
+  const response = await worker.fetch(new Request(`${canonicalOrigin.replace("https:", "http:")}${path}`), {
     ASSETS: { fetch: async () => { throw new Error("HTTP must redirect before fetching assets"); } },
   });
   assert.equal(response.status, 301);
   assert.equal(response.headers.get("Location"), `${canonicalOrigin}${path}`);
 });
 
-test("previous Cloudflare build variables cannot restore retired canonicals", () => {
+test("only a local preview may override the canonical origin", () => {
   assert.equal(buildOrigin(), canonicalOrigin);
   for (const host of redirectedHosts) assert.equal(buildOrigin(`https://${host}/`), canonicalOrigin);
+  for (const retired of ["https://yotomediamanager.app/", "https://example.com/"]) assert.equal(buildOrigin(retired), canonicalOrigin);
   assert.equal(buildOrigin("http://localhost:8787/"), "http://localhost:8787");
+  assert.equal(buildOrigin("http://127.0.0.1:8080/"), "http://127.0.0.1:8080");
 });
 
 test("conditional static asset requests retain their 304 response", async () => {

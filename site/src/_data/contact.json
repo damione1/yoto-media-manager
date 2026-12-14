@@ -1,7 +1,7 @@
 {
   "en": {
     "eyebrow": "Get in touch",
-    "title": "Contact YotoMediaManager",
+    "title": "Contact Spool",
     "intro": "Have a question, feedback or a project to discuss? Send me a message here.",
     "name": "Your name",
     "email": "Your email",
@@ -19,7 +19,7 @@
     "sending": "Sending…",
     "loading": "Preparing the form…",
     "checking": "Complete the spam check before sending.",
-    "sent": "Your message has been sent. Thank you — I will reply by email.",
+    "sent": "Your message has been sent. Thank you, I will reply by email.",
     "challenge": "The spam check expired or could not be verified. Please complete it again.",
     "unavailable": "The form is temporarily unavailable. Your text has been kept. Please try again later or use GitHub issues.",
     "rate": "Too many attempts. Please wait a minute before trying again. Your text has been kept.",
@@ -40,7 +40,7 @@
   },
   "fr": {
     "eyebrow": "Parlons de votre projet",
-    "title": "Contacter YotoMediaManager",
+    "title": "Contacter Spool",
     "intro": "Une question, un commentaire ou un projet à discuter ? Écrivez-moi ici.",
     "name": "Votre nom",
     "email": "Votre courriel",
@@ -58,7 +58,7 @@
     "sending": "Envoi en cours…",
     "loading": "Préparation du formulaire…",
     "checking": "Terminez la vérification antispam avant l’envoi.",
-    "sent": "Votre message a été envoyé. Merci — je vous répondrai par courriel.",
+    "sent": "Votre message a été envoyé. Merci, je vous répondrai par courriel.",
     "challenge": "La vérification antispam a expiré ou n’a pas pu être validée. Veuillez la refaire.",
     "unavailable": "Le formulaire est temporairement indisponible. Votre texte est conservé. Réessayez plus tard ou utilisez les issues GitHub.",
     "rate": "Trop de tentatives. Patientez une minute avant de réessayer. Votre texte est conservé.",

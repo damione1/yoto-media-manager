@@ -49,7 +49,7 @@ fn tools() -> Vec<Tool> {
     vec![
         Tool::new(
             "yoto_execute",
-            "Execute any typed Yoto action. The command union contains every service action: local imports, recipes, playlists, OAuth, sync, publication, jobs, players, settings and application update check/state/download/cancel. Installation and restart require the desktop app. Network mutations and physical commands have real effects; invoke only for the user's requested action.",
+            "Execute any typed Spool action. The command union contains every service action: local imports, recipes, playlists, OAuth, sync, publication, jobs, players, settings and application update check/state/download/cancel. Installation and restart require the desktop app. Network mutations and physical commands have real effects; invoke only for the user's requested action.",
             Arc::new(execute),
         ),
         Tool::new(
@@ -68,7 +68,7 @@ impl ServerHandler for Server {
     fn get_info(&self) -> ServerConfig {
         let mut config = ServerConfig::default();
         config.capabilities = ServerCapabilities::builder().enable_tools().build();
-        config.instructions=Some("Local Yoto catalogue. Read the snapshot before acting. Every execute command has real effects.".into());
+        config.instructions=Some("Local Spool catalogue. Read the snapshot before acting. Every execute command has real effects.".into());
         config
     }
 

@@ -533,7 +533,7 @@ impl AppView {
                                 // The browser round trip timed out or was abandoned.
                                 view.report_error(
                                     Failure::Validation(
-                                        tr!("La connexion Yoto n’a pas abouti. Cliquez de nouveau sur « Connecter mon compte Yoto », terminez la connexion dans votre navigateur, puis revenez ici.").into(),
+                                        tr!("La connexion n’a pas abouti. Cliquez de nouveau sur « Connecter mon compte Yoto », terminez la connexion dans votre navigateur, puis revenez ici.").into(),
                                     ),
                                     cx,
                                 );
@@ -544,7 +544,7 @@ impl AppView {
                                 // of pointing back to where the parent already is.
                                 view.report_error(
                                     Failure::Validation(
-                                        tr!("Yoto ne montre pas exactement cet envoi. Si la playlist vous convient dans l’application Yoto, choisissez « Garder la version de Yoto » dans « Vérifier la publication ».").into(),
+                                        tr!("Votre compte ne montre pas exactement cet envoi. Si la playlist vous convient dans l’application Yoto, choisissez « Garder la version du compte » dans « Vérifier la publication ».").into(),
                                     ),
                                     cx,
                                 );
@@ -575,7 +575,7 @@ impl AppView {
                                     view.route = Route::Playlists;
                                     view.selected_playlist = Some(id);
                                 }
-                                view.status = tr!("Playlist Yoto ouverte.").into();
+                                view.status = tr!("Playlist ouverte.").into();
                             }
                             Reply::PlaylistOperation { playlist, .. } => {
                                 if clear_new_title.as_ref().is_some_and(|title| {
@@ -603,7 +603,7 @@ impl AppView {
                                     view.route = Route::Playlists;
                                     view.selected_playlist = Some(playlist);
                                 }
-                                view.status = tr!("Enregistrement sur Yoto en cours…").into();
+                                view.status = tr!("Enregistrement dans votre compte…").into();
                             }
                             Reply::Waveform(w) => {
                                 if view.selected_media == selection
@@ -1039,7 +1039,7 @@ fn launch_profile(path: &std::path::Path) -> yoto_domain::Result<()> {
     let profile = yoto_infra::canonical_profile(path)?;
     if !profile.join("catalogue.db").is_file() {
         return Err(Failure::Validation(
-            tr!("Choisissez un profil Yoto existant contenant catalogue.db").into(),
+            tr!("Choisissez un profil existant contenant catalogue.db").into(),
         ));
     }
     let executable = std::env::current_exe().map_err(|e| Failure::Storage(e.to_string()))?;
@@ -1321,15 +1321,10 @@ fn sidebar(view: &AppView, cx: &mut Context<AppView>) -> Div {
                 .map(|c| c.to_uppercase().to_string())
                 .unwrap_or_else(|| "Y".into()),
             account.label.clone(),
-            tr!("Connecté à Yoto"),
+            tr!("Connecté"),
             true,
         ),
-        None => (
-            "?".into(),
-            tr!("Compte Yoto").into(),
-            tr!("Non connecté"),
-            false,
-        ),
+        None => ("?".into(), tr!("Compte").into(), tr!("Non connecté"), false),
     };
     let account_card = Button::new("sidebar-account")
         .custom(
@@ -1483,34 +1478,29 @@ fn element_id(label: &str, id: impl std::fmt::Display) -> ElementId {
 fn command_status(command: &Command) -> Option<(&'static str, &'static str)> {
     Some(match command {
         Command::Connect => (
-            tr!("Connexion Yoto en cours dans votre navigateur…"),
-            tr!("Compte connecté. Chargement de vos playlists Yoto…"),
+            tr!("Connexion en cours dans votre navigateur…"),
+            tr!("Compte connecté. Chargement de vos playlists…"),
         ),
         Command::Disconnect(_) => (tr!("Déconnexion du compte…"), tr!("Compte déconnecté.")),
         Command::SelectAccount(_) => (tr!("Changement de compte…"), tr!("Compte sélectionné.")),
         Command::Sync(_) | Command::RefreshPlaylists(_) | Command::RefreshIcons(_) => (
-            tr!("Chargement depuis Yoto…"),
-            tr!("Données Yoto actualisées."),
+            tr!("Chargement depuis votre compte…"),
+            tr!("Données actualisées."),
         ),
         Command::Import(_) => (
             tr!("Ajout à la file d’import…"),
             tr!("Import lancé. Suivez sa progression dans « Imports »."),
         ),
-        Command::CreateYotoPlaylist { .. } => (
-            tr!("Création de la playlist sur Yoto…"),
-            tr!("Playlist créée sur Yoto."),
-        ),
-        Command::DuplicateYotoPlaylist { .. } => (
-            tr!("Copie de la playlist sur Yoto…"),
-            tr!("Copie créée sur Yoto."),
-        ),
-        Command::LoadRemote { .. } => (
-            tr!("Ouverture de la playlist…"),
-            tr!("Playlist Yoto ouverte."),
-        ),
+        Command::CreateYotoPlaylist { .. } => {
+            (tr!("Création de la playlist…"), tr!("Playlist créée."))
+        }
+        Command::DuplicateYotoPlaylist { .. } => {
+            (tr!("Copie de la playlist…"), tr!("Copie créée."))
+        }
+        Command::LoadRemote { .. } => (tr!("Ouverture de la playlist…"), tr!("Playlist ouverte.")),
         Command::DeleteRemote { .. } => (
-            tr!("Suppression sur Yoto…"),
-            tr!("Playlist supprimée de votre compte Yoto."),
+            tr!("Suppression…"),
+            tr!("Playlist supprimée de votre compte."),
         ),
         Command::DeleteGroup { .. } => (tr!("Suppression du groupe…"), tr!("Groupe supprimé.")),
         Command::DeleteMedia { .. } | Command::DeleteMediaBatch { .. } => (
@@ -1521,15 +1511,15 @@ fn command_status(command: &Command) -> Option<(&'static str, &'static str)> {
         Command::Retry(_) => (tr!("Relance de la tâche…"), tr!("Tâche relancée.")),
         Command::Cancel(_) => (tr!("Annulation…"), tr!("Tâche annulée.")),
         Command::KeepYotoVersion(_) => (
-            tr!("Lecture de la playlist sur Yoto…"),
-            tr!("Version de Yoto gardée : la playlist est à jour."),
+            tr!("Lecture de la playlist depuis votre compte…"),
+            tr!("Version du compte gardée : la playlist est à jour."),
         ),
         Command::Reconcile(_) => (
-            tr!("Vérification auprès de Yoto…"),
-            tr!("Yoto confirme l’envoi : la playlist est à jour."),
+            tr!("Vérification dans votre compte…"),
+            tr!("Envoi confirmé : la playlist est à jour."),
         ),
         Command::Resolve { .. } | Command::AttachPublicationReceipt { .. } => (
-            tr!("Vérification auprès de Yoto…"),
+            tr!("Vérification dans votre compte…"),
             tr!("Vérification lancée."),
         ),
         Command::Backup { .. } => (
@@ -1598,7 +1588,7 @@ fn remote_sync_message(snapshot: &Snapshot, collection: RemoteCollection) -> Str
     let label = wording::labels::remote_collection(collection);
     match snapshot.remote_sync.get(&collection) {
         None => tr!(
-            "{label} · Synchroniser pour actualiser les données Yoto.",
+            "{label} · Synchroniser pour actualiser les données.",
             label = label
         ),
         Some(RemoteSyncState::Syncing) => tr!("{label} · Synchronisation en cours…", label = label),

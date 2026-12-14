@@ -34,7 +34,7 @@ xgettext --language=Rust --from-code=UTF-8 --keyword \
     --keyword='tr!:1' --keyword='trn!:1,2' --keyword='trc!:1c,2' \
     --add-comments=TRANSLATORS: --add-location=file \
     --package-name=yoto-desktop \
-    --msgid-bugs-address=https://github.com/damione1/yoto-media-manager/issues \
+    --msgid-bugs-address=https://github.com/damione1/spool/issues \
     --files-from="$tmp/files" --output="$tmp/messages.pot"
 
 # The creation date changes on every run and is not part of the template.

@@ -88,16 +88,18 @@ impl SyncState {
 }
 fn changed_on_yoto() -> &'static str {
     tr!(
-        "La playlist a changé sur Yoto. Choisissez « Recharger la version Yoto » avant de continuer."
+        "La playlist a changé dans votre compte. Choisissez « Recharger la version du compte » avant de continuer."
     )
 }
 fn deleted_on_yoto() -> &'static str {
-    tr!("Cette playlist a été supprimée sur Yoto. Choisissez une autre playlist dans la liste.")
+    tr!(
+        "Cette playlist a été supprimée de votre compte. Choisissez une autre playlist dans la liste."
+    )
 }
 /// Status line while a save is on its way to Yoto.
 fn pending_status(state: &JobState) -> String {
     match state {
-        JobState::Queued => tr!("Envoi sur Yoto en attente…").into(),
+        JobState::Queued => tr!("Envoi en attente…").into(),
         JobState::Running { phase } => format!("{}…", phase_text(phase)),
         JobState::Retry { failure, .. } => {
             tr!(
@@ -109,11 +111,11 @@ fn pending_status(state: &JobState) -> String {
             tr!("Reconnectez le compte Yoto pour terminer l’envoi.").into()
         }
         JobState::Conflict { .. } => {
-            tr!("La playlist a changé sur Yoto. Vérifiez la version distante avant de continuer.")
+            tr!("La playlist a changé dans votre compte. Vérifiez la version du compte avant de continuer.")
                 .into()
         }
         JobState::Reconciling => tr!(
-            "Yoto a peut-être reçu la modification. Vérification requise avant un nouvel envoi."
+            "La modification a peut-être déjà été reçue. Vérification requise avant un nouvel envoi."
         )
         .into(),
         JobState::Completed { .. } | JobState::Failed { .. } | JobState::Cancelled => {
@@ -762,7 +764,7 @@ impl PlaylistEditor {
         // A track still playing keeps its « Arrêter » button and its follower.
         (self.previewing, self.preview_generation) = preview;
         self.advanced = advanced;
-        self.status = tr!("Playlist actualisée depuis Yoto.").into();
+        self.status = tr!("Playlist actualisée.").into();
         cx.notify();
     }
     fn gather(&mut self, cx: &App) -> yoto_domain::Result<()> {
@@ -1083,7 +1085,7 @@ impl PlaylistEditor {
             DraftOrigin::Existing { base } => (base.account.clone(), base.card.clone()),
             DraftOrigin::New => {
                 return Err(Failure::Validation(
-                    tr!("Ouvrez une playlist de votre compte Yoto.").into(),
+                    tr!("Ouvrez une playlist de votre compte.").into(),
                 ));
             }
         };
@@ -2516,7 +2518,7 @@ impl PlaylistEditor {
             target: CommitTarget::Delete,
         });
         self.save_updates.begin();
-        self.status = tr!("Suppression sur Yoto…").into();
+        self.status = tr!("Suppression…").into();
         self.notify_parent(cx);
         cx.notify();
         let service = self.service.clone();
@@ -2541,7 +2543,7 @@ impl PlaylistEditor {
                                 parent.selected_playlist = None;
                             }
                             parent.editors.remove(&id);
-                            parent.status = tr!("Playlist supprimée sur Yoto.").into();
+                            parent.status = tr!("Playlist supprimée de votre compte.").into();
                             cx.notify();
                         });
                     }
@@ -2925,12 +2927,12 @@ impl PlaylistEditor {
             JobState::Reconciling => [
                 (
                     Command::Reconcile,
-                    tr!("Vérifier auprès de Yoto"),
+                    tr!("Vérifier dans votre compte"),
                     Look::Primary,
                 ),
                 (
                     Command::KeepYotoVersion,
-                    tr!("Garder la version de Yoto"),
+                    tr!("Garder la version du compte"),
                     Look::Outline,
                 ),
             ],
@@ -3352,7 +3354,7 @@ impl PlaylistEditor {
                             )
                             .separator()
                             .item(
-                                PopupMenuItem::new(tr!("Supprimer la playlist de mon compte Yoto"))
+                                PopupMenuItem::new(tr!("Supprimer la playlist de mon compte"))
                                     .disabled(blocked || writing)
                                     .on_click(move |_, window, cx| {
                                         let Some(title) =
@@ -3364,8 +3366,8 @@ impl PlaylistEditor {
                                         confirm_destructive(
                                             window,
                                             cx,
-                                            tr!("Supprimer « {title} » de votre compte Yoto ?", title = title),
-                                            tr!("La playlist disparaîtra de votre compte Yoto et de vos lecteurs. Vos fichiers audio restent dans la médiathèque. Cette action est irréversible."),
+                                            tr!("Supprimer « {title} » de votre compte ?", title = title),
+                                            tr!("La playlist disparaîtra de votre compte et de vos lecteurs. Vos fichiers audio restent dans la médiathèque. Cette action est irréversible."),
                                             tr!("Supprimer"),
                                             move |_, cx| {
                                                 let _ = remove.update(cx, |e, cx| e.delete_remote(cx));
@@ -3670,7 +3672,7 @@ impl PlaylistEditor {
         use theme::{Height, Look};
         theme::pill(
             Button::new("reload-playlist")
-                .label(tr!("Recharger la version Yoto"))
+                .label(tr!("Recharger la version du compte"))
                 .on_click(cx.listener(|v, _, window, cx| {
                     if !v.write_running()
                         && let Some(p) = v.external.take()
@@ -4046,8 +4048,8 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
         header = header.child(theme::round(
             Button::new("playlists-sync")
                 .icon(IconName::RefreshCw)
-                .accessibility_label(tr!("Actualiser depuis Yoto"))
-                .tooltip(tr!("Actualiser depuis Yoto"))
+                .accessibility_label(tr!("Actualiser"))
+                .tooltip(tr!("Actualiser"))
                 .loading(syncing)
                 .on_click(
                     cx.listener(move |v, _, _, cx| v.send(Command::Sync(account.clone()), cx)),
@@ -4121,7 +4123,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
             )))
             .child(theme::pill(
                 Button::new("playlists-account")
-                    .label(tr!("Connecter Yoto"))
+                    .label(tr!("Connecter mon compte Yoto"))
                     .on_click(cx.listener(|v, _, _, cx| v.navigate(Route::Account, cx))),
                 Look::Primary,
                 Height::Medium,
@@ -4139,7 +4141,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
         )
     {
         list = list.child(theme::note(tr!(
-            "Aucune playlist Yoto. Créez votre première playlist ou actualisez la liste."
+            "Aucune playlist. Créez votre première playlist ou actualisez la liste."
         )));
     }
     list = list.child(
@@ -4168,7 +4170,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
                             let loading = view.opening_playlist.as_ref()
                                 == Some(&(target.account.clone(), target.card.clone()));
                             let meta = if loading {
-                                tr!("Ouverture depuis Yoto…").to_owned()
+                                tr!("Ouverture…").to_owned()
                             } else {
                                 match (&row.state, row.tracks) {
                                     (PlaylistSyncState::Synced, Some(0)) => tr!("Vide").into(),
@@ -4272,7 +4274,7 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
                 .max_by_key(|job| publication_job_key(job));
             let message = job
                 .map(|job| wording::labels::job_state(&job.state))
-                .unwrap_or(tr!("Création et vérification sur Yoto…"));
+                .unwrap_or(tr!("Création et vérification…"));
             main = main.child(
                 div()
                     .p(px(28.))
@@ -4292,12 +4294,12 @@ pub fn render(view: &mut AppView, _window: &mut Window, cx: &mut Context<AppView
                 .flex_col()
                 .gap(px(12.))
                 .child(theme::thumbnail("playlists", 96., 26.))
-                .child(theme::heading(tr!("Vos playlists Yoto"), 32.))
+                .child(theme::heading(tr!("Vos playlists"), 32.))
                 .child(div().text_color(theme::c(theme::INK_SOFT)).child(
                     tr!("Choisissez une playlist à gauche pour la modifier et y ajouter des audios de votre médiathèque."),
                 ))
                 .child(theme::note(
-                    tr!("Les modifications sont enregistrées directement sur votre compte Yoto."),
+                    tr!("Les modifications sont enregistrées directement dans votre compte."),
                 )),
         );
     }
@@ -4547,8 +4549,8 @@ mod parent_input_tests {
         assert_eq!(SyncState::of(false, false, true), SyncState::Unsaved);
         assert_eq!(SyncState::of(false, false, false), SyncState::OnYoto);
         assert_eq!(SyncState::Sending.playlist_label(), "Enregistrement…");
-        assert_eq!(SyncState::OnYoto.playlist_label(), "Enregistré sur Yoto");
-        assert_eq!(SyncState::OnYoto.track_label(), "Sur Yoto");
+        assert_eq!(SyncState::OnYoto.playlist_label(), "Synchronisé");
+        assert_eq!(SyncState::OnYoto.track_label(), "Dans votre compte");
     }
 }
 

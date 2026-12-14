@@ -1,9 +1,9 @@
-# English translations of the YotoMediaManager desktop app.
+# English translations of the Spool desktop app.
 msgid ""
 msgstr ""
 "Project-Id-Version: yoto-desktop\n"
-"Report-Msgid-Bugs-To: https://github.com/damione1/yoto-media-manager/issues\n"
-"POT-Creation-Date: 2026-12-12 22:30-0500\n"
+"Report-Msgid-Bugs-To: https://github.com/damione1/spool/issues\n"
+"POT-Creation-Date: 2026-12-13 16:01-0500\n"
 "Language: en\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -66,8 +66,8 @@ msgid "Compte et synchronisation"
 msgstr "Account and sync"
 
 #: src/ui/account.rs
-msgid "Votre collection personnelle, sur cet ordinateur et sur Yoto."
-msgstr "Your personal collection, on this computer and on Yoto."
+msgid "Votre collection personnelle, sur cet ordinateur et dans votre compte."
+msgstr "Your personal collection, on this computer and in your account."
 
 #: src/ui/account.rs
 msgid "actualisé à l’instant"
@@ -102,13 +102,12 @@ msgstr "Disconnect this Yoto account?"
 
 #: src/ui/account.rs
 msgid ""
-"Les envois en cours vers Yoto seront interrompus. Vos playlists restent sur "
-"votre compte Yoto et votre médiathèque reste sur cet ordinateur. Vous "
-"pourrez vous reconnecter à tout moment."
+"Les envois en cours seront interrompus. Vos playlists restent dans votre "
+"compte Yoto et votre médiathèque reste sur cet ordinateur. Vous pourrez vous "
+"reconnecter à tout moment."
 msgstr ""
-"Uploads to Yoto in progress will stop. Your playlists stay on your Yoto "
-"account and your library stays on this computer. You can reconnect at any "
-"time."
+"Uploads in progress will stop. Your playlists stay in your Yoto account and "
+"your library stays on this computer. You can reconnect at any time."
 
 #: src/ui/account.rs
 msgid "Déconnecter"
@@ -124,17 +123,17 @@ msgstr "Choose the account to use"
 
 #: src/ui/account.rs
 msgid ""
-"Connectez Yoto pour retrouver vos playlists et les envoyer à vos lecteurs. "
-"Votre médiathèque reste disponible hors ligne."
+"Connectez votre compte Yoto pour retrouver vos playlists et les envoyer à "
+"vos lecteurs. Votre médiathèque reste disponible hors ligne."
 msgstr ""
-"Connect Yoto to find your playlists and send them to your players. Your "
-"library stays available offline."
+"Connect your Yoto account to find your playlists and send them to your "
+"players. Your library stays available offline."
 
-#: src/ui/account.rs
+#: src/ui/account.rs src/ui/editor.rs src/ui/players.rs
 msgid "Connecter mon compte Yoto"
 msgstr "Connect my Yoto account"
 
-#: src/ui/account.rs
+#: src/ui/account.rs src/ui/mod.rs
 msgid "Connecté"
 msgstr "Connected"
 
@@ -203,7 +202,8 @@ msgstr "Connected · used for syncing"
 msgid "Actualisation…"
 msgstr "Refreshing…"
 
-#: src/ui/account.rs src/ui/library_playlist_picker.rs
+#: src/ui/account.rs src/ui/editor.rs src/ui/library_playlist_picker.rs
+#: src/ui/players.rs
 msgid "Actualiser"
 msgstr "Refresh"
 
@@ -226,12 +226,12 @@ msgstr "Advanced mode"
 #: src/ui/account.rs
 msgid ""
 "Affiche les réglages techniques : lecture interactive, événements des "
-"pistes, plages aléatoires et flux audio dans les playlists ; valeurs Yoto, "
+"pistes, plages aléatoires et flux audio dans les playlists ; valeurs brutes, "
 "raccourcis et commandes techniques des lecteurs ; ouverture d’une autre "
 "médiathèque. Inutile au quotidien."
 msgstr ""
 "Shows the technical settings: interactive playback, track events, shuffle "
-"ranges and audio streams in playlists; Yoto values, shortcuts and technical "
+"ranges and audio streams in playlists; raw values, shortcuts and technical "
 "commands for players; opening another library. Not needed day to day."
 
 #: src/ui/chapters.rs
@@ -347,36 +347,36 @@ msgid "Non"
 msgstr "Off"
 
 #: src/ui/device.rs
-msgid "Niveau de volume (valeur Yoto)"
-msgstr "Volume level (Yoto value)"
+msgid "Niveau de volume (valeur brute)"
+msgstr "Volume level (raw value)"
 
 #: src/ui/device.rs
-msgid "Bluetooth configuré (valeur Yoto)"
-msgstr "Bluetooth set up (Yoto value)"
+msgid "Bluetooth configuré (valeur brute)"
+msgstr "Bluetooth set up (raw value)"
 
 #: src/ui/device.rs
-msgid "Cadran (valeur Yoto)"
-msgstr "Clock face (Yoto value)"
+msgid "Cadran (valeur brute)"
+msgstr "Clock face (raw value)"
 
 #: src/ui/device.rs
 msgid "Langue / locale"
 msgstr "Language / locale"
 
 #: src/ui/device.rs
-msgid "Format horaire (valeur Yoto)"
-msgstr "Time format (Yoto value)"
+msgid "Format horaire (valeur brute)"
+msgstr "Hour format (raw value)"
 
 #: src/ui/device.rs
-msgid "Luminosité jour (valeur Yoto)"
-msgstr "Day brightness (Yoto value)"
+msgid "Luminosité jour (valeur brute)"
+msgstr "Day brightness (raw value)"
 
 #: src/ui/device.rs
-msgid "Luminosité nuit (valeur Yoto)"
-msgstr "Night brightness (Yoto value)"
+msgid "Luminosité nuit (valeur brute)"
+msgstr "Night brightness (raw value)"
 
 #: src/ui/device.rs
-msgid "Luminosité atténuée (valeur Yoto)"
-msgstr "Dimmed brightness (Yoto value)"
+msgid "Luminosité atténuée (valeur brute)"
+msgstr "Dimmed brightness (raw value)"
 
 #: src/ui/device.rs
 msgid "Yoto Daily jour"
@@ -485,15 +485,14 @@ msgstr "Light colour: {name}"
 
 #: src/ui/device.rs
 msgid ""
-"Aucune playlist sur votre compte Yoto pour l’instant. Envoyez-en une depuis "
+"Aucune playlist dans votre compte pour l’instant. Envoyez-en une depuis "
 "« Playlists », puis actualisez."
 msgstr ""
-"No playlists on your Yoto account yet. Send one from “Playlists”, then "
-"refresh."
+"No playlists in your account yet. Send one from “Playlists”, then refresh."
 
 #: src/ui/device.rs
-msgid "Playlist de votre compte Yoto"
-msgstr "Playlist from your Yoto account"
+msgid "Playlist de votre compte"
+msgstr "Playlist from your account"
 
 #: src/ui/device.rs
 msgid "Choisir une playlist"
@@ -648,15 +647,16 @@ msgid "Limiter le volume du casque"
 msgstr "Limit the headphones volume"
 
 #: src/ui/device.rs
-msgid "Valeurs Yoto avancées"
-msgstr "Advanced Yoto values"
+msgid "Valeurs avancées du lecteur"
+msgstr "Advanced player values"
 
 #: src/ui/device.rs
 msgid ""
-"Valeurs transmises telles quelles à Yoto. Ne les modifiez que si vous savez "
-"ce qu’elles font."
+"Valeurs transmises telles quelles au lecteur. Ne les modifiez que si vous "
+"savez ce qu’elles font."
 msgstr ""
-"Values sent to Yoto as they are. Only change them if you know what they do."
+"Values passed to the player as they are. Only change them if you know what "
+"they do."
 
 #: src/ui/device.rs
 msgid ""
@@ -703,22 +703,23 @@ msgstr "Restart"
 
 #: src/ui/editor.rs
 msgid ""
-"La playlist a changé sur Yoto. Choisissez « Recharger la version Yoto » "
-"avant de continuer."
+"La playlist a changé dans votre compte. Choisissez « Recharger la version du "
+"compte » avant de continuer."
 msgstr ""
-"The playlist changed on Yoto. Choose “Reload the Yoto version” before "
-"continuing."
+"The playlist changed in your account. Choose “Reload the account version” "
+"before continuing."
 
 #: src/ui/editor.rs
 msgid ""
-"Cette playlist a été supprimée sur Yoto. Choisissez une autre playlist dans "
-"la liste."
+"Cette playlist a été supprimée de votre compte. Choisissez une autre "
+"playlist dans la liste."
 msgstr ""
-"This playlist was deleted on Yoto. Choose another playlist from the list."
+"This playlist was deleted from your account. Choose another playlist in the "
+"list."
 
 #: src/ui/editor.rs
-msgid "Envoi sur Yoto en attente…"
-msgstr "Waiting to send to Yoto…"
+msgid "Envoi en attente…"
+msgstr "Upload waiting…"
 
 #: src/ui/editor.rs
 #, rust-format
@@ -731,17 +732,19 @@ msgstr "Reconnect the Yoto account to finish the upload."
 
 #: src/ui/editor.rs
 msgid ""
-"La playlist a changé sur Yoto. Vérifiez la version distante avant de "
-"continuer."
+"La playlist a changé dans votre compte. Vérifiez la version du compte avant "
+"de continuer."
 msgstr ""
-"The playlist changed on Yoto. Check the Yoto version before continuing."
+"The playlist changed in your account. Check the account version before "
+"continuing."
 
 #: src/ui/editor.rs
 msgid ""
-"Yoto a peut-être reçu la modification. Vérification requise avant un nouvel "
-"envoi."
+"La modification a peut-être déjà été reçue. Vérification requise avant un "
+"nouvel envoi."
 msgstr ""
-"Yoto may have received the change. It needs checking before sending again."
+"The change may already have been received. It must be checked before sending "
+"again."
 
 #: src/ui/editor.rs
 msgid "Chapitre à part"
@@ -784,8 +787,8 @@ msgid "Paramètres de l’événement"
 msgstr "Event parameters"
 
 #: src/ui/editor.rs
-msgid "Playlist actualisée depuis Yoto."
-msgstr "Playlist refreshed from Yoto."
+msgid "Playlist actualisée."
+msgstr "Playlist refreshed."
 
 #: src/ui/editor.rs
 msgid "La durée de reprise doit être un nombre entier de secondes."
@@ -813,8 +816,8 @@ msgid ""
 msgstr "Unsaved images discarded. Your other entries are kept."
 
 #: src/ui/editor.rs
-msgid "Ouvrez une playlist de votre compte Yoto."
-msgstr "Open a playlist from your Yoto account."
+msgid "Ouvrez une playlist de votre compte."
+msgstr "Open a playlist from your account."
 
 #: src/ui/editor.rs src/ui/library_playlist_picker.rs
 msgid "Résultat de playlist inattendu."
@@ -1033,12 +1036,12 @@ msgid "Cette playlist doit être vérifiée avant d’ajouter de l’audio."
 msgstr "This playlist needs to be checked before adding audio."
 
 #: src/ui/editor.rs src/ui/mod.rs
-msgid "Suppression sur Yoto…"
-msgstr "Deleting on Yoto…"
+msgid "Suppression…"
+msgstr "Deleting…"
 
-#: src/ui/editor.rs
-msgid "Playlist supprimée sur Yoto."
-msgstr "Playlist deleted on Yoto."
+#: src/ui/editor.rs src/ui/mod.rs
+msgid "Playlist supprimée de votre compte."
+msgstr "Playlist deleted from your account."
 
 #: src/ui/editor.rs
 msgid "Changer la couverture"
@@ -1049,12 +1052,12 @@ msgid "Choisir une couverture"
 msgstr "Choose a cover"
 
 #: src/ui/editor.rs src/ui/imports.rs
-msgid "Vérifier auprès de Yoto"
-msgstr "Check with Yoto"
+msgid "Vérifier dans votre compte"
+msgstr "Check your account"
 
 #: src/ui/editor.rs src/ui/imports.rs
-msgid "Garder la version de Yoto"
-msgstr "Keep Yoto’s version"
+msgid "Garder la version du compte"
+msgstr "Keep the account version"
 
 #: src/ui/editor.rs src/ui/imports.rs src/ui/pixelart.rs src/ui/update.rs
 msgid "Réessayer"
@@ -1084,21 +1087,21 @@ msgid "Dupliquer la playlist"
 msgstr "Duplicate the playlist"
 
 #: src/ui/editor.rs
-msgid "Supprimer la playlist de mon compte Yoto"
-msgstr "Delete the playlist from my Yoto account"
+msgid "Supprimer la playlist de mon compte"
+msgstr "Delete the playlist from my account"
 
 #: src/ui/editor.rs
 #, rust-format
-msgid "Supprimer « {title} » de votre compte Yoto ?"
-msgstr "Delete “{title}” from your Yoto account?"
+msgid "Supprimer « {title} » de votre compte ?"
+msgstr "Delete “{title}” from your account?"
 
 #: src/ui/editor.rs
 msgid ""
-"La playlist disparaîtra de votre compte Yoto et de vos lecteurs. Vos "
-"fichiers audio restent dans la médiathèque. Cette action est irréversible."
+"La playlist disparaîtra de votre compte et de vos lecteurs. Vos fichiers "
+"audio restent dans la médiathèque. Cette action est irréversible."
 msgstr ""
-"The playlist will disappear from your Yoto account and your players. Your "
-"audio files stay in the library. This cannot be undone."
+"The playlist will disappear from your account and your players. Your audio "
+"files stay in the library. This cannot be undone."
 
 #: src/ui/editor.rs src/ui/library.rs src/ui/players.rs src/ui/trim.rs
 msgid "Supprimer"
@@ -1147,8 +1150,8 @@ msgid ""
 msgstr "Each track’s events are set from its menu, “Advanced settings”."
 
 #: src/ui/editor.rs
-msgid "Recharger la version Yoto"
-msgstr "Reload the Yoto version"
+msgid "Recharger la version du compte"
+msgstr "Reload the account version"
 
 #: src/ui/editor.rs
 msgid "Voir le suivi"
@@ -1180,10 +1183,6 @@ msgstr "Interactive playback, events"
 msgid "Playlists"
 msgstr "Playlists"
 
-#: src/ui/editor.rs src/ui/players.rs
-msgid "Actualiser depuis Yoto"
-msgstr "Refresh from Yoto"
-
 #: src/ui/editor.rs
 msgid "Créer une playlist"
 msgstr "Create a playlist"
@@ -1196,26 +1195,21 @@ msgstr "Create a playlist with this title"
 msgid "Connectez votre compte Yoto pour retrouver et modifier vos playlists."
 msgstr "Connect your Yoto account to find and edit your playlists."
 
-#: src/ui/editor.rs src/ui/players.rs
-msgid "Connecter Yoto"
-msgstr "Connect Yoto"
+#: src/ui/editor.rs
+msgid "Aucune playlist. Créez votre première playlist ou actualisez la liste."
+msgstr "No playlists yet. Create your first playlist or refresh the list."
 
 #: src/ui/editor.rs
-msgid ""
-"Aucune playlist Yoto. Créez votre première playlist ou actualisez la liste."
-msgstr "No Yoto playlists. Create your first playlist or refresh the list."
+msgid "Ouverture…"
+msgstr "Opening…"
 
 #: src/ui/editor.rs
-msgid "Ouverture depuis Yoto…"
-msgstr "Opening from Yoto…"
+msgid "Création et vérification…"
+msgstr "Creating and checking…"
 
 #: src/ui/editor.rs
-msgid "Création et vérification sur Yoto…"
-msgstr "Creating and checking on Yoto…"
-
-#: src/ui/editor.rs
-msgid "Vos playlists Yoto"
-msgstr "Your Yoto playlists"
+msgid "Vos playlists"
+msgstr "Your playlists"
 
 #: src/ui/editor.rs
 msgid ""
@@ -1225,8 +1219,8 @@ msgstr ""
 "Choose a playlist on the left to edit it and add audio from your library."
 
 #: src/ui/editor.rs
-msgid "Les modifications sont enregistrées directement sur votre compte Yoto."
-msgstr "Changes are saved directly to your Yoto account."
+msgid "Les modifications sont enregistrées directement dans votre compte."
+msgstr "Changes are saved straight to your account."
 
 #: src/ui/editor.rs
 msgid "Aléatoire attendu début-fin-limite"
@@ -1334,8 +1328,8 @@ msgid "Image ajoutée à votre famille."
 msgstr "Image added to your family."
 
 #: src/ui/group.rs
-msgid "Groupe enregistré sur Yoto."
-msgstr "Group saved on Yoto."
+msgid "Groupe enregistré."
+msgstr "Group saved."
 
 #: src/ui/group.rs
 msgid "Réponse inattendue."
@@ -1484,8 +1478,8 @@ msgstr "Conflict on “{playlist}”"
 
 #: src/ui/imports.rs
 msgid ""
-"La playlist a aussi été modifiée sur Yoto. Choisissez la version à conserver."
-msgstr "The playlist was also changed on Yoto. Choose the version to keep."
+"La playlist a aussi été modifiée ailleurs. Choisissez la version à conserver."
+msgstr "The playlist was also changed elsewhere. Choose the version to keep."
 
 #: src/ui/imports.rs
 msgid "Vérifier la publication"
@@ -1504,8 +1498,8 @@ msgid "Version préparée"
 msgstr "Prepared version"
 
 #: src/ui/imports.rs src/ui/wording.rs
-msgid "Enregistré sur Yoto"
-msgstr "Saved on Yoto"
+msgid "Synchronisé"
+msgstr "Synced"
 
 #: src/ui/imports.rs src/ui/wording.rs
 msgid "Annulé"
@@ -1538,19 +1532,15 @@ msgid "Publier ma version"
 msgstr "Upload my version"
 
 #: src/ui/imports.rs
-msgid "Garder la version Yoto"
-msgstr "Keep the Yoto version"
-
-#: src/ui/imports.rs
 msgid "Créer une copie"
 msgstr "Make a copy"
 
 #: src/ui/imports.rs
 msgid ""
-"Yoto n’a pas confirmé cet envoi. Vérifiez-le avant de le renvoyer, pour ne "
+"Cet envoi n’a pas été confirmé. Vérifiez-le avant de le renvoyer, pour ne "
 "pas créer la playlist deux fois."
 msgstr ""
-"Yoto has not confirmed this upload. Check it before sending it again, so the "
+"This upload was not confirmed. Check it before sending it again, so the "
 "playlist is not created twice."
 
 #: src/ui/imports.rs
@@ -1585,11 +1575,11 @@ msgstr "Paste the card ID as it appears in the Yoto app."
 
 #: src/ui/imports.rs
 msgid ""
-"Enregistré sur votre compte Yoto. Pour l’écouter sur une carte, associez "
-"cette playlist à une carte « Make Your Own » dans l’application Yoto."
+"Enregistré dans votre compte. Pour l’écouter sur une carte, associez cette "
+"playlist à une carte « Make Your Own » dans l’application Yoto."
 msgstr ""
-"Saved on your Yoto account. To listen to it from a card, link this playlist "
-"to a “Make Your Own” card in the Yoto app."
+"Saved to your account. To listen to it from a card, link this playlist to a "
+"“Make Your Own” card in the Yoto app."
 
 #: src/ui/library.rs
 msgid "Fichier audio"
@@ -1626,10 +1616,10 @@ msgstr "Start your library"
 #: src/ui/library.rs
 msgid ""
 "Ajoutez un fichier audio. Vous pourrez ensuite écouter, découper, puis "
-"ajouter l’audio à une playlist Yoto."
+"ajouter l’audio à une playlist."
 msgstr ""
-"Add an audio file. You can then listen, trim, and add the audio to a Yoto "
-"playlist."
+"Add an audio file. You can then listen to it, trim it, and add the audio to "
+"a playlist."
 
 #: src/ui/library.rs
 msgid "Aucun audio ne correspond à votre recherche. Essayez un autre mot."
@@ -1713,8 +1703,8 @@ msgid "Ajouter à une playlist"
 msgstr "Add to a playlist"
 
 #: src/ui/library_playlist_picker.rs
-msgid "Le compte Yoto a changé. Fermez cette fenêtre et recommencez."
-msgstr "The Yoto account has changed. Close this dialog and try again."
+msgid "Le compte a changé. Fermez cette fenêtre et recommencez."
+msgstr "The account changed. Close this window and start again."
 
 #: src/ui/library_playlist_picker.rs
 msgid "Cette playlist n’est plus disponible. Actualisez la liste et réessayez."
@@ -1722,10 +1712,10 @@ msgstr "This playlist is no longer available. Refresh the list and try again."
 
 #: src/ui/library_playlist_picker.rs
 msgid ""
-"Aucune playlist Yoto. Créez une playlist dans l’onglet Playlists, puis "
-"revenez ici."
+"Aucune playlist. Créez une playlist dans l’onglet Playlists, puis revenez "
+"ici."
 msgstr ""
-"No Yoto playlists. Create a playlist in the Playlists tab, then come back "
+"No playlists yet. Create a playlist in the Playlists tab, then come back "
 "here."
 
 #: src/ui/library_playlist_picker.rs
@@ -1765,28 +1755,28 @@ msgstr "Your personal collection, even offline."
 
 #: src/ui/mod.rs
 msgid ""
-"La connexion Yoto n’a pas abouti. Cliquez de nouveau sur « Connecter mon "
-"compte Yoto », terminez la connexion dans votre navigateur, puis revenez ici."
+"La connexion n’a pas abouti. Cliquez de nouveau sur « Connecter mon compte "
+"Yoto », terminez la connexion dans votre navigateur, puis revenez ici."
 msgstr ""
-"The Yoto sign-in did not finish. Click “Connect my Yoto account” again, "
-"finish signing in in your browser, then come back here."
+"Sign-in did not finish. Click “Connect my Yoto account” again, finish "
+"signing in in your browser, then come back here."
 
 #: src/ui/mod.rs
 msgid ""
-"Yoto ne montre pas exactement cet envoi. Si la playlist vous convient dans "
-"l’application Yoto, choisissez « Garder la version de Yoto » dans « Vérifier "
-"la publication »."
+"Votre compte ne montre pas exactement cet envoi. Si la playlist vous "
+"convient dans l’application Yoto, choisissez « Garder la version du compte » "
+"dans « Vérifier la publication »."
 msgstr ""
-"Yoto does not show exactly this upload. If the playlist looks right in the "
-"Yoto app, choose “Keep Yoto’s version” in “Check the upload”."
+"Your account does not show exactly this upload. If the playlist looks right "
+"in the Yoto app, choose “Keep the account version” in “Check the upload”."
 
 #: src/ui/mod.rs
-msgid "Playlist Yoto ouverte."
-msgstr "Yoto playlist opened."
+msgid "Playlist ouverte."
+msgstr "Playlist opened."
 
-#: src/ui/mod.rs
-msgid "Enregistrement sur Yoto en cours…"
-msgstr "Saving on Yoto…"
+#: src/ui/mod.rs src/ui/wording.rs
+msgid "Enregistrement dans votre compte…"
+msgstr "Saving to your account…"
 
 #: src/ui/mod.rs
 msgid "Commande acceptée par le lecteur."
@@ -1828,32 +1818,28 @@ msgid "Audio"
 msgstr "Audio"
 
 #: src/ui/mod.rs
-msgid "Choisissez un profil Yoto existant contenant catalogue.db"
-msgstr "Choose an existing Yoto profile that contains catalogue.db"
+msgid "Choisissez un profil existant contenant catalogue.db"
+msgstr "Choose an existing profile that contains catalogue.db"
 
 #: src/ui/mod.rs
 msgid "Votre audio. Vos histoires."
 msgstr "Your audio. Your stories."
 
-#: src/ui/mod.rs
-msgid "Connecté à Yoto"
-msgstr "Connected to Yoto"
-
-#: src/ui/mod.rs
-msgid "Compte Yoto"
-msgstr "Yoto account"
+#: src/ui/mod.rs src/ui/wording.rs
+msgid "Compte"
+msgstr "Account"
 
 #: src/ui/mod.rs
 msgid "Non connecté"
 msgstr "Not connected"
 
 #: src/ui/mod.rs
-msgid "Connexion Yoto en cours dans votre navigateur…"
-msgstr "Signing in to Yoto in your browser…"
+msgid "Connexion en cours dans votre navigateur…"
+msgstr "Signing in through your browser…"
 
 #: src/ui/mod.rs
-msgid "Compte connecté. Chargement de vos playlists Yoto…"
-msgstr "Account connected. Loading your Yoto playlists…"
+msgid "Compte connecté. Chargement de vos playlists…"
+msgstr "Account connected. Loading your playlists…"
 
 #: src/ui/mod.rs
 msgid "Déconnexion du compte…"
@@ -1872,12 +1858,12 @@ msgid "Compte sélectionné."
 msgstr "Account selected."
 
 #: src/ui/mod.rs
-msgid "Chargement depuis Yoto…"
-msgstr "Loading from Yoto…"
+msgid "Chargement depuis votre compte…"
+msgstr "Loading from your account…"
 
 #: src/ui/mod.rs
-msgid "Données Yoto actualisées."
-msgstr "Yoto data refreshed."
+msgid "Données actualisées."
+msgstr "Data refreshed."
 
 #: src/ui/mod.rs
 msgid "Ajout à la file d’import…"
@@ -1888,28 +1874,24 @@ msgid "Import lancé. Suivez sa progression dans « Imports »."
 msgstr "Import started. Follow its progress in “Imports”."
 
 #: src/ui/mod.rs
-msgid "Création de la playlist sur Yoto…"
-msgstr "Creating the playlist on Yoto…"
+msgid "Création de la playlist…"
+msgstr "Creating the playlist…"
 
 #: src/ui/mod.rs
-msgid "Playlist créée sur Yoto."
-msgstr "Playlist created on Yoto."
+msgid "Playlist créée."
+msgstr "Playlist created."
 
 #: src/ui/mod.rs
-msgid "Copie de la playlist sur Yoto…"
-msgstr "Copying the playlist on Yoto…"
+msgid "Copie de la playlist…"
+msgstr "Copying the playlist…"
 
 #: src/ui/mod.rs
-msgid "Copie créée sur Yoto."
-msgstr "Copy created on Yoto."
+msgid "Copie créée."
+msgstr "Copy created."
 
 #: src/ui/mod.rs
 msgid "Ouverture de la playlist…"
 msgstr "Opening the playlist…"
-
-#: src/ui/mod.rs
-msgid "Playlist supprimée de votre compte Yoto."
-msgstr "Playlist deleted from your Yoto account."
 
 #: src/ui/mod.rs
 msgid "Suppression du groupe…"
@@ -1918,10 +1900,6 @@ msgstr "Deleting the group…"
 #: src/ui/mod.rs
 msgid "Groupe supprimé."
 msgstr "Group deleted."
-
-#: src/ui/mod.rs
-msgid "Suppression…"
-msgstr "Deleting…"
 
 #: src/ui/mod.rs
 msgid "Média supprimé de votre médiathèque."
@@ -1952,20 +1930,20 @@ msgid "Tâche annulée."
 msgstr "Task cancelled."
 
 #: src/ui/mod.rs
-msgid "Lecture de la playlist sur Yoto…"
-msgstr "Reading the playlist on Yoto…"
+msgid "Lecture de la playlist depuis votre compte…"
+msgstr "Reading the playlist from your account…"
 
 #: src/ui/mod.rs
-msgid "Version de Yoto gardée : la playlist est à jour."
-msgstr "Kept Yoto’s version: the playlist is up to date."
+msgid "Version du compte gardée : la playlist est à jour."
+msgstr "Account version kept: the playlist is up to date."
 
 #: src/ui/mod.rs
-msgid "Vérification auprès de Yoto…"
-msgstr "Checking with Yoto…"
+msgid "Vérification dans votre compte…"
+msgstr "Checking your account…"
 
 #: src/ui/mod.rs
-msgid "Yoto confirme l’envoi : la playlist est à jour."
-msgstr "Yoto confirmed the upload: the playlist is up to date."
+msgid "Envoi confirmé : la playlist est à jour."
+msgstr "Upload confirmed: the playlist is up to date."
 
 #: src/ui/mod.rs
 msgid "Vérification lancée."
@@ -1997,8 +1975,8 @@ msgstr "Done."
 
 #: src/ui/mod.rs
 #, rust-format
-msgid "{label} · Synchroniser pour actualiser les données Yoto."
-msgstr "{label} · Sync to refresh the Yoto data."
+msgid "{label} · Synchroniser pour actualiser les données."
+msgstr "{label} · Sync to refresh the data."
 
 #: src/ui/mod.rs
 #, rust-format
@@ -2034,6 +2012,10 @@ msgstr "This item is no longer open. Close this window and open it again."
 #: src/ui/pixelart.rs
 msgid "Une de vos images"
 msgstr "One of your images"
+
+#: src/ui/pixelart.rs
+msgid "Catalogue"
+msgstr "Catalogue"
 
 #: src/ui/pixelart.rs
 msgid "Mes icônes"
@@ -2125,11 +2107,11 @@ msgstr "Offline"
 
 #: src/ui/players.rs
 msgid ""
-"Aucun lecteur trouvé. Actualisez depuis Yoto, puis vérifiez que votre "
-"lecteur est allumé et connecté au Wi-Fi."
+"Aucun lecteur trouvé. Actualisez, puis vérifiez que votre lecteur est allumé "
+"et connecté au Wi-Fi."
 msgstr ""
-"No players found. Refresh from Yoto, then check that your player is on and "
-"connected to Wi-Fi."
+"No player found. Refresh, then check that your player is on and connected to "
+"Wi-Fi."
 
 #: src/ui/players.rs
 msgid ""
@@ -2168,10 +2150,10 @@ msgstr "Delete the group “{name}”?"
 
 #: src/ui/players.rs
 msgid ""
-"Le groupe disparaîtra de votre compte Yoto. Les playlists qu’il contient ne "
-"sont pas supprimées."
+"Le groupe disparaîtra de votre compte. Les playlists qu’il contient ne sont "
+"pas supprimées."
 msgstr ""
-"The group will disappear from your Yoto account. The playlists in it are not "
+"The group will disappear from your account. The playlists in it are not "
 "deleted."
 
 #: src/ui/playlist_media_picker.rs
@@ -2201,7 +2183,7 @@ msgstr "Choose a version"
 msgid "Votre médiathèque est vide. Importez un fichier pour commencer."
 msgstr "Your library is empty. Import a file to get started."
 
-#: src/ui/playlist_media_picker.rs
+#: src/ui/playlist_media_picker.rs src/ui/wording.rs
 msgid "Envoi en cours…"
 msgstr "Sending…"
 
@@ -2220,11 +2202,12 @@ msgstr "Select your media and the version to send."
 
 #: src/ui/playlist_media_picker.rs
 msgid ""
-"L’audio est envoyé à Yoto avant d’apparaître dans votre playlist. Pas "
-"d’icône ? Choisissez-la dans la Médiathèque, ou plus tard dans la playlist."
+"L’audio est envoyé dans votre compte avant d’apparaître dans votre playlist. "
+"Pas d’icône ? Choisissez-la dans la Médiathèque, ou plus tard dans la "
+"playlist."
 msgstr ""
-"The audio is sent to Yoto before it appears in your playlist. No icon? "
-"Choose one in the Library, or later in the playlist."
+"The audio is uploaded to your account before it appears in your playlist. No "
+"icon? Choose one in the Library, or later in the playlist."
 
 #: src/ui/playlist_move_picker.rs
 #, rust-format
@@ -2571,8 +2554,9 @@ msgstr ""
 "Yoto answered in an unexpected way. Try again later. Details: {message}"
 
 #: src/ui/wording.rs
-msgid "Cette playlist a changé sur Yoto. Rechargez-la avant de continuer."
-msgstr "This playlist changed on Yoto. Reload it before continuing."
+msgid ""
+"Cette playlist a changé dans votre compte. Rechargez-la avant de continuer."
+msgstr "This playlist changed in your account. Reload it before continuing."
 
 #: src/ui/wording.rs
 msgid "Opération annulée."
@@ -2634,13 +2618,13 @@ msgstr ""
 
 #: src/ui/wording.rs
 #, rust-format
-msgid "Envoi à Yoto : {done}/{total} pistes · {percent} %"
-msgstr "Sending to Yoto: {done}/{total} tracks · {percent}%"
+msgid "Envoi : {done}/{total} pistes · {percent} %"
+msgstr "Uploading: {done}/{total} tracks · {percent}%"
 
 #: src/ui/wording.rs
 #, rust-format
-msgid "Traitement par Yoto ({percent} %)"
-msgstr "Processing by Yoto ({percent}%)"
+msgid "Traitement en ligne ({percent} %)"
+msgstr "Processing online ({percent}%)"
 
 #: src/ui/wording.rs
 msgid "Lecture du fichier"
@@ -2655,12 +2639,12 @@ msgid "Préparation de l’audio"
 msgstr "Preparing the audio"
 
 #: src/ui/wording.rs
-msgid "Envoi de l’audio à Yoto"
-msgstr "Sending the audio to Yoto"
+msgid "Envoi de l’audio"
+msgstr "Uploading the audio"
 
 #: src/ui/wording.rs
-msgid "Traitement par Yoto"
-msgstr "Processing by Yoto"
+msgid "Traitement en ligne"
+msgstr "Processing online"
 
 #: src/ui/wording.rs
 msgid "Enregistrement de la playlist"
@@ -2679,16 +2663,16 @@ msgid "Nouvel essai automatique prévu"
 msgstr "Will try again automatically"
 
 #: src/ui/wording.rs
-msgid "Connexion au compte Yoto requise"
-msgstr "Yoto account sign-in needed"
+msgid "Connexion au compte requise"
+msgstr "Account sign-in required"
 
 #: src/ui/wording.rs
-msgid "Modifiée aussi sur Yoto · à vérifier"
-msgstr "Also changed on Yoto · to check"
+msgid "Modifiée aussi ailleurs · à vérifier"
+msgstr "Also changed elsewhere · to check"
 
 #: src/ui/wording.rs
-msgid "Résultat à vérifier auprès de Yoto"
-msgstr "Result to check with Yoto"
+msgid "Résultat à vérifier"
+msgstr "Result to check"
 
 #: src/ui/wording.rs
 msgid "Terminé"
@@ -2703,14 +2687,6 @@ msgid "Imports"
 msgstr "Imports"
 
 #: src/ui/wording.rs
-msgid "Compte"
-msgstr "Account"
-
-#: src/ui/wording.rs
-msgid "Playlists Yoto"
-msgstr "Yoto playlists"
-
-#: src/ui/wording.rs
 msgid "Groupes"
 msgstr "Groups"
 
@@ -2723,24 +2699,20 @@ msgid "Sur cet ordinateur"
 msgstr "On this computer"
 
 #: src/ui/wording.rs
-msgid "Sur Yoto"
-msgstr "On Yoto"
+msgid "Dans votre compte"
+msgstr "In your account"
 
 #: src/ui/wording.rs
-msgid "Modification à confirmer sur Yoto"
-msgstr "Change to confirm on Yoto"
-
-#: src/ui/wording.rs
-msgid "Envoi vers Yoto…"
-msgstr "Sending to Yoto…"
+msgid "Modification à confirmer"
+msgstr "Change to confirm"
 
 #: src/ui/wording.rs
 msgid "Reconnectez votre compte Yoto"
 msgstr "Reconnect your Yoto account"
 
 #: src/ui/wording.rs
-msgid "Modifiée sur Yoto · à vérifier"
-msgstr "Changed on Yoto · to check"
+msgid "Modifiée ailleurs · à vérifier"
+msgstr "Changed elsewhere · to check"
 
 #: src/ui/wording.rs
 msgid "Publication à vérifier"
@@ -2858,24 +2830,16 @@ msgid "À vérifier"
 msgstr "To check"
 
 #: src/ui/wording.rs
-msgid "Envoi sur Yoto…"
-msgstr "Sending to Yoto…"
-
-#: src/ui/wording.rs
-msgid "Enregistrement sur Yoto…"
-msgstr "Saving on Yoto…"
-
-#: src/ui/wording.rs
-msgid "Envoi et vérification sur Yoto…"
-msgstr "Sending and checking on Yoto…"
+msgid "Envoi et vérification…"
+msgstr "Sending and checking…"
 
 #: src/ui/wording.rs
 msgid ""
-"Les modifications sont enregistrées automatiquement sur Yoto, dès que vous "
-"faites une pause ou quittez un champ."
+"Les modifications sont enregistrées automatiquement dans votre compte, dès "
+"que vous faites une pause ou quittez un champ."
 msgstr ""
-"Changes are saved to Yoto automatically as soon as you pause or leave a "
-"field."
+"Changes are saved to your account automatically, as soon as you pause or "
+"leave a field."
 
 #: src/ui/wording.rs
 msgid ""
@@ -2886,25 +2850,25 @@ msgstr "This playlist needs checking first: open it or look in “Imports”."
 #: src/ui/wording.rs
 #, rust-format
 msgid ""
-"Les modifications de « {title} » n’ont pas pu être enregistrées sur Yoto. "
-"{reason}"
-msgstr "The changes to “{title}” could not be saved on Yoto. {reason}"
+"Les modifications de « {title} » n’ont pas pu être enregistrées dans votre "
+"compte. {reason}"
+msgstr "The changes to “{title}” could not be saved to your account. {reason}"
 
 #: src/ui/wording.rs
-msgid "Enregistrement des dernières modifications sur Yoto avant de quitter…"
-msgstr "Saving the latest changes on Yoto before quitting…"
+msgid "Enregistrement des dernières modifications avant de quitter…"
+msgstr "Saving the latest changes before quitting…"
 
 #: src/ui/wording.rs
-msgid "Des modifications ne sont pas enregistrées sur Yoto"
-msgstr "Some changes are not saved on Yoto"
+msgid "Des modifications ne sont pas enregistrées dans votre compte"
+msgstr "Some changes are not saved to your account"
 
 #: src/ui/wording.rs
 msgid "Quitter quand même"
 msgstr "Quit anyway"
 
 #: src/ui/wording.rs
-msgid "Yoto n’a pas encore confirmé l’enregistrement."
-msgstr "Yoto has not confirmed the save yet."
+msgid "L’enregistrement n’a pas encore été confirmé."
+msgstr "The save has not been confirmed yet."
 
 #: src/ui/wording.rs
 #, rust-format
@@ -2949,10 +2913,6 @@ msgstr ""
 #: src/ui/wording.rs
 msgid "Ouvrir une autre médiathèque"
 msgstr "Open another library"
-
-#: src/ui/wording.rs
-msgid "Ouvrir une autre médiathèque Yoto"
-msgstr "Open another Yoto library"
 
 #: src/ui/wording.rs
 msgid "Exporter la médiathèque…"
@@ -3113,8 +3073,8 @@ msgstr "The app cannot find the folder of its libraries on this computer."
 
 #: src/ui/wording.rs
 #, rust-format
-msgid "Médiathèque Yoto {date}"
-msgstr "Yoto library {date}"
+msgid "Médiathèque Spool {date}"
+msgstr "Spool library {date}"
 
 #: src/ui/wording.rs
 #, rust-format
@@ -3156,11 +3116,11 @@ msgstr ""
 
 #: src/ui/wording.rs
 msgid ""
-"Yoto a peut-être reçu la modification. Vérifiez le résultat dans « Imports » "
-"avant de réessayer."
+"La modification a peut-être déjà été reçue. Vérifiez le résultat dans "
+"« Imports » avant de réessayer."
 msgstr ""
-"Yoto may have received the change. Check the result in “Imports” before "
-"trying again."
+"The change may already have been received. Check the result in “Imports” "
+"before trying again."
 
 #: src/ui/wording.rs
 msgid "Ce fichier est introuvable. Il a peut-être été déplacé ou supprimé."
@@ -3271,11 +3231,10 @@ msgstr ""
 
 #: src/ui/wording.rs
 msgid ""
-"Un envoi vers Yoto doit d’abord être vérifié dans « Imports » avant de "
-"supprimer ce média."
+"Un envoi doit d’abord être vérifié dans « Imports » avant de supprimer ce "
+"média."
 msgstr ""
-"An upload to Yoto must first be checked in “Imports” before this media can "
-"be deleted."
+"An upload must first be checked in “Imports” before deleting this media."
 
 #: src/ui/wording.rs
 msgid "Ce média n’existe plus dans votre médiathèque."
@@ -3299,19 +3258,18 @@ msgstr "This task no longer exists."
 
 #: src/ui/wording.rs
 msgid ""
-"Un envoi précédent de cette playlist vers Yoto attend encore une "
-"vérification. Ouvrez « Imports » pour le vérifier, puis enregistrez de "
-"nouveau."
+"Un envoi précédent de cette playlist attend encore une vérification. Ouvrez "
+"« Imports » pour le vérifier, puis enregistrez de nouveau."
 msgstr ""
-"A previous upload of this playlist to Yoto is still waiting to be checked. "
-"Open “Imports” to check it, then save again."
+"An earlier upload of this playlist still needs checking. Open “Imports” to "
+"check it, then save again."
 
 #: src/ui/wording.rs
 msgid ""
-"Cet envoi a peut-être déjà abouti sur Yoto. Choisissez « Vérifier la "
-"publication » plutôt que « Réessayer »."
+"Cet envoi a peut-être déjà abouti. Choisissez « Vérifier la publication » "
+"plutôt que « Réessayer »."
 msgstr ""
-"This upload may already have reached Yoto. Choose “Check the upload” rather "
+"This upload may already have gone through. Choose “Check the upload” rather "
 "than “Try again”."
 
 #: src/ui/wording.rs
@@ -3373,8 +3331,8 @@ msgid "Yoto refuse cette action pour ce compte."
 msgstr "Yoto refuses this action for this account."
 
 #: src/ui/wording.rs
-msgid "Yoto ne trouve plus cet élément. Actualisez depuis Yoto puis réessayez."
-msgstr "Yoto can no longer find this item. Refresh from Yoto, then try again."
+msgid "Yoto ne trouve plus cet élément. Actualisez puis réessayez."
+msgstr "Yoto can no longer find this item. Refresh, then try again."
 
 #: src/ui/wording.rs
 msgid "Choisissez un lecteur."
@@ -3409,8 +3367,8 @@ msgid "Cette image ne peut pas servir d’icône."
 msgstr "This image cannot be used as an icon."
 
 #: src/ui/wording.rs
-msgid "Cette icône n’a pas encore été envoyée à Yoto."
-msgstr "This icon has not been sent to Yoto yet."
+msgid "Cette icône n’a pas encore été envoyée dans votre compte."
+msgstr "This icon has not been uploaded to your account yet."
 
 #: src/ui/wording.rs
 msgid "Cette icône n’est plus disponible. Choisissez-en une autre."
@@ -3503,11 +3461,11 @@ msgstr "Two tracks have the same Yoto key."
 
 #: src/ui/wording.rs
 msgid ""
-"Cet envoi ne dit pas quelle playlist Yoto garder. Ouvrez-la dans "
-"« Playlists » pour la recharger depuis Yoto."
+"Cet envoi ne dit pas quelle playlist garder. Ouvrez-la dans « Playlists » "
+"pour la recharger depuis votre compte."
 msgstr ""
-"This upload does not say which Yoto playlist to keep. Open it in Playlists "
-"to reload it from Yoto."
+"This upload does not say which playlist to keep. Open it in “Playlists” to "
+"reload it from your account."
 
 #: src/ui/wording.rs
 msgid "Une clé de chapitre ou de piste est trop longue pour Yoto."

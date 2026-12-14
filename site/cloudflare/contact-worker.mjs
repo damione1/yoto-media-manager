@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import { canonicalOrigin } from '../origins.js';
+
 const topics = Object.freeze({
   project: 'Project or collaboration', support: 'Help and support', feedback: 'Feedback', other: 'Other',
 });
@@ -45,7 +47,7 @@ async function readForm(request) {
 export async function contact(request, env, fetcher = fetch) {
   const url = new URL(request.url);
   // Preview/alias domains cannot become alternate public mail endpoints.
-  if (!['yotomediamanager.app', 'localhost', '127.0.0.1'].includes(url.hostname)) return reply(403, 'forbidden');
+  if (![new URL(canonicalOrigin).hostname, 'localhost', '127.0.0.1'].includes(url.hostname)) return reply(403, 'forbidden');
   if (url.pathname === '/api/contact/config') {
     if (request.method !== 'GET') return reply(405, 'method');
     return configured(env) ? reply(200, 'ready', { sitekey: env.TURNSTILE_SITE_KEY }) : reply(503, 'unavailable');
@@ -96,8 +98,8 @@ export async function contact(request, env, fetcher = fetch) {
 
     // Destination and sender are Worker secrets, never browser inputs or build data.
     await env.CONTACT_EMAIL.send({
-      to: env.CONTACT_TO, from: { email: env.CONTACT_FROM, name: 'YotoMediaManager' }, replyTo: email,
-      subject: `[YotoMediaManager] ${topics[topic]}`,
+      to: env.CONTACT_TO, from: { email: env.CONTACT_FROM, name: 'Spool' }, replyTo: email,
+      subject: `[Spool] ${topics[topic]}`,
       text: `Name: ${name}\nEmail: ${email}\nTopic: ${topics[topic]}\nLanguage: ${locale}\n\n${message}`,
     });
     return reply(200, 'sent');

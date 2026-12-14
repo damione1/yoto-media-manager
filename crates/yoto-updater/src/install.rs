@@ -17,7 +17,8 @@ struct InstallPlan {
     parent_pid: u32,
     /// The running installation, moved to `backup` once the payload is ready.
     source: PathBuf,
-    /// Where the payload goes: `source`, or its renamed sibling when migrating `Yoto.app`.
+    /// Where the payload goes: `source`, or its renamed sibling when migrating a bundle
+    /// under a former name.
     destination: PathBuf,
     payload: PathBuf,
     backup: PathBuf,
@@ -115,29 +116,27 @@ fn archive_error(e: impl std::fmt::Display) -> UpdateError {
     UpdateError::Archive(e.to_string())
 }
 /// Folder names an update archive may use for the application, current name first.
-fn archive_roots(platform: Platform) -> [String; 2] {
+fn archive_roots(platform: Platform) -> [String; 3] {
     match platform {
-        Platform::MacArm | Platform::MacIntel => {
-            [APP_NAME, LEGACY_APP_NAME].map(|name| format!("{name}.app"))
-        }
-        Platform::Windows => [APP_NAME, LEGACY_APP_NAME].map(str::to_owned),
+        Platform::MacArm | Platform::MacIntel => APP_NAMES.map(|name| format!("{name}.app")),
+        Platform::Windows => APP_NAMES.map(str::to_owned),
     }
+}
+/// The position of a macOS bundle's name in `APP_NAMES`, 0 being the current name.
+fn bundle_rank(path: &Path) -> Option<usize> {
+    let name = path.file_name()?.to_str()?.strip_suffix(".app")?;
+    APP_NAMES.iter().position(|known| *known == name)
 }
 /// Where an update installs the application currently at `source`.
 ///
-/// A macOS `Yoto.app` becomes `YotoMediaManager.app` in the same folder, unless that name
-/// is already taken by another copy, which is never overwritten. Every other bundle name
-/// (a development build, a copy renamed by hand) is kept. On Windows the folder is kept:
-/// the installer's uninstall entry, uninstaller and shortcuts point at it, and the
-/// installer itself moves `Programs\Yoto` to `Programs\YotoMediaManager`.
+/// A macOS `Yoto.app` or `YotoMediaManager.app` becomes `Spool.app` in the same folder,
+/// unless that name is already taken by another copy, which is never overwritten. Every
+/// other bundle name (a development build, a copy renamed by hand) is kept. On Windows the
+/// folder is kept: the installer's uninstall entry, uninstaller and shortcuts point at it,
+/// and the installer itself moves a former default folder to `Programs\Spool`.
 fn target_installation(source: &Path, platform: Platform) -> PathBuf {
-    let legacy = format!("{LEGACY_APP_NAME}.app");
     match platform {
-        Platform::MacArm | Platform::MacIntel
-            if source
-                .file_name()
-                .is_some_and(|name| name == legacy.as_str()) =>
-        {
+        Platform::MacArm | Platform::MacIntel if bundle_rank(source).is_some_and(|r| r > 0) => {
             let renamed = source.with_file_name(format!("{APP_NAME}.app"));
             if fs::symlink_metadata(&renamed).is_err() {
                 renamed
@@ -523,14 +522,15 @@ pub fn apply_pending_update() -> Result<bool, UpdateError> {
     if let Ok(bytes) = serde_json::to_vec(&receipt)
         && fs::write(scratch.join("completed.json"), bytes).is_ok()
     {
-        // Earlier updates of a renamed `Yoto.app` recorded the old name.
+        // Earlier updates of a renamed bundle recorded its former name.
         cleanup_previous_updates(&scratch, &[&plan.destination, &plan.source]);
     }
     // Keep one previous installation as a recoverable backup, not the user's catalogue.
     Ok(true)
 }
 /// Checked by the helper before touching anything: every path sits beside the
-/// installation, and a rename only ever turns `Yoto.app` into a free
+/// installation, and a rename only ever turns a macOS bundle under a former name into a
+/// free, newer one. The plan may come from an older release, which renamed `Yoto.app` to
 /// `YotoMediaManager.app`.
 fn valid_paths(plan: &InstallPlan, scratch: &Path, parent: &Path) -> bool {
     let same_folder = plan.source.parent() == Some(parent)
@@ -544,7 +544,10 @@ fn valid_paths(plan: &InstallPlan, scratch: &Path, parent: &Path) -> bool {
         && plan.destination != scratch;
     let rename = plan.source == plan.destination
         || (matches!(plan.platform, Platform::MacArm | Platform::MacIntel)
-            && plan.destination == target_installation(&plan.source, plan.platform));
+            && bundle_rank(&plan.destination)
+                .zip(bundle_rank(&plan.source))
+                .is_some_and(|(newer, older)| newer < older)
+            && fs::symlink_metadata(&plan.destination).is_err());
     same_folder && distinct && rename
 }
 fn replace(plan: &InstallPlan) -> Result<(), UpdateError> {
@@ -563,6 +566,10 @@ fn replace(plan: &InstallPlan) -> Result<(), UpdateError> {
     {
         rollback(plan)?;
         return Err(failure);
+    }
+    #[cfg(windows)]
+    if plan.platform == Platform::Windows && plan.destination.join("unins000.exe").is_file() {
+        let _ = update_uninstall_name();
     }
     let result = launch_application(&plan.destination, plan.platform);
     if result.is_err() {
@@ -689,6 +696,16 @@ fn preserve_uninstaller(source: &Path, destination: &Path) -> Result<(), UpdateE
 }
 #[cfg(windows)]
 fn update_uninstall_version(version: &Version) -> Result<(), UpdateError> {
+    set_uninstall_value("DisplayVersion", &version.to_string())
+}
+/// Apps & Features shows the name written by the installer that made the entry, which may
+/// be a former one; an update replaces it so the entry matches the installed application.
+#[cfg(windows)]
+fn update_uninstall_name() -> Result<(), UpdateError> {
+    set_uninstall_value("DisplayName", APP_NAME)
+}
+#[cfg(windows)]
+fn set_uninstall_value(name: &str, data: &str) -> Result<(), UpdateError> {
     let application_id = include_str!("../../../distribution/windows-app-id.txt").trim();
     let registry_key = format!(
         r"HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\{{{application_id}}}_is1"
@@ -698,11 +715,11 @@ fn update_uninstall_version(version: &Version) -> Result<(), UpdateError> {
             "add",
             &registry_key,
             "/v",
-            "DisplayVersion",
+            name,
             "/t",
             "REG_SZ",
             "/d",
-            &version.to_string(),
+            data,
             "/f",
             "/reg:64",
         ])
@@ -711,7 +728,7 @@ fn update_uninstall_version(version: &Version) -> Result<(), UpdateError> {
         .status()
         .map_err(error)?;
     if !status.success() {
-        return Err(error("Unable to update installed application version"));
+        return Err(error("Unable to update the installed application entry"));
     }
     Ok(())
 }
@@ -767,9 +784,9 @@ mod handshake_tests {
     fn plan(root: &Path, platform: Platform) -> InstallPlan {
         InstallPlan {
             parent_pid: std::process::id(),
-            source: root.join("YotoMediaManager.app"),
-            destination: root.join("YotoMediaManager.app"),
-            payload: root.join(".yoto-update-test/YotoMediaManager.app"),
+            source: root.join("Spool.app"),
+            destination: root.join("Spool.app"),
+            payload: root.join(".yoto-update-test/Spool.app"),
             backup: root.join(".yoto-backup-test.app"),
             platform,
             version: Version::parse("0.3.0").unwrap(),
@@ -802,7 +819,7 @@ mod handshake_tests {
             .tempdir()
             .unwrap();
         let mut plan = plan(scratch.path().parent().unwrap(), Platform::MacArm);
-        plan.payload = scratch.path().join("YotoMediaManager.app");
+        plan.payload = scratch.path().join("Spool.app");
         let helper = helper_path(scratch.path(), &plan);
         fs::create_dir_all(helper.parent().unwrap()).unwrap();
         fs::write(&helper, "#!/bin/sh\nexit 1\n").unwrap();
@@ -1115,14 +1132,14 @@ mod migration_tests {
     fn archives_with_the_current_or_legacy_root_are_accepted() {
         // The macOS bundle carries a symlink, which only Unix installs extract.
         #[cfg(unix)]
-        for root in ["YotoMediaManager.app", "Yoto.app"] {
+        for root in ["Spool.app", "YotoMediaManager.app", "Yoto.app"] {
             let directory = tempfile::tempdir().unwrap();
             let roots = archive_roots(Platform::MacArm);
             let chosen = extract_tar(&tar_with_root(root), directory.path(), &roots).unwrap();
             assert_eq!(chosen, root);
             validate_payload(&directory.path().join(chosen), Platform::MacArm).unwrap();
         }
-        for root in ["YotoMediaManager", "Yoto"] {
+        for root in ["Spool", "YotoMediaManager", "Yoto"] {
             let directory = tempfile::tempdir().unwrap();
             let roots = archive_roots(Platform::Windows);
             let bytes = zip_with(&[&format!("{root}/yoto-desktop.exe")]);
@@ -1134,7 +1151,12 @@ mod migration_tests {
     #[test]
     fn archives_with_another_or_mixed_root_are_rejected() {
         let roots = archive_roots(Platform::MacArm);
-        for root in ["Other.app", "YotoMediaManager Dev.app", "YotoMediaManager"] {
+        for root in [
+            "Other.app",
+            "Spool Dev.app",
+            "YotoMediaManager Dev.app",
+            "Spool",
+        ] {
             let directory = tempfile::tempdir().unwrap();
             assert!(extract_tar(&tar_with_root(root), directory.path(), &roots).is_err());
         }
@@ -1142,6 +1164,10 @@ mod migration_tests {
         for names in [
             &["YotoMediaManager/yoto-desktop.exe", "Yoto/tools/ffmpeg.exe"][..],
             &["Yoto/yoto-desktop.exe", "YotoMediaManager/tools/ffmpeg.exe"][..],
+            &[
+                "Spool/yoto-desktop.exe",
+                "YotoMediaManager/tools/ffmpeg.exe",
+            ][..],
             &["Other/yoto-desktop.exe"][..],
         ] {
             let directory = tempfile::tempdir().unwrap();
@@ -1153,7 +1179,7 @@ mod migration_tests {
         header.set_entry_type(tar::EntryType::Symlink);
         header.set_size(0);
         archive
-            .append_link(&mut header, "YotoMediaManager.app/escape", "../../outside")
+            .append_link(&mut header, "Spool.app/escape", "../../outside")
             .unwrap();
         let mut writer = flate2::write::GzEncoder::new(Vec::new(), flate2::Compression::default());
         writer.write_all(&archive.into_inner().unwrap()).unwrap();
@@ -1162,63 +1188,88 @@ mod migration_tests {
         assert!(extract_tar(&writer.finish().unwrap(), directory.path(), &roots).is_err());
     }
     #[test]
-    fn legacy_mac_bundle_is_renamed_only_when_the_new_name_is_free() {
+    fn legacy_mac_bundles_are_renamed_only_when_the_new_name_is_free() {
         let root = tempfile::tempdir().unwrap();
-        let legacy = root.path().join("Yoto.app");
-        let renamed = root.path().join("YotoMediaManager.app");
+        let renamed = root.path().join("Spool.app");
+        let legacy = ["Yoto.app", "YotoMediaManager.app"].map(|name| root.path().join(name));
         for platform in [Platform::MacArm, Platform::MacIntel] {
-            assert_eq!(target_installation(&legacy, platform), renamed);
+            for path in &legacy {
+                assert_eq!(target_installation(path, platform), renamed);
+            }
             assert_eq!(target_installation(&renamed, platform), renamed);
-            for kept in ["YotoMediaManager Dev.app", "Yoto Dev.app", "Custom.app"] {
+            for kept in [
+                "Spool Dev.app",
+                "YotoMediaManager Dev.app",
+                "Yoto Dev.app",
+                "Custom.app",
+            ] {
                 let path = root.path().join(kept);
                 assert_eq!(target_installation(&path, platform), path);
             }
         }
         fs::create_dir(&renamed).unwrap();
-        assert_eq!(target_installation(&legacy, Platform::MacArm), legacy);
+        for path in &legacy {
+            assert_eq!(target_installation(path, Platform::MacArm), *path);
+        }
         // Windows keeps its folder: the installer owns the move and its uninstall entry.
-        let folder = root.path().join("Yoto");
-        assert_eq!(target_installation(&folder, Platform::Windows), folder);
+        for name in ["Yoto", "YotoMediaManager"] {
+            let folder = root.path().join(name);
+            assert_eq!(target_installation(&folder, Platform::Windows), folder);
+        }
     }
     fn plan(root: &Path, source: &str, destination: &str, platform: Platform) -> InstallPlan {
         InstallPlan {
             parent_pid: 1,
             source: root.join(source),
             destination: root.join(destination),
-            payload: root.join(".yoto-update-test").join("YotoMediaManager.app"),
+            payload: root.join(".yoto-update-test").join("Spool.app"),
             backup: root.join(".yoto-backup-test.app"),
             platform,
             version: Version::parse("0.2.0").unwrap(),
         }
     }
     #[test]
-    fn helper_accepts_only_the_legacy_to_current_rename() {
+    fn helper_accepts_only_renames_to_a_newer_name() {
         let root = tempfile::tempdir().unwrap();
         let root = root.path();
         let scratch = root.join(".yoto-update-test");
         fs::create_dir(&scratch).unwrap();
-        fs::create_dir(root.join("Yoto.app")).unwrap();
-        let migration = plan(root, "Yoto.app", "YotoMediaManager.app", Platform::MacArm);
-        assert!(valid_paths(&migration, &scratch, root));
-        assert!(valid_paths(
-            &plan(root, "Yoto.app", "Yoto.app", Platform::MacArm),
-            &scratch,
-            root
-        ));
+        // The last plan is what a YotoMediaManager release writes for a `Yoto.app`.
+        for (source, destination) in [
+            ("Yoto.app", "Spool.app"),
+            ("YotoMediaManager.app", "Spool.app"),
+            ("Yoto.app", "YotoMediaManager.app"),
+            ("Yoto.app", "Yoto.app"),
+            ("YotoMediaManager.app", "YotoMediaManager.app"),
+            ("Spool.app", "Spool.app"),
+        ] {
+            let accepted = plan(root, source, destination, Platform::MacArm);
+            assert!(
+                valid_paths(&accepted, &scratch, root),
+                "{source} to {destination}"
+            );
+        }
         for invalid in [
             plan(root, "Yoto.app", "Other.app", Platform::MacArm),
-            plan(root, "Custom.app", "YotoMediaManager.app", Platform::MacArm),
-            plan(root, "Yoto", "YotoMediaManager", Platform::Windows),
-            plan(root, "Yoto.app", "YotoMediaManager.app", Platform::Windows),
+            plan(root, "Custom.app", "Spool.app", Platform::MacArm),
+            plan(root, "Spool.app", "YotoMediaManager.app", Platform::MacArm),
+            plan(root, "YotoMediaManager.app", "Yoto.app", Platform::MacArm),
+            plan(root, "Spool Dev.app", "Spool.app", Platform::MacArm),
+            plan(root, "Yoto", "Spool", Platform::Windows),
+            plan(root, "YotoMediaManager", "Spool", Platform::Windows),
+            plan(root, "Yoto.app", "Spool.app", Platform::Windows),
         ] {
             assert!(!valid_paths(&invalid, &scratch, root));
         }
-        let mut outside = plan(root, "Yoto.app", "YotoMediaManager.app", Platform::MacArm);
-        outside.destination = root.join("nested/YotoMediaManager.app");
+        let mut outside = plan(root, "YotoMediaManager.app", "Spool.app", Platform::MacArm);
+        outside.destination = root.join("nested/Spool.app");
         assert!(!valid_paths(&outside, &scratch, root));
         // Another copy already holds the new name: nothing may overwrite it.
-        fs::create_dir(root.join("YotoMediaManager.app")).unwrap();
-        assert!(!valid_paths(&migration, &scratch, root));
+        fs::create_dir(root.join("Spool.app")).unwrap();
+        for source in ["Yoto.app", "YotoMediaManager.app"] {
+            let migration = plan(root, source, "Spool.app", Platform::MacArm);
+            assert!(!valid_paths(&migration, &scratch, root));
+        }
     }
     #[cfg(unix)]
     fn installation_with(directory: &Path, marker: &str, launches: bool) {
@@ -1240,7 +1291,7 @@ mod migration_tests {
     fn renamed_install_puts_the_new_app_in_place_and_backs_up_the_old_one() {
         let root = tempfile::tempdir().unwrap();
         let root = root.path();
-        let plan = plan(root, "Yoto.app", "YotoMediaManager.app", Platform::Windows);
+        let plan = plan(root, "YotoMediaManager.app", "Spool.app", Platform::Windows);
         installation_with(&plan.source, "old", true);
         installation_with(&plan.payload, "new", true);
         replace(&plan).unwrap();
@@ -1267,7 +1318,7 @@ mod migration_tests {
         .unwrap();
         cleanup_previous_updates(
             &root.join(".yoto-update-test"),
-            &[&plan.destination, &root.join("Yoto.app")],
+            &[&plan.destination, &root.join("YotoMediaManager.app")],
         );
         assert!(!plan.backup.exists());
         assert!(!scratch.exists());
@@ -1278,7 +1329,7 @@ mod migration_tests {
     fn failed_relaunch_after_rename_restores_the_old_name() {
         let root = tempfile::tempdir().unwrap();
         let root = root.path();
-        let plan = plan(root, "Yoto.app", "YotoMediaManager.app", Platform::Windows);
+        let plan = plan(root, "YotoMediaManager.app", "Spool.app", Platform::Windows);
         installation_with(&plan.source, "old", true);
         installation_with(&plan.payload, "new", false);
         assert!(replace(&plan).is_err());
@@ -1293,7 +1344,7 @@ mod migration_tests {
     fn failed_payload_move_after_rename_restores_the_old_name() {
         let root = tempfile::tempdir().unwrap();
         let root = root.path();
-        let plan = plan(root, "Yoto.app", "YotoMediaManager.app", Platform::Windows);
+        let plan = plan(root, "YotoMediaManager.app", "Spool.app", Platform::Windows);
         fs::create_dir(&plan.source).unwrap();
         fs::write(plan.source.join("marker"), "old").unwrap();
         assert!(replace(&plan).is_err());

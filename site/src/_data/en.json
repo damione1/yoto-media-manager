@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Yoto audio imports and playlists · YotoMediaManager",
-    "description": "Import your audio files, trim your tracks and build Yoto playlists. A free desktop app for Mac and Windows.",
-    "ogDescription": "Import your audio files, trim your tracks and build Yoto playlists. A free desktop app for Mac and Windows.",
-    "imageAlt": "YotoMediaManager: the songs they ask for, on their Yoto. Beside the line, the app's playlist editor with four nursery rhymes saved on Yoto.",
-    "docsSuffix": "YotoMediaManager guide",
-    "notFoundTitle": "Page not found · YotoMediaManager"
+    "title": "Import, trim and build audio playlists · Spool",
+    "description": "Import your audio files, trim your tracks and build playlists for your family’s player. A free desktop app for Mac and Windows.",
+    "ogDescription": "Import your audio files, trim your tracks and build playlists for your family’s player. A free desktop app for Mac and Windows.",
+    "imageAlt": "Spool: the songs they ask for, on their player. Beside the line, the app’s playlist editor with four synced nursery rhymes.",
+    "docsSuffix": "Spool guide",
+    "notFoundTitle": "Page not found · Spool"
   },
   "nav": {
     "skip": "Skip to content",
@@ -16,12 +16,12 @@
     "guide": "User guide",
     "download": "Download",
     "language": "Language",
-    "home": "YotoMediaManager home"
+    "home": "Spool home"
   },
   "hero": {
-    "badge": "For parents with a Yoto at home",
+    "badge": "Made by a parent, for parents",
     "title": "The songs they ask for,",
-    "titleAccent": "on their Yoto.",
+    "titleAccent": "on their player.",
     "sub": "Their favourite nursery rhyme, a story in your language, Grandma’s lullaby: import it, keep just the right part, and add it to a playlist on your player.",
     "ctaMac": "Download for macOS",
     "ctaWin": "For Windows",
@@ -34,12 +34,12 @@
       { "title": "Brahms’ Lullaby", "dur": "3:21", "family": "lilac", "icon": "moon" },
       { "title": "Twinkle, Twinkle, Little Star", "dur": "1:23", "family": "mint", "icon": "star" }
     ],
-    "toast": "Saved on Yoto",
-    "intro": "A free desktop app to import, trim and organize your Yoto Make Your Own playlists on Mac and Windows."
+    "toast": "Synced to your account",
+    "intro": "A free desktop app for Mac and Windows to import, trim and organize your Make Your Own playlists. Works with Yoto players."
   },
   "how": {
     "title": "Four steps, one place",
-    "sub": "No more juggling a converter, an audio editor and the Yoto website.",
+    "sub": "No more juggling a converter, an audio editor and a website.",
     "steps": [
       { "title": "Import", "text": "Choose an audio file on your computer or drag it into the app.", "family": "peach" },
       { "title": "Trim", "text": "Cut the intro or the credits. The original is always kept.", "family": "sky" },
@@ -67,45 +67,45 @@
         "guideLabel": "Learn to trim your audio"
       },
       "playlist": {
-        "title": "Straight onto their Yoto",
-        "text": "Choose Add media, tick a song from your library and the version to send. Once Yoto has it, it appears in the playlist; click its empty icon slot to give it its little pixel icon. Changes are saved to your Yoto account as you go: there is no publish button.",
-        "alt": "Animation of the playlist editor: Add media opens a dialog, a trimmed song is ticked and added; once sent to Yoto it appears as a new track, its empty icon slot opens Choose an icon, an icon is used, and the playlist shows Saved on Yoto.",
+        "title": "Straight onto their player",
+        "text": "Choose Add media, tick a song from your library and the version to send. Once it is uploaded, it appears in the playlist; click its empty icon slot to give it its little pixel icon. Changes are saved to your account as you go: there is no publish button.",
+        "alt": "Animation of the playlist editor: Add media opens a dialog, a trimmed song is ticked and added; once uploaded it appears as a new track, its empty icon slot opens Choose an icon, an icon is used, and the playlist shows Synced.",
         "guideSlug": "playlists",
-        "guideLabel": "Build your Yoto playlist"
+        "guideLabel": "Build your playlist"
       }
     }
   },
   "features": {
     "title": "What you can do",
-    "sub": "Your files stay on your computer. Your playlists live on your Yoto account, and changes are sent there directly.",
+    "sub": "Your files stay on your computer. Your playlists live in your account, and changes are sent there directly.",
     "items": [
       { "text": "Import audio files from your computer.", "family": "peach", "pixel": "note" },
       { "text": "Listen and trim your audio while keeping the original.", "family": "sky", "pixel": "star" },
-      { "text": "Create and edit playlists directly on your Yoto account.", "family": "lilac", "pixel": "moon" },
-      { "text": "Choose Yoto’s pixel art icons or upload your own images.", "family": "butter", "pixel": "sun" },
+      { "text": "Create and edit playlists directly in your account.", "family": "lilac", "pixel": "moon" },
+      { "text": "Choose pixel art icons from the catalogue or upload your own images.", "family": "butter", "pixel": "sun" },
       { "text": "Choose a player and control playback from the app.", "family": "mint", "pixel": "heart" }
     ]
   },
   "story": {
     "title": "One parent, a toddler and a handful of songs",
-    "body": "Yoto has a wonderful catalogue. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. The ones we loved were often not in our language. Yoto lets families bring their own audio and opens its API to developers, so I brought every step into one app.",
+    "body": "Our player came with a wonderful catalogue. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. The ones we loved were often not in our language. Yoto lets families bring their own audio and opens its API to developers, so I brought every step into one app.",
     "sign": "Damien, parent and developer"
   },
   "faq": {
     "title": "Frequently asked questions",
     "items": [
-      { "q": "Is this an official Yoto app?", "a": "No. YotoMediaManager is an independent app, built on the API Yoto makes available to developers. You sign in with your own Yoto account, on Yoto’s website." },
+      { "q": "Is this an official Yoto app?", "a": "No. Spool is an independent app, not affiliated with Yoto Limited, built on the API Yoto makes available to developers. You sign in with your own Yoto account, on Yoto’s website." },
       { "q": "Is a mobile version for iOS or Android planned?", "a": "No, a mobile version is not planned. The app is designed for Mac and Windows computers." },
-      { "q": "Where are my files stored?", "a": "Your library stays on your computer. Only the audio you add to a playlist is sent to your Yoto account." },
+      { "q": "Where are my files stored?", "a": "Your library stays on your computer. Only the audio you add to a playlist is uploaded to your account." },
       { "q": "Do I need a Yoto account?", "a": "Not to import and trim audio. To create playlists and play them on a player, yes." },
       { "q": "Are my originals changed when I trim?", "a": "Never. Trimming creates a version next to the original, which you can export at any time." },
       { "q": "Is the app finished?", "a": "It is still being validated: some combinations of players and computers remain to be tested. The app tells you when a feature is not available, and offers new versions as soon as they are published." },
-      { "q": "Is the app free?", "a": "Yes. YotoMediaManager is free to download and use, with source code available under GPL-3.0-or-later. The Yoto player and Make Your Own cards are sold separately." },
-      { "q": "How do I put my playlist on a Make Your Own card?", "a": "YotoMediaManager creates and edits the playlist on your Yoto account. Then link it to a Make Your Own card with the official Yoto app. The getting-started guide explains this last step." }
+      { "q": "Is the app free?", "a": "Yes. Spool is free to download and use, with source code available under GPL-3.0-or-later. The player and Make Your Own cards are sold separately." },
+      { "q": "How do I put my playlist on a Make Your Own card?", "a": "Spool creates and edits the playlist in your account. Then link it to a Make Your Own card with the Yoto app. The getting-started guide explains this last step." }
     ]
   },
   "cta": {
-    "title": "Fill their Yoto with their favourite songs.",
+    "title": "Fill their player with their favourite songs.",
     "mac": "Download for macOS",
     "win": "For Windows"
   },
@@ -116,7 +116,7 @@
     "releases": "Releases",
     "notices": "Third-party notices",
     "source": "Source code",
-    "notAffiliated": "Independent app, not affiliated with Yoto Ltd. Yoto is a trademark of Yoto Ltd.",
+    "notAffiliated": "Yoto is a trademark of Yoto Limited. Spool is not affiliated with, endorsed by, or sponsored by Yoto Limited.",
     "createdBy": "Created by",
     "support": "Report an issue",
     "license": "GPL license"
@@ -129,7 +129,7 @@
     "next": "Next",
     "home": "Home",
     "breadcrumb": "Breadcrumb",
-    "getStarted": "From your first file to a Yoto card"
+    "getStarted": "From your first file to a Make Your Own card"
   },
   "notFound": {
     "title": "This page is not here",
@@ -138,10 +138,10 @@
     "guide": "Open the user guide"
   },
   "mock": {
-    "brand": "YotoMediaManager",
+    "brand": "Spool",
     "tagline": "Your audio. Your stories.",
     "account": "The Collins family",
-    "connected": "Connected to Yoto",
+    "connected": "Connected",
     "navLibrary": "Library",
     "navPlaylists": "Playlists",
     "navImports": "Imports",
@@ -204,8 +204,8 @@
       "title": "Evening songs",
       "category": "Music",
       "saving": "Saving…",
-      "saved": "Saved on Yoto",
-      "onYoto": "On Yoto",
+      "saved": "Synced",
+      "synced": "Synced",
       "addMedia": "Add media",
       "metaBefore": "3 tracks · 7 min 35 s",
       "metaAfter": "4 tracks · 8 min 58 s",
@@ -229,17 +229,18 @@
         { "title": "Twinkle, Twinkle, Little Star", "version": "Trim 0:16 → 1:39 (1 min 23 s)", "target": true },
         { "title": "Wheels on the Bus", "version": "Original · 2 min 12 s" }
       ],
-      "pickerNote": "The audio is sent to Yoto before it appears in your playlist. No icon? Choose one in the Library, or later in the playlist.",
+      "pickerNote": "The audio is uploaded before it appears in your playlist. No icon? Choose one in the Library, or later in the playlist.",
       "importAudio": "Import audio",
       "addN": "Add ({selected})",
       "sendingBtn": "Sending…",
-      "sendingStatus": "Sending and checking on Yoto…",
+      "sendingStatus": "Sending and checking…",
       "iconTitle": "Choose an icon",
+      "iconsCatalog": "Catalogue",
       "iconsMine": "My icons",
       "iconsImages": "My images",
       "iconGrid": ["moon", "star", "heart", "sun", "sheep", "boat", "mouse", "bell", "note", "tree", "cloud", "rainbow"],
       "iconPick": "star",
-      "iconNote": "Choose a Yoto icon or add your own image: it will be fitted to 16 × 16 for the player’s screen.",
+      "iconNote": "Choose an icon or add your own image: it will be fitted to 16 × 16 for the player’s screen.",
       "importImage": "Import an image",
       "useIcon": "Use this icon"
     }

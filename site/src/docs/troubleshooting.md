@@ -1,11 +1,11 @@
 ---
-title: "Fix Yoto imports, uploads and connection problems"
+title: "Fix import, upload and connection problems"
 navTitle: Troubleshooting
-description: "Resolve import errors, incomplete Yoto sign-in, missing playlists, uncertain uploads and backup recovery problems, or report a YotoMediaManager issue."
+description: "Resolve import errors, incomplete sign-in, missing playlists, uncertain uploads and backup recovery problems, or report a Spool issue."
 order: 9
 ---
 
-# Fix Yoto imports, uploads and connection problems
+# Fix import, upload and connection problems
 
 Find the symptom below before retrying an import, upload or account connection. When a step still fails, use the reporting link at the end of this page.
 
@@ -21,21 +21,21 @@ Check that the start precedes the end and both positions stay within the audio d
 
 If the preview works but conversion fails, open the task's `Details` in `Imports`. Your original remains intact.
 
-## Yoto login does not complete
+## Sign-in does not complete
 
 Keep the app open during browser login. Return to `Account` after confirmation. If the operation expired, start again with `Connect my Yoto account`. If the browser shows an error page and the app keeps waiting, choose `Cancel` next to the connect button, then start again.
 
 Declining a permission may make some features unavailable. Reconnect the account to review the requested access.
 
-## My Yoto playlists are missing
+## My playlists are missing
 
-Check the active account in `Account`, then open `Playlists`. Playlists load automatically from Yoto; `Refresh from Yoto` lets you try again after an error. The list shows that account's Make Your Own creations.
+Check the active account in `Account`, then open `Playlists`. Playlists load automatically from your account; `Refresh` lets you try again after an error. The list shows that account's Make Your Own creations.
 
-Check the `Yoto playlists` state for an authorization or loading error. Player, group, and icon errors are shown separately. This catalog covers Make Your Own creations; commercial cards are not listed in this version.
+Check the `Playlists` state for an authorization or loading error. Player, group, and icon errors are shown separately. This catalog covers Make Your Own creations; commercial cards are not listed in this version.
 
 ## An upload remains uncertain
 
-In `Imports`, open `Check the upload` and choose `Check with Yoto`. The app checks the upload's result before allowing a new upload. If several creations could match, it may require manual resolution.
+In `Imports`, open `Check the upload` and choose `Check your account`. The app checks the upload's result before allowing a new upload. If several creations could match, it may require manual resolution.
 
 ## My player does not respond
 
@@ -47,7 +47,7 @@ The media or its version is still used by a playlist or task. Remove the relevan
 
 ## Open an imported library
 
-Right after an import, choose `Open the imported library` in the import dialog. A new window opens that library and the original window stays available. To open it again later, turn on `Advanced mode` in `Account`, choose `Open another library` and select its folder, next to your usual library. You must reconnect Yoto in an imported library.
+Right after an import, choose `Open the imported library` in the import dialog. A new window opens that library and the original window stays available. To open it again later, turn on `Advanced mode` in `Account`, choose `Open another library` and select its folder, next to your usual library. You must sign in again in an imported library.
 
 ## The recovery key is refused
 
@@ -57,4 +57,4 @@ Type the key exactly as it was shown at export time: eight groups of eight lette
 
 Note the app version, your operating system, the action you took, and the error text. A screenshot of the relevant area can help. Avoid including passwords, recovery keys, or private content. A short, reproducible audio example is useful for a processing problem.
 
-[Report an issue on GitHub](https://github.com/damione1/yoto-media-manager/issues/new) with these details.
+[Report an issue on GitHub](https://github.com/damione1/spool/issues/new) with these details.

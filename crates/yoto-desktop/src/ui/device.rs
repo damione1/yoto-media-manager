@@ -80,14 +80,14 @@ impl Field {
     ];
     fn label(self) -> &'static str {
         match self {
-            Self::VolumeLevel => tr!("Niveau de volume (valeur Yoto)"),
-            Self::BluetoothEnabled => tr!("Bluetooth configuré (valeur Yoto)"),
-            Self::ClockFace => tr!("Cadran (valeur Yoto)"),
+            Self::VolumeLevel => tr!("Niveau de volume (valeur brute)"),
+            Self::BluetoothEnabled => tr!("Bluetooth configuré (valeur brute)"),
+            Self::ClockFace => tr!("Cadran (valeur brute)"),
             Self::Locale => tr!("Langue / locale"),
-            Self::HourFormat => tr!("Format horaire (valeur Yoto)"),
-            Self::DayBrightness => tr!("Luminosité jour (valeur Yoto)"),
-            Self::NightBrightness => tr!("Luminosité nuit (valeur Yoto)"),
-            Self::DimBrightness => tr!("Luminosité atténuée (valeur Yoto)"),
+            Self::HourFormat => tr!("Format horaire (valeur brute)"),
+            Self::DayBrightness => tr!("Luminosité jour (valeur brute)"),
+            Self::NightBrightness => tr!("Luminosité nuit (valeur brute)"),
+            Self::DimBrightness => tr!("Luminosité atténuée (valeur brute)"),
             Self::DayDaily => tr!("Yoto Daily jour"),
             Self::NightDaily => tr!("Yoto Daily nuit"),
             Self::DayRadio => tr!("Yoto Radio jour"),
@@ -686,7 +686,7 @@ impl DevicePanel {
             .and_then(|id| remote.iter().find(|card| &card.card == id));
         let chooser = if remote.is_empty() {
             theme::inset().child(theme::note(
-                tr!("Aucune playlist sur votre compte Yoto pour l’instant. Envoyez-en une depuis « Playlists », puis actualisez."),
+                tr!("Aucune playlist dans votre compte pour l’instant. Envoyez-en une depuis « Playlists », puis actualisez."),
             ))
         } else {
             let cards: Vec<(CardId, String)> = remote
@@ -703,7 +703,7 @@ impl DevicePanel {
                         false,
                     )),
                     card.title.clone(),
-                    tr!("Playlist de votre compte Yoto"),
+                    tr!("Playlist de votre compte"),
                 ),
                 None => (
                     theme::icon_tile(IconName::ListMusic, &theme::LILAC, 52., 14.),
@@ -1128,9 +1128,9 @@ impl DevicePanel {
         }
         if self.loaded && advanced {
             card = card
-                .child(theme::heading(tr!("Valeurs Yoto avancées"), 17.))
+                .child(theme::heading(tr!("Valeurs avancées du lecteur"), 17.))
                 .child(theme::note(
-                    tr!("Valeurs transmises telles quelles à Yoto. Ne les modifiez que si vous savez ce qu’elles font."),
+                    tr!("Valeurs transmises telles quelles au lecteur. Ne les modifiez que si vous savez ce qu’elles font."),
                 ));
             let mut raw = row();
             for field in [

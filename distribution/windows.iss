@@ -5,20 +5,21 @@
 #error YotoAppId must be provided from distribution/windows-app-id.txt
 #endif
 ; The AppId never changes: it is what makes this an upgrade of an install made under the
-; former name "Yoto", and the in-app updater writes to the uninstall entry it names.
+; former names "Yoto" and "YotoMediaManager", and the in-app updater writes to the
+; uninstall entry it names.
 [Setup]
 AppId={{{#YotoAppId}}
-AppName=YotoMediaManager
+AppName=Spool
 AppVersion={#AppVersion}
 DefaultDirName={code:InstallFolder}
 UsePreviousAppDir=no
-DefaultGroupName=YotoMediaManager
+DefaultGroupName=Spool
 UsePreviousGroup=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=..\dist\x86_64-pc-windows-msvc
-OutputBaseFilename=YotoMediaManager-{#AppVersion}-x64-setup
+OutputBaseFilename=Spool-{#AppVersion}-x64-setup
 SetupIconFile=..\assets\branding\app-icon.ico
 UninstallDisplayIcon={app}\yoto-desktop.exe
 Compression=lzma2
@@ -31,9 +32,9 @@ Source: "..\target\x86_64-pc-windows-msvc\release\yoto-desktop.exe"; DestDir: "{
 Source: "..\target\x86_64-pc-windows-msvc\release\yoto-mcp.exe"; DestDir: "{app}"
 Source: "..\tools\x86_64-pc-windows-msvc\*"; DestDir: "{app}\tools"; Flags: recursesubdirs createallsubdirs
 [Icons]
-Name: "{group}\YotoMediaManager"; Filename: "{app}\yoto-desktop.exe"
+Name: "{group}\Spool"; Filename: "{app}\yoto-desktop.exe"
 [Run]
-Filename: "{app}\yoto-desktop.exe"; Description: "Ouvrir YotoMediaManager"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\yoto-desktop.exe"; Description: "Ouvrir Spool"; Flags: nowait postinstall skipifsilent
 [Code]
 var
   PreviousGroup: String;
@@ -47,20 +48,31 @@ begin
     Result := '';
 end;
 
-function LegacyFolder: String;
+// The default folders and shortcut groups of the former names, newest first.
+function LegacyName(Index: Integer): String;
 begin
-  Result := ExpandConstant('{localappdata}\Programs\Yoto');
+  if Index = 0 then
+    Result := 'YotoMediaManager'
+  else
+    Result := 'Yoto';
 end;
 
-// A default "Programs\Yoto" install moves to "Programs\YotoMediaManager"; a folder the
-// person chose themselves is kept, since it may hold more than this app.
+function LegacyFolder(Index: Integer): String;
+begin
+  Result := ExpandConstant('{localappdata}\Programs\') + LegacyName(Index);
+end;
+
+// A default "Programs\Yoto" or "Programs\YotoMediaManager" install moves to
+// "Programs\Spool"; a folder the person chose themselves is kept, since it may hold more
+// than this app.
 function InstallFolder(Param: String): String;
 var
   Previous: String;
 begin
   Previous := RemoveBackslashUnlessRoot(PreviousSetting('Inno Setup: App Path'));
-  if (Previous = '') or SameText(Previous, LegacyFolder) then
-    Result := ExpandConstant('{localappdata}\Programs\YotoMediaManager')
+  if (Previous = '') or SameText(Previous, LegacyFolder(0))
+    or SameText(Previous, LegacyFolder(1)) then
+    Result := ExpandConstant('{localappdata}\Programs\Spool')
   else
     Result := Previous;
 end;
@@ -72,25 +84,29 @@ begin
   Result := True;
 end;
 
-// Once the new copy is in place, remove the former default folder and shortcut. Only that
-// exact folder, and only while it still holds the app, is deleted; the library lives in
+// Once the new copy is in place, remove the former default folders and shortcut. Only those
+// exact folders, and only while they still hold the app, are deleted; the library lives in
 // {localappdata}\Yoto and is not touched. A folder still in use is retried next install.
 procedure CurStepChanged(CurStep: TSetupStep);
 var
+  Index: Integer;
   Shortcuts: String;
 begin
   if CurStep <> ssPostInstall then
     Exit;
-  if not SameText(RemoveBackslashUnlessRoot(ExpandConstant('{app}')), LegacyFolder)
-    and FileExists(LegacyFolder + '\yoto-desktop.exe') then
+  for Index := 0 to 1 do
   begin
-    if not DelTree(LegacyFolder, True, True, True) then
-      Log('Could not fully remove the former install folder ' + LegacyFolder);
-  end;
-  if SameText(PreviousGroup, 'Yoto') then
-  begin
-    Shortcuts := ExpandConstant('{userprograms}\Yoto');
-    DeleteFile(Shortcuts + '\Yoto.lnk');
-    RemoveDir(Shortcuts);
+    if not SameText(RemoveBackslashUnlessRoot(ExpandConstant('{app}')), LegacyFolder(Index))
+      and FileExists(LegacyFolder(Index) + '\yoto-desktop.exe') then
+    begin
+      if not DelTree(LegacyFolder(Index), True, True, True) then
+        Log('Could not fully remove the former install folder ' + LegacyFolder(Index));
+    end;
+    if SameText(PreviousGroup, LegacyName(Index)) then
+    begin
+      Shortcuts := ExpandConstant('{userprograms}\') + LegacyName(Index);
+      DeleteFile(Shortcuts + '\' + LegacyName(Index) + '.lnk');
+      RemoveDir(Shortcuts);
+    end;
   end;
 end;

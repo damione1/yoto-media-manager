@@ -137,7 +137,7 @@ impl GroupEditor {
                         | Reply::Saved(_)
                         | Reply::OpenedPlaylist(_)
                         | Reply::PlaylistOperation { .. },
-                    )) => v.status = tr!("Groupe enregistré sur Yoto.").into(),
+                    )) => v.status = tr!("Groupe enregistré.").into(),
                     Ok(Ok(
                         Reply::Waveform(_)
                         | Reply::Prepared(_)
