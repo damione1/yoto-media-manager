@@ -19,7 +19,7 @@
     "run_worker_first": true
   },
   "vars": {
-    "TURNSTILE_SITE_KEY": "0x4AAAAAAF64lro3L-xJyr5k"
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGudftjz10z4Ogfl"
   },
   "send_email": [
     {
