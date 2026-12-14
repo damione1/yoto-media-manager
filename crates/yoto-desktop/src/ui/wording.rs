@@ -152,7 +152,7 @@ pub mod labels {
     use yoto_domain::*;
     pub fn job_phase(phase: &JobPhase) -> &'static str {
         match phase {
-            JobPhase::Acquiring => tr!("Téléchargement"),
+            JobPhase::Acquiring => tr!("Lecture du fichier"),
             JobPhase::Analyzing => tr!("Analyse de l’audio"),
             JobPhase::Encoding => tr!("Préparation de l’audio"),
             JobPhase::Uploading { .. } => tr!("Envoi de l’audio à Yoto"),
@@ -367,71 +367,6 @@ pub mod connect {
     }
 }
 
-/// « Outil YouTube » in « Compte » (advanced mode): the tool imports use and its updates.
-pub mod youtube_tool {
-    use yoto_infra::youtube_tool::{ToolActivity, ToolOrigin, ToolProblem, YoutubeToolStatus};
-    pub fn title() -> &'static str {
-        tr!("Outil YouTube")
-    }
-    pub fn note() -> &'static str {
-        tr!(
-            "Il sert à importer les vidéos YouTube. L’application le met à jour toute seule une fois par jour, et aussitôt qu’un import échoue parce que YouTube a changé."
-        )
-    }
-    pub fn update() -> &'static str {
-        tr!("Mettre à jour l’outil YouTube")
-    }
-    /// Which version imports use, and where it comes from.
-    pub fn version(status: &YoutubeToolStatus) -> String {
-        let origin = match status.origin {
-            ToolOrigin::Bundled => tr!("fournie avec l’application"),
-            ToolOrigin::Downloaded => tr!("mise à jour par l’application"),
-        };
-        match &status.version {
-            Some(version) => tr!(
-                "Version {version} ({origin})",
-                version = version,
-                origin = origin
-            ),
-            None => tr!("Version inconnue ({origin})", origin = origin),
-        }
-    }
-    /// What the last or current update attempt says, when there is something to say.
-    pub fn activity(activity: &ToolActivity) -> Option<&'static str> {
-        Some(match activity {
-            ToolActivity::Idle => return None,
-            ToolActivity::Checking => tr!("Recherche d’une nouvelle version…"),
-            ToolActivity::Current => tr!("L’outil YouTube est à jour."),
-            ToolActivity::Updated => tr!("L’outil YouTube a été mis à jour."),
-            ToolActivity::Failed(ToolProblem::Network) => {
-                tr!(
-                    "Impossible de vérifier les mises à jour. Vérifiez votre connexion Internet puis réessayez."
-                )
-            }
-            ToolActivity::Failed(ToolProblem::Integrity) => {
-                tr!(
-                    "La nouvelle version n’a pas passé la vérification de sécurité : elle n’a pas été installée. L’outil actuel reste utilisé."
-                )
-            }
-            ToolActivity::Failed(ToolProblem::Unusable) => {
-                tr!(
-                    "La nouvelle version ne démarre pas sur cet ordinateur. L’outil actuel reste utilisé."
-                )
-            }
-            ToolActivity::Failed(ToolProblem::Storage) => {
-                tr!(
-                    "La nouvelle version n’a pas pu être enregistrée sur cet ordinateur. L’outil actuel reste utilisé."
-                )
-            }
-            ToolActivity::Failed(ToolProblem::Unsupported) => {
-                tr!(
-                    "Cet ordinateur ne permet pas de mettre à jour l’outil YouTube. Il le sera avec la prochaine version de l’application."
-                )
-            }
-        })
-    }
-}
-
 /// « Autre médiathèque » in « Compte » (advanced mode).
 pub mod other_library {
     pub fn title() -> &'static str {
@@ -608,53 +543,6 @@ fn ambiguous() -> &'static str {
 fn known_message(message: &str) -> Option<&'static str> {
     use yoto_domain::messages as m;
     Some(match message {
-        m::YOUTUBE_URL_INVALID | m::URL_NO_HOST => {
-            tr!("Ce lien n’est pas une adresse valide. Collez un lien YouTube complet (https://…).")
-        }
-        m::YOUTUBE_HTTPS_ONLY => {
-            tr!("Seuls les liens YouTube (youtube.com ou youtu.be) sont acceptés.")
-        }
-        m::VIDEO_TOO_LONG => {
-            tr!("Cette vidéo dure plus de 2 heures ; l’import est limité à 2 heures.")
-        }
-        m::YOUTUBE_FAILED => {
-            tr!(
-                "Le téléchargement YouTube a échoué. La vidéo est peut-être privée, supprimée ou indisponible dans votre pays."
-            )
-        }
-        m::YOUTUBE_PRIVATE => {
-            tr!(
-                "Cette vidéo YouTube est privée ou réservée aux membres d’une chaîne : elle ne peut pas être importée."
-            )
-        }
-        m::YOUTUBE_AGE_RESTRICTED => {
-            tr!(
-                "Cette vidéo YouTube est réservée aux adultes : YouTube demande une connexion pour la lire, elle ne peut donc pas être importée."
-            )
-        }
-        m::YOUTUBE_GEO_RESTRICTED => {
-            tr!("Cette vidéo YouTube n’est pas disponible dans votre pays.")
-        }
-        m::YOUTUBE_UNAVAILABLE => {
-            tr!("Cette vidéo YouTube n’existe plus ou a été retirée. Vérifiez le lien.")
-        }
-        m::YOUTUBE_OUTDATED => {
-            tr!(
-                "YouTube a changé et l’application ne sait plus lire cette vidéo, même après avoir cherché une version plus récente de son outil YouTube. Réessayez plus tard."
-            )
-        }
-        m::YOUTUBE_BOT_CHECK => {
-            tr!(
-                "YouTube bloque pour un moment les téléchargements depuis votre connexion. Réessayez dans quelques minutes."
-            )
-        }
-        m::YOUTUBE_NETWORK => {
-            tr!("YouTube ne répond pas. Vérifiez votre connexion Internet puis réessayez.")
-        }
-        m::YOUTUBE_PLAYLIST_SELECT => {
-            tr!("Ce lien est une playlist YouTube : choisissez les vidéos à importer.")
-        }
-        m::VIDEO_ID_INVALID => tr!("Cette vidéo n’est pas reconnue. Vérifiez le lien."),
         m::AUDIO_FILE_MISSING => {
             tr!("Ce fichier est introuvable. Il a peut-être été déplacé ou supprimé.")
         }
@@ -1031,8 +919,8 @@ mod tests {
     #[core::prelude::v1::test]
     fn failures_read_as_plain_french() {
         assert_eq!(
-            failure_text(&Failure::Validation("Enter a valid YouTube URL".into())),
-            "Ce lien n’est pas une adresse valide. Collez un lien YouTube complet (https://…)."
+            failure_text(&Failure::Validation("Select an existing audio file".into())),
+            "Ce fichier est introuvable. Il a peut-être été déplacé ou supprimé."
         );
         assert!(failure_text(&Failure::Connection).contains("connexion Internet"));
         let image = failure_text(&Failure::Validation(

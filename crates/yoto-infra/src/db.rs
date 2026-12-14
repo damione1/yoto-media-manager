@@ -21,15 +21,22 @@ pub(crate) enum InjectedWrite {
     Verifying,
     Binding,
 }
+/// The catalogue schema this application writes, set by the last migration.
+pub const SCHEMA: u32 = 3;
+/// Migrations from schema 1, in order: the first one brings the catalogue to schema 2.
+const UPGRADES: [&str; 2] = [
+    include_str!("../../../db/migrations/002.sql"),
+    include_str!("../../../db/migrations/003.sql"),
+];
 impl Database {
     pub fn open(path: &Path, key: &[u8; 32]) -> Result<Self> {
-        Self::open_with_upgrade(path, key, include_str!("../../../db/migrations/002.sql"))
+        Self::open_with_upgrades(path, key, &UPGRADES)
     }
     #[cfg(test)]
     pub(crate) fn open_injected_upgrade(path: &Path, key: &[u8; 32], sql: &str) -> Result<Self> {
-        Self::open_with_upgrade(path, key, sql)
+        Self::open_with_upgrades(path, key, &[sql, UPGRADES[1]])
     }
-    fn open_with_upgrade(path: &Path, key: &[u8; 32], upgrade: &str) -> Result<Self> {
+    fn open_with_upgrades(path: &Path, key: &[u8; 32], upgrades: &[&str]) -> Result<Self> {
         let mut c = Connection::open(path).map_err(storage)?;
         c.pragma_update(None, "key", format!("x'{}'", hex::encode(key)))
             .map_err(storage)?;
@@ -49,10 +56,10 @@ impl Database {
             .map_err(storage)?;
         c.busy_timeout(std::time::Duration::from_secs(5))
             .map_err(storage)?;
-        let version: i64 = c
+        let version: u32 = c
             .pragma_query_value(None, "user_version", |r| r.get(0))
             .map_err(storage)?;
-        if version > 2 {
+        if version > SCHEMA {
             return Err(Failure::Storage(
                 "This catalogue needs a newer application. It was not modified.".into(),
             ));
@@ -63,13 +70,15 @@ impl Database {
                 .map_err(storage)?;
             tx.commit().map_err(storage)?;
         }
-        if version > 0 && version < 2 {
-            crate::recovery::migration_backup(&c, path, key, version as u32)?;
+        if version > 0 && version < SCHEMA {
+            crate::recovery::migration_backup(&c, path, key, version)?;
         }
-        if version < 2 {
-            let tx = c.transaction().map_err(storage)?;
-            tx.execute_batch(upgrade).map_err(storage)?;
-            tx.commit().map_err(storage)?;
+        for (schema, upgrade) in (2..).zip(upgrades) {
+            if version < schema {
+                let tx = c.transaction().map_err(storage)?;
+                tx.execute_batch(upgrade).map_err(storage)?;
+                tx.commit().map_err(storage)?;
+            }
         }
         Ok(Self {
             connection: Mutex::new(c),

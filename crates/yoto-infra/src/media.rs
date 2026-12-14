@@ -53,8 +53,6 @@ impl LoudnessMeasure {
 pub struct Tools {
     pub ffmpeg: PathBuf,
     pub ffprobe: PathBuf,
-    pub youtube: PathBuf,
-    pub deno: PathBuf,
 }
 impl Tools {
     pub fn bundled() -> Result<Self> {
@@ -79,12 +77,6 @@ impl Tools {
         Self {
             ffmpeg: root.join(format!("ffmpeg{suffix}")),
             ffprobe: root.join(format!("ffprobe{suffix}")),
-            youtube: root.join("youtube").join(if cfg!(windows) {
-                "yt-dlp.exe"
-            } else {
-                "yt-dlp_macos"
-            }),
-            deno: root.join(format!("deno{suffix}")),
         }
     }
     pub fn validate(&self) -> Result<String> {
@@ -400,8 +392,8 @@ impl Tools {
 const PREVIEW_ROUNDING_SECONDS: f64 = 0.002;
 /// How much shorter than its container claims a source's decoded audio may end. WebM and
 /// Matroska store a millisecond-rounded duration that counts Opus pre-skip and the padding of
-/// the last packet; MP4 and MP3 count encoder priming the same way. A YouTube Opus download
-/// typically decodes 10 to 20 ms short of its announced length.
+/// the last packet; MP4 and MP3 count encoder priming the same way. An Opus file typically
+/// decodes 10 to 20 ms short of its announced length.
 const CONTAINER_TAIL_SLACK_SECONDS: f64 = 0.25;
 /// Whether a decoded preview really holds the selected range. It may never be longer, nor
 /// shorter inside the source. Only a range running to the source's announced end may stop
@@ -549,16 +541,6 @@ pub fn verify_manifest(root: &Path, target: &str) -> Result<()> {
         } else {
             "ffprobe"
         },
-        if target.contains("windows") {
-            "deno.exe"
-        } else {
-            "deno"
-        },
-        if target.contains("windows") {
-            "youtube/yt-dlp.exe"
-        } else {
-            "youtube/yt-dlp_macos"
-        },
     ] {
         if !manifest.files.contains_key(required) {
             return Err(Failure::Tool(format!(
@@ -666,7 +648,7 @@ mod preview_range_tests {
         TrimRange::new(at(start), at(end), at(source)).unwrap()
     }
     #[test]
-    fn a_whole_youtube_opus_track_may_end_where_its_audio_ends() {
+    fn a_whole_opus_track_may_end_where_its_audio_ends() {
         // Container announces 99.421 s; the decoded Opus audio stops at 99.404649 s.
         let whole = range(0., 99.421, 99.421);
         assert!(preview_covers_range(at(99.404649), whole, at(99.421)));

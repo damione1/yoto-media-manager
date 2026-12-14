@@ -26,7 +26,3 @@ Les versions précédentes s’installaient sous le nom **Yoto**. Sur macOS, la 
 Une version que vous avez compilée vous-même affiche la version **nightly**. Elle ne cherche pas de mise à jour d’elle-même et n’est jamais remplacée par une mise à jour ; téléchargez une version publiée sur GitHub Releases pour en changer.
 
 Si un téléchargement ne peut pas être vérifié, l’application garde votre version actuelle et affiche une erreur. Choisissez **Réessayer** pour vérifier de nouveau.
-
-## L’outil YouTube
-
-L’outil utilisé pour les imports YouTube est mis à jour séparément, sans nouvelle version de l’application : l’application cherche une version plus récente une fois par jour et chaque fois qu’un import échoue parce que YouTube a changé. Un téléchargement n’est utilisé qu’après vérification de sa somme de contrôle publiée et s’il démarre correctement ; sinon l’application garde la version qu’elle a déjà. `Compte` → `Mode avancé` affiche la version utilisée et permet de la mettre à jour à la demande avec `Mettre à jour l’outil YouTube`.

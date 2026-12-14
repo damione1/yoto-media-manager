@@ -26,7 +26,3 @@ Earlier versions were installed under the name **Yoto**. On macOS, the update in
 A build you made yourself shows the version **nightly**. It does not look for updates on its own and is never replaced by one; download a published version from GitHub Releases to switch.
 
 If a download cannot be verified, the app keeps your existing version and shows an error. Choose **Try again** to check again.
-
-## The YouTube tool
-
-The tool used for YouTube imports is updated separately, without a new version of the app: the app looks for a newer release once a day and whenever an import fails because YouTube changed. A download is used only after its published checksum has been verified and it starts correctly; otherwise the app keeps the version it already has. `Account` → `Advanced mode` shows the version in use and lets you update it on demand with `Update the YouTube tool`.

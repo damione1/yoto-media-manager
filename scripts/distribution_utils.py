@@ -19,7 +19,7 @@ def manifest(root,target):
     root=pathlib.Path(root)
     files={};links={}
     for file in sorted(root.rglob('*')):
-        # Forward slashes on every platform: the app looks helpers up as youtube/yt-dlp.exe.
+        # Forward slashes on every platform, matching how the app names helpers in the manifest.
         relative=file.relative_to(root).as_posix()
         if relative=='manifest.json':continue
         if file.is_symlink():

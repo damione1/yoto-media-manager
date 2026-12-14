@@ -16,24 +16,9 @@ use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-pub enum SourceKind {
-    LocalFile,
-    Youtube,
-}
-impl SourceKind {
-    pub const ALL: &[Self] = &[Self::LocalFile, Self::Youtube];
-    pub fn label(self) -> &'static str {
-        match self {
-            Self::LocalFile => "Fichier audio",
-            Self::Youtube => "YouTube",
-        }
-    }
-}
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub enum Provenance {
     LocalFile { name: String },
-    Youtube { url: String, video_id: String },
 }
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub struct AudioInfo {
@@ -320,24 +305,6 @@ pub struct Waveform {
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub enum ImportSelection {
     LocalFile { path: PathBuf },
-    Youtube { url: String, entry: Option<String> },
-}
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct SourceEntry {
-    pub id: String,
-    pub title: String,
-    pub duration: Option<MediaTime>,
-    pub url: String,
-}
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
-pub enum SourceShape {
-    Video,
-    Playlist,
-}
-#[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
-pub struct SourceInspection {
-    pub kind: SourceShape,
-    pub entries: Vec<SourceEntry>,
 }
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
 pub enum TrackMedia {

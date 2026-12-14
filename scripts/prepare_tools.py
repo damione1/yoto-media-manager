@@ -16,16 +16,6 @@ m=json.loads((ROOT/'distribution/sidecars.json').read_text());out=a.output or RO
 if out.exists():shutil.rmtree(out)
 out.mkdir(parents=True)
 cache=ROOT/'tools'/'downloads';cache.mkdir(parents=True,exist_ok=True);sources=out/'sources';sources.mkdir(exist_ok=True)
-for name in ['yt-dlp','deno']:
-    # The executables ship extracted (and, on macOS, signed); a copy of the downloaded
-    # archive would hide unsigned code from codesign and fail notarization.
-    item=m[name]['targets'][a.target];f=fetch(item,cache)
-    if name=='deno':
-        with zipfile.ZipFile(f) as z:z.extract('deno.exe' if 'windows' in a.target else 'deno',out)
-    else:
-        with zipfile.ZipFile(f) as z:z.extractall(out/'youtube')
-        if 'windows' not in a.target:os.chmod(out/'youtube/yt-dlp_macos',0o755)
-    if 'windows' not in a.target and name=='deno':os.chmod(out/name,0o755)
 if 'windows' in a.target:
     f=fetch(m['ffmpeg']['targets'][a.target],cache);shutil.copy2(f,sources/f.name)
     for item in m['ffmpeg']['targets'][a.target]['sources']:
@@ -67,10 +57,6 @@ else:
                 run(['install_name_tool','-change',old,replacement,binary])
     for license in ['COPYING.LGPLv2.1','COPYING.LGPLv3']:shutil.copy2(ff/license,sources/license)
     shutil.copy2(lame/'COPYING',sources/'LAME-COPYING')
-# Corresponding source and component notice are part of the distribution. Deno is
-# MIT and needs no source copy; its archive holds unsigned test binaries that
-# notarization rejects.
-f=fetch(m['yt-dlp']['source'],cache);shutil.copy2(f,sources/f.name)
 shutil.copy2(ROOT/'distribution/sidecars.json',out/'sidecars.json')
 shutil.copy2(ROOT/'distribution/THIRD-PARTY-NOTICES.md',out/'THIRD-PARTY-NOTICES.md')
 shutil.copy2(ROOT/'LICENSE',out/'LICENSE')

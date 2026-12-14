@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Yoto audio imports and playlists · YotoMediaManager",
-    "description": "Import audio files or YouTube, trim your tracks and build Yoto playlists. A free desktop app for Mac and Windows.",
-    "ogDescription": "Import audio files or YouTube, trim your tracks and build Yoto playlists. A free desktop app for Mac and Windows.",
+    "description": "Import your audio files, trim your tracks and build Yoto playlists. A free desktop app for Mac and Windows.",
+    "ogDescription": "Import your audio files, trim your tracks and build Yoto playlists. A free desktop app for Mac and Windows.",
     "imageAlt": "YotoMediaManager: the songs they ask for, on their Yoto. Beside the line, the app's playlist editor with four nursery rhymes saved on Yoto.",
     "docsSuffix": "YotoMediaManager guide",
     "notFoundTitle": "Page not found · YotoMediaManager"
@@ -22,7 +22,7 @@
     "badge": "For parents with a Yoto at home",
     "title": "The songs they ask for,",
     "titleAccent": "on their Yoto.",
-    "sub": "A nursery rhyme found on YouTube, a story in your language, Grandma’s lullaby: import it, keep just the right part, and add it to a playlist on your player.",
+    "sub": "Their favourite nursery rhyme, a story in your language, Grandma’s lullaby: import it, keep just the right part, and add it to a playlist on your player.",
     "ctaMac": "Download for macOS",
     "ctaWin": "For Windows",
     "note": "Free · macOS 14 or later and 64-bit Windows",
@@ -41,7 +41,7 @@
     "title": "Four steps, one place",
     "sub": "No more juggling a converter, an audio editor and the Yoto website.",
     "steps": [
-      { "title": "Import", "text": "Paste a YouTube link or choose an audio file on your computer.", "family": "peach" },
+      { "title": "Import", "text": "Choose an audio file on your computer or drag it into the app.", "family": "peach" },
       { "title": "Trim", "text": "Cut the intro or the credits. The original is always kept.", "family": "sky" },
       { "title": "Compose", "text": "Create a playlist, add your tracks and give each one its little icon.", "family": "lilac" },
       { "title": "Listen", "text": "Pick the player in the bedroom and start the playlist from the app.", "family": "mint" }
@@ -53,9 +53,9 @@
     "play": "Play animation",
     "scenes": {
       "import": {
-        "title": "Paste a link, get the song",
-        "text": "Paste a public YouTube video or playlist, or add a file from your computer. The audio is downloaded on your computer and waits in your library, ready to listen to.",
-        "alt": "Animation of the app: a YouTube link is pasted into Import audio and Import is pressed; the task appears under Activity, downloads, then is ready in the library, and Listen opens the song in the Library.",
+        "title": "Add a file, find it in your library",
+        "text": "Choose an audio file on your computer or drag it into the app. The app keeps its own copy in your library, where the song waits, ready to listen to.",
+        "alt": "Animation of the app: Add an audio file is pressed in Import audio; the file appears under Activity, its audio is analysed, then it is ready in the library, and Listen opens the song in the Library.",
         "guideSlug": "imports",
         "guideLabel": "Read the import guide"
       },
@@ -79,7 +79,7 @@
     "title": "What you can do",
     "sub": "Your files stay on your computer. Your playlists live on your Yoto account, and changes are sent there directly.",
     "items": [
-      { "text": "Import audio files or paste a YouTube link.", "family": "peach", "pixel": "note" },
+      { "text": "Import audio files from your computer.", "family": "peach", "pixel": "note" },
       { "text": "Listen and trim your audio while keeping the original.", "family": "sky", "pixel": "star" },
       { "text": "Create and edit playlists directly on your Yoto account.", "family": "lilac", "pixel": "moon" },
       { "text": "Choose Yoto’s pixel art icons or upload your own images.", "family": "butter", "pixel": "sun" },
@@ -88,14 +88,14 @@
   },
   "story": {
     "title": "One parent, a toddler and a handful of songs",
-    "body": "Yoto has a wonderful catalogue. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. The ones we loved were on YouTube, and often not in our language. Yoto lets families bring their own audio and opens its API to developers, so I brought every step into one app.",
+    "body": "Yoto has a wonderful catalogue. But my two-year-old had a much shorter wish list: a few favourite nursery rhymes, on repeat. The ones we loved were often not in our language. Yoto lets families bring their own audio and opens its API to developers, so I brought every step into one app.",
     "sign": "Damien, parent and developer"
   },
   "faq": {
     "title": "Frequently asked questions",
     "items": [
       { "q": "Is this an official Yoto app?", "a": "No. YotoMediaManager is an independent app, built on the API Yoto makes available to developers. You sign in with your own Yoto account, on Yoto’s website." },
-      { "q": "Is a mobile version for iOS or Android planned?", "a": "No, a mobile version is not planned. Importing audio from YouTube is central to the app. App Store and Google Play restrictions on media downloading prevent us from offering this feature there in its current form." },
+      { "q": "Is a mobile version for iOS or Android planned?", "a": "No, a mobile version is not planned. The app is designed for Mac and Windows computers." },
       { "q": "Where are my files stored?", "a": "Your library stays on your computer. Only the audio you add to a playlist is sent to your Yoto account." },
       { "q": "Do I need a Yoto account?", "a": "Not to import and trim audio. To create playlists and play them on a player, yes." },
       { "q": "Are my originals changed when I trim?", "a": "Never. Trimming creates a version next to the original, which you can export at any time." },
@@ -150,19 +150,12 @@
     "updates": "Updates",
     "ready": "Ready.",
     "importTitle": "Import audio",
-    "importSub": "From YouTube or from a file on your computer.",
-    "ytLabel": "YouTube link",
-    "ytUrl": "youtube.com/watch?v=twinkle-little-star",
-    "ytHint": "A public video or playlist. Only the audio is kept; for a playlist, you will choose the videos to keep.",
-    "importBtn": "Import",
-    "lookingUp": "Looking up…",
-    "statusLookup": "Looking up the title and YouTube details…",
-    "statusStarted": "Import of “Twinkle, Twinkle, Little Star” started. Follow its progress in “Imports”.",
+    "importSub": "From a file on your computer.",
     "addFile": "Add an audio file",
     "dropHint": "or drag it here · MP3, M4A, WAV…",
     "activities": "Activity",
-    "jobTitle": "YouTube · Twinkle, Twinkle, Little Star",
-    "downloading": "Downloading…",
+    "jobFile": "twinkle-twinkle-little-star.mp3",
+    "analysing": "Analysing the audio…",
     "readyInLibrary": "Ready in the library",
     "listen": "Listen",
     "cancel": "Cancel",
@@ -176,16 +169,16 @@
     "originalKept": "Original kept",
     "song": {
       "title": "Twinkle, Twinkle, Little Star",
-      "meta": "1 min 52 s · YouTube",
+      "meta": "1 min 52 s · Audio file",
       "clock": "1:52",
-      "cutMeta": "1 min 23 s · YouTube",
+      "cutMeta": "1 min 23 s · Audio file",
       "cutClock": "1:23"
     },
     "library": [
       { "title": "Brahms’ Lullaby", "meta": "3 min 21 s · Audio file", "icon": "moon", "family": "lilac" },
-      { "title": "Hush, Little Baby", "meta": "2 min 40 s · YouTube", "icon": "sheep", "family": "sky" },
-      { "title": "Row, Row, Row Your Boat", "meta": "1 min 40 s · YouTube", "icon": "boat", "family": "butter", "trimmed": true },
-      { "title": "Twinkle, Twinkle, Little Star", "meta": "1 min 52 s · YouTube", "isNew": true },
+      { "title": "Hush, Little Baby", "meta": "2 min 40 s · Audio file", "icon": "sheep", "family": "sky" },
+      { "title": "Row, Row, Row Your Boat", "meta": "1 min 40 s · Audio file", "icon": "boat", "family": "butter", "trimmed": true },
+      { "title": "Twinkle, Twinkle, Little Star", "meta": "1 min 52 s · Audio file", "isNew": true },
       { "title": "Wheels on the Bus", "meta": "2 min 12 s · Audio file" }
     ],
     "chooseIcon": "Choose an icon",

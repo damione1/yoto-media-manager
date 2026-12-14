@@ -55,4 +55,4 @@ A playlist saved on your account is not yet linked to a physical card. Complete 
 
 Labels may vary with your Yoto app language and version. See the [official Yoto guide](https://support.yotoplay.com/en_gb/how-to-add-your-own-mp3-files-to-a-yoto-card-rJl2utiQfe) for this step. YotoMediaManager prepares the playlist; it does not perform this physical card linking.
 
-Next, explore [YouTube imports](imports.md), [audio preparation](prepare-audio.md) or [playlist editing and icons](playlists.md).
+Next, explore [audio imports](imports.md), [audio preparation](prepare-audio.md) or [playlist editing and icons](playlists.md).

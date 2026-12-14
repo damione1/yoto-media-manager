@@ -25,7 +25,7 @@ La liste représente vos playlists Yoto. Un cache garde disponibles les dernièr
 
 ![Le dialogue Ajouter des médias : chaque média de la médiathèque avec son icône ou un emplacement vide, la version à envoyer, et Ajouter (1) pour la chanson cochée](../../docs/images/playlist-add-fr.png)
 
-Un média sans icône arrive avec un emplacement d’icône vide ; vous pouvez choisir son icône juste après (voir plus bas). `Importer de l’audio` ouvre l’écran `Imports` pour ajouter un fichier ou un lien YouTube à votre médiathèque. Préparez cet audio, puis revenez à la playlist et sélectionnez-le. Importer dans la médiathèque n’ajoute pas automatiquement le média à une playlist.
+Un média sans icône arrive avec un emplacement d’icône vide ; vous pouvez choisir son icône juste après (voir plus bas). `Importer de l’audio` ouvre l’écran `Imports` pour ajouter un fichier audio à votre médiathèque. Préparez cet audio, puis revenez à la playlist et sélectionnez-le. Importer dans la médiathèque n’ajoute pas automatiquement le média à une playlist.
 
 Les versions déjà envoyées sur le compte actif sont réutilisées. Une nouvelle découpe peut demander un nouvel envoi. L’original reste sur votre ordinateur.
 

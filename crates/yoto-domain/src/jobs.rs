@@ -69,7 +69,7 @@ pub struct SendProgress {
 impl JobPhase {
     pub fn label(&self) -> &'static str {
         match self {
-            Self::Acquiring => "Téléchargement",
+            Self::Acquiring => "Lecture du fichier",
             Self::Analyzing => "Analyse de l’audio",
             Self::Encoding => "Préparation de l’audio",
             Self::Uploading { .. } => "Envoi de l’audio à Yoto",

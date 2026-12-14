@@ -2,11 +2,10 @@
    The app screens on the landing page play the app's own flows,
    as its interface code (crates/yoto-desktop/src/ui) runs them:
 
-     · import:   a YouTube link is typed into Import audio and
-                 Import pressed; the button looks the link up, the
-                 field clears and the task appears under Activity,
-                 downloading; once ready, its Listen button opens the
-                 song in the Library, with its side panel;
+     · import:   « Add an audio file » is pressed in Import audio; the
+                 file appears under Activity while its audio is
+                 analysed; once ready, its Listen button opens the song
+                 in the Library, with its side panel;
      · trim:     « Trim the audio » in the song's side panel opens the
                  trim dialog; the two handles are dragged past the intro
                  and the credits, a click on the waveform moves the
@@ -112,8 +111,6 @@
     this.run = new Run();
     this.cursor = new Cursor(root);
     this.toggle = root.parentNode.querySelector("[data-toggle]");
-    this.status = $(root, "[data-statusline]");
-    this.ready = this.status ? this.status.textContent : "";
     this.userPaused = false;
     this.visible = false;
     var nav = this.nav = {};
@@ -132,7 +129,7 @@
   };
   Scene.prototype.stop = function () {
     this.run.clear();
-    this.root.classList.remove("is-playing", "is-typing");
+    this.root.classList.remove("is-playing");
   };
   /* The finished frame, as authored in the markup. */
   Scene.prototype.still = function () {
@@ -144,7 +141,6 @@
     var self = this;
     this.run.after(ms, function () { self.play(); });
   };
-  Scene.prototype.say = function (text) { if (this.status) this.status.textContent = text; };
   Scene.prototype.activeNav = function (key) {
     var nav = this.nav;
     Object.keys(nav).forEach(function (k) { nav[k].classList.toggle("is-active", k === key); });
@@ -169,10 +165,7 @@
   /* ── 1 · Import ─────────────────────────────────────────────── */
   function Import(root) {
     Scene.call(this, root);
-    this.typed = $(root, "[data-typed]");
-    this.field = $(root, "[data-field]");
-    this.text = this.typed.getAttribute("data-text");
-    this.btn = $(root, "[data-import-btn]");
+    this.add = $(root, "[data-add-file]");
     this.job = $(root, "[data-job]");
     this.jobTitle = $(root, "[data-job-title]");
     this.jobLine = $(root, "[data-job-line]");
@@ -181,10 +174,6 @@
     this.size = $$(root, ".m-row").length;
   }
   Import.prototype = Object.create(Scene.prototype);
-  Import.prototype.type = function (text) {
-    this.typed.textContent = text;
-    this.field.classList.toggle("is-empty", !text);
-  };
   Import.prototype.jobState = function (running) {
     var j = this.job;
     j.classList.toggle("is-running", running);
@@ -196,45 +185,24 @@
     root.setAttribute("data-view", "imports");
     root.classList.add("lib-pre");
     this.activeNav("imports");
-    this.type("");
-    this.btn.classList.remove("is-busy", "is-disabled");
-    label(this.btn, "idle");
     this.job.classList.remove("is-shown");
     this.jobState(true);
     this.meta.textContent = this.meta.getAttribute("data-before");
     this.count("library", this.size - 1);
     this.count("imports", 0);
-    this.say(this.ready);
     var o = root.getBoundingClientRect();
     this.cursor.place(o.width * 0.72, o.height * 0.85, true);
   };
   Import.prototype.sequence = function () {
-    var self = this, run = this.run, root = this.root, i = 0;
+    var self = this, run = this.run, root = this.root;
+    // « Ajouter un fichier audio » opens the file dialog; the chosen file
+    // shows under Activity, named after the file, while its audio is analysed.
     run.after(400, function () {
-      root.classList.add("is-typing");
-      var type = function () {
-        if (i >= self.text.length) { root.classList.remove("is-typing"); return lookUp(); }
-        i += 1;
-        self.type(self.text.slice(0, i));
-        run.after(28 + (i % 5 === 0 ? 40 : 0), type);
-      };
-      type();
-    });
-    // « Importer » first looks the link up, then starts the import and
-    // clears the field; the task shows under Activity.
-    var lookUp = function () {
-      self.press(self.btn, function () {
-        self.btn.classList.add("is-busy", "is-disabled");
-        label(self.btn, "busy");
-        self.say(self.btn.getAttribute("data-say-busy"));
-        run.after(1000, started);
+      self.press(self.add, function () {
+        run.after(700, started);
       });
-    };
+    });
     var started = function () {
-      self.btn.classList.remove("is-busy", "is-disabled");
-      label(self.btn, "idle");
-      self.type("");
-      self.say(self.btn.getAttribute("data-say-started"));
       self.jobState(true);
       self.job.classList.add("is-shown");
       bump(self.count("imports", 1));
@@ -248,7 +216,6 @@
       run.after(900, function () {
         // « Écouter » opens the song in the Library, in its side panel.
         self.press(self.listen, function () {
-          self.say(self.ready);
           root.setAttribute("data-view", "library");
           self.activeNav("library");
           run.after(300, function () {
@@ -262,18 +229,13 @@
   };
   Import.prototype.finish = function () {
     this.root.removeAttribute("data-view");
-    this.root.classList.remove("lib-pre", "is-typing");
+    this.root.classList.remove("lib-pre");
     this.activeNav("library");
-    // The app clears the link once its import has started.
-    this.type("");
-    this.btn.classList.remove("is-busy", "is-disabled");
-    label(this.btn, "idle");
     this.job.classList.add("is-shown");
     this.jobState(false);
     this.meta.textContent = this.meta.getAttribute("data-after");
     this.count("library", this.size);
     this.count("imports", 0);
-    this.say(this.ready);
   };
 
   /* ── 2 · Trim ───────────────────────────────────────────────── */
@@ -437,7 +399,6 @@
   /* ── 3 · Playlist ───────────────────────────────────────────── */
   function Playlist(root) {
     Scene.call(this, root);
-    this.status = $(root, "[data-statusline]");
     this.tag = $(root, "[data-status]");
     this.tagLabel = $(this.tag, "[data-label]");
     this.meta = $(root, "[data-pl-meta]");

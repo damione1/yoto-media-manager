@@ -9,13 +9,13 @@ order: 1
 
 YotoMediaManager helps you collect audio, prepare excerpts, and manage playlists for your Yoto players. Your audio library stays on your computer. Your playlists belong to your Yoto account, and changes are sent to Yoto directly.
 
-Import an audio file or a publicly accessible YouTube video, remove an introduction or credits, rename the content, and choose a small illustration for each chapter.
+Import an audio file, remove an introduction or credits, rename the content, and choose a small illustration for each chapter.
 
 The app is available in English and French. It follows your computer's language, and you can change it under `Account` → `Langue / Language`, by choosing `English` or `Français`. This guide uses the English labels; in French the same controls sit in the same places.
 
 ## A five-step workflow
 
-1. [Import audio](imports.md) from a file or YouTube link.
+1. [Import audio](imports.md) from a file on your computer.
 2. [Prepare the audio](prepare-audio.md) and listen to your selection.
 3. [Connect your Yoto account](account-and-sync.md).
 4. [Open or create a playlist](playlists.md), then add your audio.
@@ -31,6 +31,6 @@ The [getting started guide](getting-started.md) walks you through your first pla
 | --- | --- |
 | `Library` | Find, sort, and select media; listen to and prepare audio; export or import the whole library. |
 | `Playlists` | Create, illustrate, and edit your playlists. |
-| `Imports` | Add a YouTube link and follow imports, processing, and uploads. |
+| `Imports` | Add audio files and follow imports, processing, and uploads. |
 | `Players` | Refresh Yoto data, select a player, and manage groups. |
 | `Account` | Connect or disconnect Yoto and turn on `Advanced mode`. |

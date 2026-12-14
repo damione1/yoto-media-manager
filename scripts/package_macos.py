@@ -37,17 +37,8 @@ def staple(path):
         if subprocess.run(['xcrun','stapler','staple',str(path)]).returncode==0:return
         time.sleep(30*(attempt+1))
     raise SystemExit(f'Could not staple the notarization ticket to {path.name}')
-# The upstream ZIP flattened framework symlinks into copies. Restore the canonical
-# layout before signing; otherwise Apple detects an ambiguous app/framework bundle.
-for framework in out.rglob('Python.framework'):
-    current=framework/'Versions/Current';shutil.rmtree(current);current.symlink_to('3.14')
-    for name in ['Python','Resources']:
-        alias=framework/name
-        if alias.is_dir():shutil.rmtree(alias)
-        elif alias.exists():alias.unlink()
-        alias.symlink_to('Versions/Current/'+name)
 magic={b'\xfe\xed\xfa\xce',b'\xce\xfa\xed\xfe',b'\xfe\xed\xfa\xcf',b'\xcf\xfa\xed\xfe',b'\xca\xfe\xba\xbe',b'\xbe\xba\xfe\xca',b'\xca\xfe\xba\xbf',b'\xbf\xba\xfe\xca'}
-# Sign each embedded Mach-O (.so, Python, framework copies and dylibs included), innermost first.
+# Sign each embedded Mach-O (dylibs included), innermost first.
 # The main executable is left to the bundle signature below: signing it alone makes codesign
 # check its sibling yoto-mcp, which fails whenever the directory lists yoto-desktop first.
 main=mac/info['CFBundleExecutable']
@@ -55,10 +46,7 @@ for f in sorted(out.rglob('*'),key=lambda p:len(p.parts),reverse=True):
     if f.is_file() and not f.is_symlink() and f!=main:
         with open(f,'rb') as r:header=r.read(4)
         if header in magic:
-            args=['codesign','--force','--timestamp','--options','runtime','--sign',a.identity]
-            if f.name=='deno':args+=['--entitlements',ROOT/'distribution/deno.entitlements.plist']
-            run(args+[f])
-for f in sorted(out.rglob('*.framework'),key=lambda p:len(p.parts),reverse=True):run(['codesign','--force','--timestamp','--options','runtime','--sign',a.identity,f])
+            run(['codesign','--force','--timestamp','--options','runtime','--sign',a.identity,f])
 # Regenerate the sidecar manifest after codesign changes bytes.
 tools=resources/'tools';write_manifest(tools,a.target)
 run(['codesign','--force','--timestamp','--options','runtime','--sign',a.identity,out]);run(['codesign','--verify','--deep','--strict','--verbose=2',out])

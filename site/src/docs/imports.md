@@ -1,13 +1,13 @@
 ---
-title: "Import MP3 files or YouTube audio for Yoto"
+title: "Import MP3 and other audio files for Yoto"
 navTitle: Import media
-description: "Add audio files or public YouTube links to YotoMediaManager. Follow downloads, find imported tracks and prepare audio for your Yoto playlists."
+description: "Add MP3 and other audio files to YotoMediaManager. Follow imports, find imported tracks and prepare audio for your Yoto playlists."
 order: 3
 ---
 
-# Import MP3 files or YouTube audio for Yoto
+# Import MP3 and other audio files for Yoto
 
-Bring audio files or a public YouTube video or playlist into your local library. You can then [trim the audio](prepare-audio.md) and [add it to a Yoto playlist](playlists.md).
+Bring audio files from your computer into your local library. You can then [trim the audio](prepare-audio.md) and [add it to a Yoto playlist](playlists.md).
 
 ## From an audio file
 
@@ -15,23 +15,13 @@ In `Library` or `Imports`, choose `Add an audio file`, then select one or more f
 
 The app copies and analyzes each file. Your source file stays in its original location, and the library keeps its own copy. You can rename imported media later.
 
-## From YouTube
-
-1. Open `Imports` and paste the video's address.
-2. Choose `Import`. A single video is downloaded directly.
-3. Follow the download and analysis in the import history.
-
-![Import audio: the YouTube link field, cleared once the import has started, and under Activity the finished task, ready in the library, with Listen](images/imports-en.png)
-
-For a YouTube playlist, the app shows the available videos. Select the ones you want, then choose `Import the selection`. This selection is required even when the playlist contains just one video. The app limits this selection to 100 videos.
-
-Downloading and extracting audio happen on your computer. Audio is sent to Yoto when you choose to add it to a playlist. Private videos, content requiring a login, and some restricted videos may be inaccessible.
+![Import audio: Add an audio file, and under Activity the finished import, ready in the library, with Listen](images/imports-en.png)
 
 ## Follow tasks
 
-The `Imports` screen shows progress and errors. A completed import displays the media title and lets you open it in the library. The original address is available in `Details`. `Cancel` stops a running task; `Try again` is offered when a failed task can be retried.
+The `Imports` screen shows progress and errors. A completed import displays the media title and lets you open it in the library. `Cancel` stops a running task; `Try again` is offered when a failed task can be retried.
 
-An error with one link does not remove other media from your library. Check the link, public access to the video, and your connection, then see [troubleshooting](troubleshooting.md).
+An error with one file does not remove other media from your library. Check that the file plays on your computer, then see [troubleshooting](troubleshooting.md).
 
 ## Organize imported media
 

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: yoto-desktop\n"
 "Report-Msgid-Bugs-To: https://github.com/damione1/yoto-media-manager/issues\n"
-"POT-Creation-Date: 2026-10-15 10:43-0400\n"
+"POT-Creation-Date: 2026-12-12 22:30-0500\n"
 "Language: fr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1444,51 +1444,6 @@ msgid "Enregistrer le groupe"
 msgstr "Enregistrer le groupe"
 
 #: src/ui/imports.rs
-msgid "Collez un lien YouTube pour importer son audio."
-msgstr "Collez un lien YouTube pour importer son audio."
-
-#: src/ui/imports.rs
-msgid "Recherche du titre et des informations YouTube…"
-msgstr "Recherche du titre et des informations YouTube…"
-
-#: src/ui/imports.rs
-#, rust-format
-msgid "Import de « {title} » lancé. Suivez sa progression dans « Imports »."
-msgstr "Import de « {title} » lancé. Suivez sa progression dans « Imports »."
-
-#: src/ui/imports.rs
-msgid "Cette vidéo n’est pas disponible. Vérifiez le lien et réessayez."
-msgstr "Cette vidéo n’est pas disponible. Vérifiez le lien et réessayez."
-
-#: src/ui/imports.rs
-msgid "Cette playlist ne contient aucune vidéo disponible."
-msgstr "Cette playlist ne contient aucune vidéo disponible."
-
-#: src/ui/imports.rs
-msgid "Cochez les vidéos de cette playlist à importer."
-msgstr "Cochez les vidéos de cette playlist à importer."
-
-#: src/ui/imports.rs src/ui/library.rs
-msgid "Lien YouTube"
-msgstr "Lien YouTube"
-
-#: src/ui/imports.rs
-msgid "Recherche…"
-msgstr "Recherche…"
-
-#: src/ui/imports.rs src/ui/wording.rs
-msgid "Importer"
-msgstr "Importer"
-
-#: src/ui/imports.rs
-msgid ""
-"Une vidéo ou une playlist publique. On récupère seulement l’audio ; pour une "
-"playlist, vous choisirez les vidéos à garder."
-msgstr ""
-"Une vidéo ou une playlist publique. On récupère seulement l’audio ; pour une "
-"playlist, vous choisirez les vidéos à garder."
-
-#: src/ui/imports.rs
 msgid "Ajouter un fichier audio depuis mon ordinateur"
 msgstr "Ajouter un fichier audio depuis mon ordinateur"
 
@@ -1505,40 +1460,8 @@ msgid "Importer de l’audio"
 msgstr "Importer de l’audio"
 
 #: src/ui/imports.rs
-msgid "Depuis YouTube ou depuis un fichier de votre ordinateur."
-msgstr "Depuis YouTube ou depuis un fichier de votre ordinateur."
-
-#: src/ui/imports.rs
-msgid "Vidéos de la playlist"
-msgstr "Vidéos de la playlist"
-
-#: src/ui/imports.rs
-msgid "Choisissez les vidéos à importer."
-msgstr "Choisissez les vidéos à importer."
-
-#: src/ui/imports.rs
-msgid "Tout désélectionner"
-msgstr "Tout désélectionner"
-
-#: src/ui/imports.rs src/ui/library.rs
-msgid "Tout sélectionner"
-msgstr "Tout sélectionner"
-
-#: src/ui/imports.rs
-#, rust-format
-msgid "Importer la sélection ({count})"
-msgstr "Importer la sélection ({count})"
-
-#: src/ui/imports.rs
-#, rust-format
-msgid ""
-"{count} vidéo en cours d’import. Suivez sa progression dans « Imports »."
-msgid_plural ""
-"{count} vidéos en cours d’import. Suivez leur progression dans « Imports »."
-msgstr[0] ""
-"{count} vidéo en cours d’import. Suivez sa progression dans « Imports »."
-msgstr[1] ""
-"{count} vidéos en cours d’import. Suivez leur progression dans « Imports »."
+msgid "Depuis un fichier de votre ordinateur."
+msgstr "Depuis un fichier de votre ordinateur."
 
 #: src/ui/imports.rs
 msgid "Activités"
@@ -1621,10 +1544,6 @@ msgid "Retirer de la liste"
 msgstr "Retirer de la liste"
 
 #: src/ui/imports.rs
-msgid "Vidéo YouTube"
-msgstr "Vidéo YouTube"
-
-#: src/ui/imports.rs
 msgid "Préparation audio locale"
 msgstr "Préparation audio locale"
 
@@ -1653,14 +1572,6 @@ msgstr "Garder la version Yoto"
 #: src/ui/imports.rs
 msgid "Créer une copie"
 msgstr "Créer une copie"
-
-#: src/ui/imports.rs
-msgid "Vidéo YouTube d’origine"
-msgstr "Vidéo YouTube d’origine"
-
-#: src/ui/imports.rs
-msgid "Copier le lien"
-msgstr "Copier le lien"
 
 #: src/ui/imports.rs
 msgid ""
@@ -1744,15 +1655,11 @@ msgstr "Commencez votre médiathèque"
 
 #: src/ui/library.rs
 msgid ""
-"Ajoutez un fichier audio ou un lien YouTube. Vous pourrez ensuite écouter, "
-"découper, puis ajouter l’audio à une playlist Yoto."
+"Ajoutez un fichier audio. Vous pourrez ensuite écouter, découper, puis "
+"ajouter l’audio à une playlist Yoto."
 msgstr ""
-"Ajoutez un fichier audio ou un lien YouTube. Vous pourrez ensuite écouter, "
-"découper, puis ajouter l’audio à une playlist Yoto."
-
-#: src/ui/library.rs
-msgid "Importer depuis un lien YouTube"
-msgstr "Importer depuis un lien YouTube"
+"Ajoutez un fichier audio. Vous pourrez ensuite écouter, découper, puis "
+"ajouter l’audio à une playlist Yoto."
 
 #: src/ui/library.rs
 msgid "Aucun audio ne correspond à votre recherche. Essayez un autre mot."
@@ -1789,6 +1696,10 @@ msgstr "Trier par : {order}"
 #: src/ui/library.rs src/ui/trim.rs
 msgid "Plus d’options"
 msgstr "Plus d’options"
+
+#: src/ui/library.rs
+msgid "Tout sélectionner"
+msgstr "Tout sélectionner"
 
 #: src/ui/library.rs
 msgid "Libérer l’espace inutilisé"
@@ -2328,10 +2239,8 @@ msgid "Choisir une version"
 msgstr "Choisir une version"
 
 #: src/ui/playlist_media_picker.rs
-msgid ""
-"Votre médiathèque est vide. Importez un fichier ou une vidéo pour commencer."
-msgstr ""
-"Votre médiathèque est vide. Importez un fichier ou une vidéo pour commencer."
+msgid "Votre médiathèque est vide. Importez un fichier pour commencer."
+msgstr "Votre médiathèque est vide. Importez un fichier pour commencer."
 
 #: src/ui/playlist_media_picker.rs
 msgid "Envoi en cours…"
@@ -2784,8 +2693,8 @@ msgid "Traitement par Yoto ({percent} %)"
 msgstr "Traitement par Yoto ({percent} %)"
 
 #: src/ui/wording.rs
-msgid "Téléchargement"
-msgstr "Téléchargement"
+msgid "Lecture du fichier"
+msgstr "Lecture du fichier"
 
 #: src/ui/wording.rs
 msgid "Analyse de l’audio"
@@ -3080,94 +2989,6 @@ msgid "Connexion annulée."
 msgstr "Connexion annulée."
 
 #: src/ui/wording.rs
-msgid "Outil YouTube"
-msgstr "Outil YouTube"
-
-#: src/ui/wording.rs
-msgid ""
-"Il sert à importer les vidéos YouTube. L’application le met à jour toute "
-"seule une fois par jour, et aussitôt qu’un import échoue parce que YouTube a "
-"changé."
-msgstr ""
-"Il sert à importer les vidéos YouTube. L’application le met à jour toute "
-"seule une fois par jour, et aussitôt qu’un import échoue parce que YouTube a "
-"changé."
-
-#: src/ui/wording.rs
-msgid "Mettre à jour l’outil YouTube"
-msgstr "Mettre à jour l’outil YouTube"
-
-#: src/ui/wording.rs
-msgid "fournie avec l’application"
-msgstr "fournie avec l’application"
-
-#: src/ui/wording.rs
-msgid "mise à jour par l’application"
-msgstr "mise à jour par l’application"
-
-#: src/ui/wording.rs
-#, rust-format
-msgid "Version {version} ({origin})"
-msgstr "Version {version} ({origin})"
-
-#: src/ui/wording.rs
-#, rust-format
-msgid "Version inconnue ({origin})"
-msgstr "Version inconnue ({origin})"
-
-#: src/ui/wording.rs
-msgid "Recherche d’une nouvelle version…"
-msgstr "Recherche d’une nouvelle version…"
-
-#: src/ui/wording.rs
-msgid "L’outil YouTube est à jour."
-msgstr "L’outil YouTube est à jour."
-
-#: src/ui/wording.rs
-msgid "L’outil YouTube a été mis à jour."
-msgstr "L’outil YouTube a été mis à jour."
-
-#: src/ui/wording.rs
-msgid ""
-"Impossible de vérifier les mises à jour. Vérifiez votre connexion Internet "
-"puis réessayez."
-msgstr ""
-"Impossible de vérifier les mises à jour. Vérifiez votre connexion Internet "
-"puis réessayez."
-
-#: src/ui/wording.rs
-msgid ""
-"La nouvelle version n’a pas passé la vérification de sécurité : elle n’a pas "
-"été installée. L’outil actuel reste utilisé."
-msgstr ""
-"La nouvelle version n’a pas passé la vérification de sécurité : elle n’a pas "
-"été installée. L’outil actuel reste utilisé."
-
-#: src/ui/wording.rs
-msgid ""
-"La nouvelle version ne démarre pas sur cet ordinateur. L’outil actuel reste "
-"utilisé."
-msgstr ""
-"La nouvelle version ne démarre pas sur cet ordinateur. L’outil actuel reste "
-"utilisé."
-
-#: src/ui/wording.rs
-msgid ""
-"La nouvelle version n’a pas pu être enregistrée sur cet ordinateur. L’outil "
-"actuel reste utilisé."
-msgstr ""
-"La nouvelle version n’a pas pu être enregistrée sur cet ordinateur. L’outil "
-"actuel reste utilisé."
-
-#: src/ui/wording.rs
-msgid ""
-"Cet ordinateur ne permet pas de mettre à jour l’outil YouTube. Il le sera "
-"avec la prochaine version de l’application."
-msgstr ""
-"Cet ordinateur ne permet pas de mettre à jour l’outil YouTube. Il le sera "
-"avec la prochaine version de l’application."
-
-#: src/ui/wording.rs
 msgid "Autre médiathèque"
 msgstr "Autre médiathèque"
 
@@ -3292,6 +3113,10 @@ msgid "Exporter"
 msgstr "Exporter"
 
 #: src/ui/wording.rs
+msgid "Importer"
+msgstr "Importer"
+
+#: src/ui/wording.rs
 msgid ""
 "Export en cours… Cela peut prendre quelques minutes pour une grande "
 "médiathèque."
@@ -3396,86 +3221,6 @@ msgid ""
 msgstr ""
 "Yoto a peut-être reçu la modification. Vérifiez le résultat dans « Imports » "
 "avant de réessayer."
-
-#: src/ui/wording.rs
-msgid ""
-"Ce lien n’est pas une adresse valide. Collez un lien YouTube complet "
-"(https://…)."
-msgstr ""
-"Ce lien n’est pas une adresse valide. Collez un lien YouTube complet "
-"(https://…)."
-
-#: src/ui/wording.rs
-msgid "Seuls les liens YouTube (youtube.com ou youtu.be) sont acceptés."
-msgstr "Seuls les liens YouTube (youtube.com ou youtu.be) sont acceptés."
-
-#: src/ui/wording.rs
-msgid "Cette vidéo dure plus de 2 heures ; l’import est limité à 2 heures."
-msgstr "Cette vidéo dure plus de 2 heures ; l’import est limité à 2 heures."
-
-#: src/ui/wording.rs
-msgid ""
-"Le téléchargement YouTube a échoué. La vidéo est peut-être privée, supprimée "
-"ou indisponible dans votre pays."
-msgstr ""
-"Le téléchargement YouTube a échoué. La vidéo est peut-être privée, supprimée "
-"ou indisponible dans votre pays."
-
-#: src/ui/wording.rs
-msgid ""
-"Cette vidéo YouTube est privée ou réservée aux membres d’une chaîne : elle "
-"ne peut pas être importée."
-msgstr ""
-"Cette vidéo YouTube est privée ou réservée aux membres d’une chaîne : elle "
-"ne peut pas être importée."
-
-#: src/ui/wording.rs
-msgid ""
-"Cette vidéo YouTube est réservée aux adultes : YouTube demande une connexion "
-"pour la lire, elle ne peut donc pas être importée."
-msgstr ""
-"Cette vidéo YouTube est réservée aux adultes : YouTube demande une connexion "
-"pour la lire, elle ne peut donc pas être importée."
-
-#: src/ui/wording.rs
-msgid "Cette vidéo YouTube n’est pas disponible dans votre pays."
-msgstr "Cette vidéo YouTube n’est pas disponible dans votre pays."
-
-#: src/ui/wording.rs
-msgid "Cette vidéo YouTube n’existe plus ou a été retirée. Vérifiez le lien."
-msgstr "Cette vidéo YouTube n’existe plus ou a été retirée. Vérifiez le lien."
-
-#: src/ui/wording.rs
-msgid ""
-"YouTube a changé et l’application ne sait plus lire cette vidéo, même après "
-"avoir cherché une version plus récente de son outil YouTube. Réessayez plus "
-"tard."
-msgstr ""
-"YouTube a changé et l’application ne sait plus lire cette vidéo, même après "
-"avoir cherché une version plus récente de son outil YouTube. Réessayez plus "
-"tard."
-
-#: src/ui/wording.rs
-msgid ""
-"YouTube bloque pour un moment les téléchargements depuis votre connexion. "
-"Réessayez dans quelques minutes."
-msgstr ""
-"YouTube bloque pour un moment les téléchargements depuis votre connexion. "
-"Réessayez dans quelques minutes."
-
-#: src/ui/wording.rs
-msgid ""
-"YouTube ne répond pas. Vérifiez votre connexion Internet puis réessayez."
-msgstr ""
-"YouTube ne répond pas. Vérifiez votre connexion Internet puis réessayez."
-
-#: src/ui/wording.rs
-msgid "Ce lien est une playlist YouTube : choisissez les vidéos à importer."
-msgstr "Ce lien est une playlist YouTube : choisissez les vidéos à importer."
-
-#: src/ui/wording.rs
-msgid "Cette vidéo n’est pas reconnue. Vérifiez le lien."
-msgstr "Cette vidéo n’est pas reconnue. Vérifiez le lien."
 
 #: src/ui/wording.rs
 msgid "Ce fichier est introuvable. Il a peut-être été déplacé ou supprimé."

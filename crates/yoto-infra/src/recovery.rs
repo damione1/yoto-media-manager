@@ -127,7 +127,7 @@ fn verify(source: &Path, recovery: &[u8; 32]) -> Result<Zeroizing<[u8; 32]>> {
             .map_err(|_| Failure::Validation(messages::BACKUP_AUTH_FAILED.into()))?,
     );
     let mut manifest: Manifest = serde_json::from_slice(&data).map_err(storage)?;
-    if manifest.version != 1 || manifest.schema > 2 {
+    if manifest.version != 1 || manifest.schema > crate::db::SCHEMA {
         return Err(Failure::Compatibility(messages::BACKUP_NEWER.into()));
     }
     let key = recovery_key(&manifest.key)?;
@@ -184,7 +184,7 @@ pub fn backup(db: &Database, store: &AssetStore, destination: &Path, recovery: &
         &store.root.join("assets"),
         &store.key,
         &*recovery_key(recovery)?,
-        2,
+        crate::db::SCHEMA,
     )?;
     std::fs::rename(temp.path(), destination).map_err(storage)?;
     Ok(())
